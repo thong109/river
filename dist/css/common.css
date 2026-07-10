@@ -417,6 +417,14 @@ html.is-dark-bg .button-top {
 html.is-dark-bg .button-top img {
   filter: brightness(0);
 }
+html.is-dark-bg .header-logo img.is-white {
+  opacity: 0;
+  visibility: hidden;
+}
+html.is-dark-bg .header-logo img.is-default {
+  opacity: 1;
+  visibility: visible;
+}
 
 html.is-dark-bg-02 .header-icon {
   border: 1px solid #d3dfdc !important;
@@ -504,13 +512,18 @@ html.is-dark-bg-02 .header-cta {
 .header-common .header-logo {
   display: block;
   will-change: opacity, visibility;
-  opacity: 0;
-  visibility: hidden;
   transition: opacity 0.35s ease, visibility 0.35s ease;
   position: relative;
 }
 .header-common .header-logo img {
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.header-common .header-logo img.is-default {
+  opacity: 0;
+  visibility: hidden;
 }
 .header-common .header-logo:hover img {
   opacity: 0.8;
@@ -604,7 +617,7 @@ html.is-dark-bg-02 .header-cta {
 }
 @media print, (min-width: 768px) {
   .header-common {
-    padding: 0.22rem 0;
+    padding: 0.4rem 0;
   }
   .header-common .wrapper {
     max-width: 18.6rem;
@@ -639,7 +652,7 @@ html.is-dark-bg-02 .header-cta {
   }
   .header-common .header-logo {
     width: 1.53rem;
-    top: 0.17rem;
+    top: -0.37rem;
   }
 }
 @media only screen and (max-width: 767.98px) {
@@ -784,7 +797,7 @@ html.is-dark-bg-02 .header-cta {
   color: #fff;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 .header-common-navigation.is-click-active {
   opacity: 1;
@@ -1238,7 +1251,7 @@ html.is-dark-bg-02 .header-cta {
 }
 
 .footer-logo {
-  display: block;
+  display: none;
   margin: 0 auto;
 }
 @media print, (min-width: 768px) {
@@ -1263,6 +1276,8 @@ html.is-dark-bg-02 .header-cta {
 
 @media print, (min-width: 768px) {
   .footer-common .central-bg {
+    min-height: 9.8rem;
+    padding: 2.2rem 0 0.4rem;
     background: url(../resources/images/common/footer_bg.jpg) center center/cover no-repeat;
   }
   .footer-common .wrapper {
@@ -1440,7 +1455,7 @@ html.is-dark-bg-02 .header-cta {
   }
   .footer-common-contact .form-group {
     gap: 0.3rem;
-    margin-bottom: 0.04rem;
+    margin-bottom: 0.3rem;
   }
   .footer-common-contact .form-controller {
     margin-top: 0.18rem;
@@ -2191,10 +2206,10 @@ html.is-dark-bg-02 .header-cta {
   }
 }
 .title-common-primary {
-  font-family: "ftv", sans-serif;
+  font-family: "BeautiqueDisplay", sans-serif;
   text-transform: uppercase;
   color: #fff;
-  font-weight: 400;
+  font-weight: 500;
 }
 .title-common-primary span {
   display: block;
@@ -2202,11 +2217,17 @@ html.is-dark-bg-02 .header-cta {
 .title-common-primary .title-large {
   color: #fffefe;
 }
+.title-common-primary .title-small {
+  font-family: "SVNGothamBook", sans-serif;
+}
 .title-common-primary.is-center {
   text-align: center;
 }
 .title-common-primary.is-green {
   color: #006a51;
+}
+.title-common-primary.is-green .title-large {
+  color: inherit;
 }
 .title-common-primary .is-highlight {
   color: #800000;

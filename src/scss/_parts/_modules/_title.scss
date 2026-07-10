@@ -2,10 +2,10 @@
 @use "../../_base/base"as *;
 
 .title-common-primary {
-  font-family: $font-ftv;
+  font-family: $font-beautique;
   text-transform: uppercase;
   color: $color-light;
-  font-weight: 400;
+  font-weight: 500;
 
   span {
     display: block;
@@ -15,12 +15,20 @@
     color: #fffefe;
   }
 
+  .title-small {
+    font-family: $font-default;
+  }
+
   &.is-center {
     text-align: center;
   }
 
   &.is-green {
     color: $color-default;
+
+    .title-large {
+      color: inherit;
+    }
   }
 
   .is-highlight {

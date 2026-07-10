@@ -44,6 +44,20 @@ html.is-dark-bg {
       filter: brightness(0);
     }
   }
+
+  .header-logo {
+    img {
+      &.is-white {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      &.is-default {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
 }
 
 html.is-dark-bg-02 {
@@ -153,13 +167,21 @@ html.is-dark-bg-02 {
   .header-logo {
     display: block;
     will-change: opacity, visibility;
-    opacity: 0;
-    visibility: hidden;
+    // opacity: 0;
+    // visibility: hidden;
     transition: opacity 0.35s ease, visibility 0.35s ease;
     position: relative;
 
     img {
-      transition: opacity 0.35s ease;
+      transition: opacity 0.35s ease,visibility .35s ease;
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      &.is-default {
+        opacity: 0;
+        visibility: hidden;
+      }
     }
 
     &:hover {
@@ -276,7 +298,7 @@ html.is-dark-bg-02 {
   }
 
   @include desktop {
-    padding: .22rem 0;
+    padding: 0.4rem 0;
 
     .wrapper {
       max-width: 18.6rem;
@@ -318,7 +340,7 @@ html.is-dark-bg-02 {
 
     .header-logo {
       width: 1.53rem;
-      top: 0.17rem;
+      top: -0.37rem;
     }
   }
 
@@ -532,7 +554,7 @@ html.is-dark-bg-02 {
   color: $color-light;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 
   &.is-click-active {
     opacity: 1;

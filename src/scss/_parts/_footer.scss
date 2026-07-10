@@ -2,7 +2,7 @@
 @use "../_base/base"as *;
 
 .footer-logo {
-  display: block;
+  display: none;
   margin: 0 auto;
 
   @include desktop {
@@ -27,6 +27,8 @@
 @media print,
 (min-width: 768px) {
   .footer-common .central-bg {
+    min-height: 9.8rem;
+    padding: 2.2rem 0 0.4rem;
     background: url(../resources/images/common/footer_bg.jpg) center center / cover no-repeat;
   }
 
@@ -236,7 +238,7 @@
 
   .footer-common-contact .form-group {
     gap: 0.3rem;
-    margin-bottom: 0.04rem;
+    margin-bottom: 0.3rem;
   }
 
   .footer-common-contact .form-controller {

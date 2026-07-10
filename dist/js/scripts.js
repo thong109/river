@@ -149,11 +149,11 @@
 
     window.__APP_STATE__.sliderState = s;
 
-    const updateLogo = (i) => {
-      if (!headerLogo) return;
-      const visible = isTablet() || i === 0;
-      headerLogo.classList.toggle("is-visible", visible);
-    };
+    // const updateLogo = (i) => {
+    //   if (!headerLogo) return;
+    //   const visible = isTablet() || i === 0;
+    //   headerLogo.classList.toggle("is-visible", visible);
+    // };
 
     const SLIDER_COUNT = panels.length;
 
@@ -285,7 +285,7 @@
       const same = i === s.cur;
 
       showUI();
-      updateLogo(i);
+      // updateLogo(i);
 
       if (same) {
         gsap.set(panels[i], {
@@ -523,7 +523,7 @@
           panels.forEach((p, idx) =>
             p.classList.toggle("is-active", idx === target),
           );
-          updateLogo(target);
+          // updateLogo(target);
           observer?.enable();
           onDone?.();
           window.dispatchEvent(new CustomEvent("slider:panel-change", {
