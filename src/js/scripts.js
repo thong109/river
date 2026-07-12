@@ -441,8 +441,8 @@
       const currentPanel = panels[i];
       if (currentPanel) {
         const isBg = currentPanel.classList.contains("js-bg");
-        const isLocation = currentPanel.id === "section-location";
-        document.documentElement.classList.toggle("is-dark-bg", isBg && !isLocation);
+        const isLocation = currentPanel.classList.contains("js-bg-2")
+        document.documentElement.classList.toggle("is-dark-bg", isBg);
         document.documentElement.classList.toggle("is-dark-bg-02", isBg && isLocation);
       }
     };
@@ -1540,8 +1540,8 @@
           },
 
           768: {
-            slidesPerView: 3,
-            slidesPerGroup: 3,
+            slidesPerView: 4,
+            slidesPerGroup: 4,
             grid: {
               rows: 1,
             },
@@ -1665,16 +1665,20 @@
   const utilitiesSlider = () => {
     const sliders = document.querySelectorAll('.js-utilities-slider');
     if (!sliders.length) return;
+    const isTablet = () => window.innerWidth < 1024.98;
+    const num1 = isTablet() ? .5 : .75;
+    const num2 = isTablet() ? .5 : .75;
+    const num3 = isTablet() ? .5 : .75;
 
     sliders.forEach((slider) => {
       new Swiper(slider, {
         loop: true,
         speed: 1000,
         parallax: true,
-        // autoplay: {
-        //   delay: 5000,
-        //   disableOnInteraction: false,
-        // },
+        autoplay: {
+          delay: 5000,
+          disableOnInteraction: false,
+        },
         grabCursor: true,
         pagination: {
           el: slider.querySelector('.swiper-pagination'),
@@ -1704,16 +1708,17 @@
           init: function () {
             let swiper = this;
             for (let i = 0; i < swiper.slides.length; i++) {
-              $(".js-utilities-slider", $(swiper.slides[i])).attr({
-                "data-swiper-parallax": 0.75 * swiper.width,
+              $(".slide-img", swiper.slides[i]).attr({
+                "data-swiper-parallax": !isTablet() ? 0.75 : .3 * swiper.width,
                 "data-swiper-parallax-opacity": 1
               });
 
-              $(".js-utilities-slider .utilities-detail", $(swiper.slides[i])).attr({
-                "data-swiper-parallax": 0.65 * swiper.width
+              $(".utilities-detail", swiper.slides[i]).attr({
+                "data-swiper-parallax": !isTablet() ? 0.65 : .3 * swiper.width
               });
-              $(".js-utilities-slider .block-top-utilities", $(swiper.slides[i])).attr({
-                "data-swiper-parallax": 0.5 * swiper.width
+
+              $(".block-top-utilities", swiper.slides[i]).attr({
+                "data-swiper-parallax": !isTablet() ? 0.5 : .3 * swiper.width
               });
             }
           },

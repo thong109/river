@@ -77,7 +77,16 @@ block content
             .group-bg
               .keyvisual-wrapper
                 h1.keyvisual-title.hero-title.js-title.js-title-fade
-                  img.image-common(src=imgPC+"keyvisual_title.png" width="500" height="300" alt="Sống chất tuyệt đỉnh bên sông" loading="eager")
+                  picture
+                    source(
+                      media="(max-width: 767.98px)"
+                      srcset=imgPC+"keyvisual_title_sp.png"
+                    )
+                    source(
+                      media="(min-width: 768px)"
+                      srcset=imgPC+"keyvisual_title.png"
+                    )
+                    img.image-common(src=imgPC+"keyvisual_title.png" width="500" height="300" alt="Sống chất tuyệt đỉnh bên sông" loading="eager")
                 a.button-common-primary.hero-sub.md(href="#") Khám Phá
       section.panel.section-top-icon
         .group-central
@@ -191,7 +200,7 @@ block content
                   path(fill="currentColor" d="M56.5,43L56.5,43c2.8,0,5,2.2,5,5v44c0,2.8-2.2,5-5,5l0,0c-2.8,0-5-2.2-5-5V48C51.5,45.2,53.7,43,56.5,43z M83.5,43L83.5,43c2.8,0,5,2.2,5,5v44c0,2.8-2.2,5-5,5l0,0c-2.8,0-5-2.2-5-5V48C78.5,45.2,80.7,43,83.5,43z")
                 g.play-icon.display-none
                   path(fill="currentColor" d="M56.2,50.5v40.8c0,3.6,4,5.8,7,3.8L95,74.7c2.8-1.9,2.8-5.9,0-7.7L63.2,46.7C60.2,44.8,56.2,46.9,56.2,50.5z")
-      section.panel.section-top-location.js-bg#section-location
+      section.panel.section-top-location.js-bg.js-bg-2#section-location
         .group-central
           .inner
             .group-bg
@@ -200,8 +209,8 @@ block content
                   .thumbnail-inner.js-map
                     picture
                       source(
-                        media="(max-width: 767.98px)"
-                        srcset=imgPC+"location_img_01_sp.jpg"
+                        media="(max-width: 1024.98px)"
+                        srcset=imgPC+"location_img_01_sp.png"
                       )
                       source(
                         media="(min-width: 768px)"
@@ -309,7 +318,7 @@ block content
             .group-bg
               h2.title-common-primary.hero-title.js-title
                 img.image-common(
-                  src=imgPC+"utilities_title.png"
+                  src=imgPC+"utilities_title.svg"
                   width="504"
                   height="266"
                   alt="tiện ích resort tầng không cho cuộc sống đa sắc thái, đa xúc cảm"
@@ -369,11 +378,11 @@ block content
             .group-bg
               .wrapper
                 .monopoly-wrapper
-                  .monopoly-heading
-                    h2.title-common-primary.hero-title.js-title
+                  .monopoly-heading.hero-title.js-title
+                    h2.title-common-primary
                       img.object-common(src=imgPC+"monopoly_title_01.svg" width="137" height="205" alt="06" loading="lazy")
                     h3.heading-sub ĐẶC QUYỀN <br>TINH TUYỂN
-                  .monopoly-list 
+                  .monopoly-list.hero-title.js-title
                     ul.list-wrapper 
                       li.list-item 
                         .item-wrapper 
@@ -426,7 +435,7 @@ block content
                           .item-image
                             img.object-common(src=imgPC+"news_img_01.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park phát triển mô hình đô thị nghỉ dưỡng ven sông")
                           .item-content
-                            p.content-title The Emerald River Park phát triển mô hình đô thị nghỉ dưỡng ven sông
+                            h4.content-title The Emerald River Park phát triển mô hình đô thị nghỉ dưỡng ven sông
                             time.content-date
                               span.date-day 18
                               span.date-time .05.2026
@@ -435,7 +444,7 @@ block content
                           .item-image
                             img.object-common(src=imgPC+"news_img_02.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong")
                           .item-content
-                            p.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
+                            h4.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
                             time.content-date
                               span.date-day 17
                               span.date-time .05.2026
@@ -444,7 +453,7 @@ block content
                           .item-image
                             img.object-common(src=imgPC+"news_img_03.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong")
                           .item-content
-                            p.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
+                            h4.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
                             time.content-date
                               span.date-day 16
                               span.date-time .05.2026
@@ -457,7 +466,7 @@ block content
             .central-bg
               .wrapper
                 h2.title-common-primary.is-center.hero-title.js-title
-                  span.title-large NƠI TINH HOA KIẾN TẠO GIÁ TRỊ
+                  span.title-large NƠI TINH HOA <br class="sm">KIẾN TẠO GIÁ TRỊ
                 .list-top-partner.hero-title.js-title
                   ul.list-wrapper
                     li.list-item
@@ -563,16 +572,18 @@ block content
           .inner
             .central-bg
               .wrapper
+                a.button-top.fixed-element.js-button-top(href="#")
+                  img(src=imgCommonPC+"arrow_top.svg" width="30" height="17" loading="lazy" alt="Lên đầu trang")
                 a.footer-logo.md.trans.hero-title.js-title(href=path+"/")
                   img.image-common(src=imgCommonPC+"header_logo.svg" width="153" height="90" alt="The emerald river park" loading="lazy")
                 .footer-wrapper.hero-title.js-title
                   .footer-common-information
                     ul.information-list
                       li.list-item
-                        p.item-title dự án:
+                        p.item-title vị trí dự án:
                         address Tọa lạc tại phường Lái Thiêu, TP.HCM
                       li.list-item
-                        p.item-title Sale Gallary:
+                        p.item-title VỊ TRÍ Sales Gallary:
                         address Số 68, Đường Đê Bao, KP. Bình Đức, <br>P. Lái Thiêu, TP. Hồ Chí Minh
                       li.list-item
                         p.item-title Hotline:
@@ -628,7 +639,7 @@ block content
                     li.list-item Chức vụ: CHỦ TỊCH HỘI ĐỒNG QUẢN TRỊ Kiêm TỔNG GIÁM ĐỐC
                   p.footer-note
                     span Lưu ý:
-                    |  Lưu ý: Hình ảnh mang tính chất minh họa. Chủ đầu tư có quyền thay đổi những thông tin. Hình ảnh liên quan đến dự án ở tài liệu này hoặc bất kỳ những phát sinh nào theo yêu cầu của cơ quan nhà nước có thẩm quyền.
+                    |  Hình ảnh mang tính chất minh họa. Chủ đầu tư có quyền thay đổi những thông tin. Hình ảnh liên quan đến dự án ở tài liệu này hoặc bất kỳ những phát sinh nào theo yêu cầu của cơ quan nhà nước có thẩm quyền.
                   .footer-navigation.hero-sub
                     small
                       | 2026 © THE EMERALD RIVER PARK. 

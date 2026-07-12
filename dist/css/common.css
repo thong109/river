@@ -241,14 +241,35 @@ input[type=search] {
   font-display: swap;
 }
 @font-face {
-  font-family: SVNGothamBook;
+  font-family: SVN-Gotham-Book;
   font-style: normal;
-  font-weight: 400;
+  font-weight: normal;
   src: url("../resources/fonts/SVN-Gotham-Book.otf") format("opentype");
   font-display: swap;
 }
 @font-face {
+  font-family: SVN-Gotham;
+  font-style: normal;
+  font-weight: 400;
+  src: url("../resources/fonts/SVN-Gotham-Regular.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: SVN-Aptima;
+  font-style: normal;
+  font-weight: normal;
+  src: url("../resources/fonts/SVN-Aptima.ttf") format("opentype");
+  font-display: swap;
+}
+@font-face {
   font-family: BeautiqueDisplay;
+  font-style: normal;
+  font-weight: 500;
+  src: url("../resources/fonts/BeautiqueDisplay-Medium.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: BeautiqueDisplay-Medium;
   font-style: normal;
   font-weight: 500;
   src: url("../resources/fonts/BeautiqueDisplay-Medium.otf") format("opentype");
@@ -272,7 +293,7 @@ html {
 }
 @media (min-width: 768px) and (max-width: 1024.98px) {
   html {
-    font-size: 6.6666666667vw;
+    font-size: 9.5238095238vw;
   }
 }
 @media only screen and (max-width: 767.98px) {
@@ -282,18 +303,19 @@ html {
   }
   html {
     min-height: 100vh;
-    font-size: 27.7777777778dvw;
+    font-size: 32.2580645161dvw;
   }
 }
 
 body {
   background: #006a51;
   color: #006a51;
-  font-family: "SVNGothamBook", sans-serif;
+  font-family: "SVN-Gotham", sans-serif;
   font-size: 0.16rem;
   font-weight: 400;
   line-height: 1.5;
   -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+  font-synthesis: none;
 }
 html.is-frozen-windows body {
   position: fixed;
@@ -362,7 +384,7 @@ html.is-touchable .trans:hover {
 }
 @media only screen and (max-width: 767.98px) {
   .wrapper {
-    width: calc(100% - 0.4rem);
+    width: calc(100% - 0.2rem);
   }
 }
 
@@ -411,12 +433,6 @@ html.is-dark-bg .header-phone,
 html.is-dark-bg .header-cta {
   color: #3d4442;
 }
-html.is-dark-bg .button-top {
-  border-color: #000;
-}
-html.is-dark-bg .button-top img {
-  filter: brightness(0);
-}
 html.is-dark-bg .header-logo img.is-white {
   opacity: 0;
   visibility: hidden;
@@ -426,19 +442,9 @@ html.is-dark-bg .header-logo img.is-default {
   visibility: visible;
 }
 
-html.is-dark-bg-02 .header-icon {
-  border: 1px solid #d3dfdc !important;
-}
-html.is-dark-bg-02 .header-icon::before {
+html.is-dark-bg-02 .header-logo {
   opacity: 0;
-}
-html.is-dark-bg-02 .header-icon::after {
-  transform: translateY(0);
-  opacity: 1;
-}
-html.is-dark-bg-02 .header-phone,
-html.is-dark-bg-02 .header-cta {
-  color: #3d4442;
+  visibility: hidden;
 }
 
 .header-common.is-menu-open .header-icon::after {
@@ -655,6 +661,11 @@ html.is-dark-bg-02 .header-cta {
     top: -0.37rem;
   }
 }
+@media (min-width: 768px) and (max-width: 1024.98px) {
+  .header-common .header-logo {
+    width: 1.8rem;
+  }
+}
 @media only screen and (max-width: 767.98px) {
   .header-common {
     padding: 0.14rem 0;
@@ -682,7 +693,7 @@ html.is-dark-bg-02 .header-cta {
   .header-common .header-left {
     gap: 0.14rem;
     flex-direction: row-reverse;
-    margin: -0.16rem -0.05rem 0 0;
+    margin: -0.16rem 0 0 0;
   }
   .header-common .header-lang {
     font-size: 0.08rem;
@@ -690,13 +701,14 @@ html.is-dark-bg-02 .header-cta {
     gap: 0.06rem;
   }
   .header-common .header-lang svg {
-    width: 0.07rem;
-    height: 0.04rem;
+    width: 0.08rem;
+    height: 0.08rem;
   }
   .header-common .header-logo {
     opacity: 1;
     visibility: visible;
     width: 0.77rem;
+    height: 0.5rem;
   }
   .header-common .header-logo img {
     width: 100%;
@@ -863,12 +875,12 @@ html.is-dark-bg-02 .header-cta {
     max-width: 100%;
   }
   .header-common-navigation .navigation-wrapper {
-    padding: 0.72rem 0.25rem 1rem;
+    padding: 0.5rem 0.25rem 0.3rem;
     background: url(../resources/images/common/menu_bg_sp.jpg) center center/cover no-repeat;
   }
   .header-common-navigation .heading-logo {
     width: 0.95rem;
-    margin-bottom: 0.46rem;
+    margin-bottom: 0.2rem;
   }
   .header-common-navigation .button-close {
     font-size: 0.17rem;
@@ -910,7 +922,7 @@ html.is-dark-bg-02 .header-cta {
 @media only screen and (max-width: 767.98px) {
   .menu-socials-list {
     gap: 0.1rem;
-    margin-top: 0.6rem;
+    margin-top: 0.3rem;
   }
   .menu-socials-list .item-wrapper {
     width: 0.3rem;
@@ -985,9 +997,6 @@ html.is-dark-bg-02 .header-cta {
   }
 }
 @media only screen and (max-width: 767.98px) {
-  .navigation-menu {
-    margin-bottom: 0.85rem;
-  }
   .navigation-menu .menu-item {
     text-align: center;
   }
@@ -1105,7 +1114,8 @@ html.is-dark-bg-02 .header-cta {
 @media print, (min-width: 768px) {
   .popup-wrapper {
     max-width: 16rem;
-    max-height: 90vh;
+    height: 100%;
+    max-height: 60vh;
   }
   .popup-wrapper .popup-body {
     display: flex;
@@ -1126,6 +1136,11 @@ html.is-dark-bg-02 .header-cta {
     max-width: 100%;
     max-height: 85vh;
     border-radius: 0.1rem;
+    overflow: hidden scroll;
+  }
+  .popup-wrapper::-webkit-scrollbar {
+    width: 0;
+    opacity: 0;
   }
   .popup-wrapper .popup-content {
     position: relative;
@@ -1147,6 +1162,10 @@ html.is-dark-bg-02 .header-cta {
   padding: 0;
   z-index: 1;
   border-radius: 50%;
+  transition: transform 0.35s ease;
+}
+.popup-close:hover {
+  transform: rotate(180deg);
 }
 @media print, (min-width: 768px) {
   .popup-close {
@@ -1172,6 +1191,9 @@ html.is-dark-bg-02 .header-cta {
   }
 }
 
+.popup-body {
+  height: 100%;
+}
 .popup-body .popup-title {
   line-height: 1.3;
   font-weight: 400;
@@ -1262,6 +1284,7 @@ html.is-dark-bg-02 .header-cta {
 }
 
 .footer-common .footer-note {
+  font-family: SVN-Gotham-Book;
   color: rgba(249, 251, 250, 0.502);
 }
 
@@ -1271,13 +1294,14 @@ html.is-dark-bg-02 .header-cta {
 }
 
 .footer-common .footer-wrapper {
+  font-family: SVN-Gotham-Book;
   display: flex;
 }
 
 @media print, (min-width: 768px) {
   .footer-common .central-bg {
     min-height: 9.8rem;
-    padding: 2.2rem 0 0.4rem;
+    padding: 1.1rem 0 0.4rem;
     background: url(../resources/images/common/footer_bg.jpg) center center/cover no-repeat;
   }
   .footer-common .wrapper {
@@ -1291,7 +1315,7 @@ html.is-dark-bg-02 .header-cta {
 }
 @media only screen and (max-width: 767.98px) {
   .footer-common .central-bg {
-    padding: 0.24rem 0;
+    padding: 0.24rem 0 0.5rem;
     background: url(../resources/images/common/footer_bg_sp.jpg) center center/cover no-repeat;
   }
   .footer-common .wrapper {
@@ -1376,7 +1400,7 @@ html.is-dark-bg-02 .header-cta {
 @media (min-width: 768px) and (max-width: 1024.98px) {
   .footer-common-information {
     max-width: 50%;
-    padding: 0 0.14rem;
+    padding: 0;
   }
 }
 @media only screen and (max-width: 767.98px) {
@@ -1490,6 +1514,7 @@ html.is-dark-bg-02 .header-cta {
   background: transparent;
   border-bottom: 1px solid #dee2e1;
   color: #48665f;
+  font-family: SVN-Gotham-Book;
 }
 .input-common::-moz-placeholder {
   color: #48665f;
@@ -1527,6 +1552,7 @@ html.is-dark-bg-02 .header-cta {
   border-bottom: 1px solid #dee2e1;
   color: #48665f;
   resize: none;
+  font-family: SVN-Gotham-Book;
 }
 .textarea-common::-moz-placeholder {
   color: #48665f;
@@ -1761,7 +1787,6 @@ html.is-dark-bg-02 .header-cta {
   }
 }
 .button-top {
-  position: fixed;
   z-index: 999;
   cursor: pointer;
   display: flex;
@@ -1788,14 +1813,27 @@ html.is-dark-bg-02 .header-cta {
 
 @media print, (min-width: 768px) {
   .button-top {
+    position: absolute;
     width: 0.8rem;
     height: 0.8rem;
-    bottom: 0.15rem;
+    bottom: 1.3rem;
+    left: 0.9rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024.98px) {
+  .button-top {
+    width: 0.6rem;
+    height: 0.6rem;
+    bottom: 0.1rem;
     left: 0.2rem;
+  }
+  .button-top img {
+    max-width: 0.3rem;
   }
 }
 @media only screen and (max-width: 767.98px) {
   .button-top {
+    position: fixed;
     width: 0.3rem;
     height: 0.3rem;
     bottom: 0.2rem;
@@ -1810,6 +1848,7 @@ html.is-dark-bg-02 .header-cta {
   padding: 0;
   list-style: none;
   color: rgba(255, 255, 255, 0.702);
+  font-family: SVN-Gotham-Book;
   text-transform: uppercase;
 }
 @media print, (min-width: 768px) {
@@ -1901,6 +1940,7 @@ html.is-dark-bg-02 .header-cta {
     background-color: rgba(0, 96, 76, 0.6);
     border-radius: 99999px;
     padding: 0.05rem;
+    margin-left: 0.1rem;
   }
   .button-footer-common .button-wrapper {
     width: 0.28rem;
@@ -1999,7 +2039,7 @@ html.is-dark-bg-02 .header-cta {
 .button-common-primary.is-right::after {
   transform: rotate(-90deg);
   animation: none;
-  opacity: 0.302;
+  opacity: 0.7;
   transition: transform 0.35s ease;
 }
 .button-common-primary.is-right:hover::after {
@@ -2168,8 +2208,8 @@ html.is-dark-bg-02 .header-cta {
 }
 @media only screen and (max-width: 767.98px) {
   .load-icon {
-    width: 75vw;
-    height: 75vw;
+    width: 50vw;
+    height: 50vw;
   }
 }
 @keyframes DrawStroke {
@@ -2218,7 +2258,8 @@ html.is-dark-bg-02 .header-cta {
   color: #fffefe;
 }
 .title-common-primary .title-small {
-  font-family: "SVNGothamBook", sans-serif;
+  font-family: "SVN-Gotham", sans-serif;
+  font-weight: 400;
 }
 .title-common-primary.is-center {
   text-align: center;
@@ -2267,7 +2308,7 @@ html.is-dark-bg-02 .header-cta {
   .title-common-secondary {
     margin-bottom: 0.24rem;
     font-size: 0.25rem;
-    line-height: 2.4;
+    line-height: 1.2;
   }
 }
 @media only screen and (max-width: 767.98px) {
@@ -2280,6 +2321,7 @@ html.is-dark-bg-02 .header-cta {
 
 .paragraph-common {
   color: #fff;
+  font-family: SVN-Gotham-Book;
 }
 .paragraph-common p:last-child {
   margin-bottom: 0 !important;

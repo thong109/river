@@ -12,6 +12,7 @@
 }
 
 .footer-common .footer-note {
+  font-family: SVN-Gotham-Book;
   color: rgba($color: #f9fbfa, $alpha: 0.502);
 }
 
@@ -21,6 +22,7 @@
 }
 
 .footer-common .footer-wrapper {
+  font-family: SVN-Gotham-Book;
   display: flex;
 }
 
@@ -28,7 +30,7 @@
 (min-width: 768px) {
   .footer-common .central-bg {
     min-height: 9.8rem;
-    padding: 2.2rem 0 0.4rem;
+    padding: 1.1rem 0 0.4rem;
     background: url(../resources/images/common/footer_bg.jpg) center center / cover no-repeat;
   }
 
@@ -47,7 +49,7 @@
   .footer-common {
 
     .central-bg {
-      padding: 0.24rem 0;
+      padding: 0.24rem 0 .5rem;
       background: url(../resources/images/common/footer_bg_sp.jpg) center center / cover no-repeat;
     }
 
@@ -145,7 +147,7 @@
 @include tablet {
   .footer-common-information {
     max-width: 50%;
-    padding: 0 .14rem;
+    padding: 0;
   }
 }
 
@@ -281,6 +283,7 @@
   background: transparent;
   border-bottom: 1px solid #dee2e1;
   color: #48665f;
+  font-family: SVN-Gotham-Book;
 
   &::-webkit-input-placeholder {
     color: #48665f;
@@ -335,6 +338,7 @@
   border-bottom: 1px solid #dee2e1;
   color: #48665f;
   resize: none;
+  font-family: SVN-Gotham-Book;
 
   &::-webkit-input-placeholder {
     color: #48665f;
@@ -613,7 +617,6 @@
 }
 
 .button-top {
-  position: fixed;
   z-index: 999;
   cursor: pointer;
   display: flex;
@@ -644,15 +647,30 @@
 @media print,
 (min-width: 768px) {
   .button-top {
+    position: absolute;
     width: 0.8rem;
     height: 0.8rem;
-    bottom: 0.15rem;
-    left: 0.2rem;
+    bottom: 1.3rem;
+    left: 0.9rem;
+  }
+}
+
+@include tablet {
+  .button-top {
+    width: .6rem;
+    height: .6rem;
+    bottom: .1rem;
+    left: .2rem;
+
+    img {
+      max-width: .3rem;
+    }
   }
 }
 
 @media only screen and (max-width: 767.98px) {
   .button-top {
+    position: fixed;
     width: 0.3rem;
     height: 0.3rem;
     bottom: 0.2rem;
@@ -668,6 +686,7 @@
   .info-list {
     @include reset-list;
     color: rgba($color: #fff, $alpha: .702);
+    font-family: SVN-Gotham-Book;
     text-transform: uppercase;
   }
 
@@ -773,6 +792,7 @@
     background-color: rgba($color: #00604c, $alpha: .6);
     border-radius: 99999px;
     padding: .05rem;
+    margin-left: .1rem;
 
     .button-wrapper {
       width: 0.28rem;

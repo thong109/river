@@ -37,13 +37,13 @@ html.is-dark-bg {
     color: #3d4442;
   }
 
-  .button-top {
-    border-color: #000;
+  // .button-top {
+  //   border-color: #000;
 
-    img {
-      filter: brightness(0);
-    }
-  }
+  //   img {
+  //     filter: brightness(0);
+  //   }
+  // }
 
   .header-logo {
     img {
@@ -61,22 +61,27 @@ html.is-dark-bg {
 }
 
 html.is-dark-bg-02 {
-  .header-icon {
-    border: 1px solid #d3dfdc !important;
+  // .header-icon {
+  //   border: 1px solid #d3dfdc !important;
 
-    &::before {
-      opacity: 0;
-    }
+  //   &::before {
+  //     opacity: 0;
+  //   }
 
-    &::after {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
+  //   &::after {
+  //     transform: translateY(0);
+  //     opacity: 1;
+  //   }
+  // }
 
-  .header-phone,
-  .header-cta {
-    color: #3d4442;
+  // .header-phone,
+  // .header-cta {
+  //   color: #3d4442;
+  // }
+
+  .header-logo {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -173,7 +178,7 @@ html.is-dark-bg-02 {
     position: relative;
 
     img {
-      transition: opacity 0.35s ease,visibility .35s ease;
+      transition: opacity 0.35s ease, visibility .35s ease;
       position: absolute;
       top: 0;
       left: 0;
@@ -344,6 +349,12 @@ html.is-dark-bg-02 {
     }
   }
 
+  @include tablet {
+    .header-logo {
+      width: 1.8rem;
+    }
+  }
+
   @include mobile {
     padding: .14rem 0;
 
@@ -375,7 +386,7 @@ html.is-dark-bg-02 {
     .header-left {
       gap: .14rem;
       flex-direction: row-reverse;
-      margin: -0.16rem -0.05rem 0 0;
+      margin: -0.16rem 0 0 0;
     }
 
     .header-lang {
@@ -384,8 +395,8 @@ html.is-dark-bg-02 {
       gap: .06rem;
 
       svg {
-        width: .07rem;
-        height: .04rem;
+        width: .08rem;
+        height: .08rem;
       }
     }
 
@@ -393,6 +404,7 @@ html.is-dark-bg-02 {
       opacity: 1;
       visibility: visible;
       width: .77rem;
+      height: .5rem;
 
       img {
         width: 100%;
@@ -626,13 +638,13 @@ html.is-dark-bg-02 {
     max-width: 100%;
 
     .navigation-wrapper {
-      padding: 0.72rem 0.25rem 1rem;
+      padding: 0.5rem 0.25rem .3rem;
       background: url(../resources/images/common/menu_bg_sp.jpg) center center/cover no-repeat;
     }
 
     .heading-logo {
       width: .95rem;
-      margin-bottom: .46rem;
+      margin-bottom: .2rem;
     }
 
     .button-close {
@@ -678,7 +690,7 @@ html.is-dark-bg-02 {
 
   @include mobile {
     gap: 0.1rem;
-    margin-top: .6rem;
+    margin-top: .3rem;
 
     .item-wrapper {
       width: 0.3rem;
@@ -763,8 +775,6 @@ html.is-dark-bg-02 {
   }
 
   @include mobile {
-    margin-bottom: 0.85rem;
-
     .menu-item {
       text-align: center;
     }
@@ -894,7 +904,8 @@ html.is-dark-bg-02 {
 
   @include desktop {
     max-width: 16rem;
-    max-height: 90vh;
+    height: 100%;
+    max-height: 60vh;
 
     .popup-body {
       display: flex;
@@ -916,6 +927,8 @@ html.is-dark-bg-02 {
     max-width: 100%;
     max-height: 85vh;
     border-radius: 0.1rem;
+    overflow: hidden scroll;
+    @include scroll-hidden;
 
     .popup-content {
       position: relative;
@@ -938,6 +951,11 @@ html.is-dark-bg-02 {
   padding: 0;
   z-index: 1;
   border-radius: 50%;
+  transition: transform .35s ease;
+
+  &:hover {
+    transform: rotate(180deg);
+  }
 
   @include desktop {
     border: 1px solid rgba(255, 255, 255, .6);
@@ -965,6 +983,8 @@ html.is-dark-bg-02 {
 }
 
 .popup-body {
+  height: 100%;
+
   .popup-title {
     line-height: 1.3;
     font-weight: 400;

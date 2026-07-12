@@ -17,6 +17,7 @@
 
   .title-small {
     font-family: $font-default;
+    font-weight: 400;
   }
 
   &.is-center {
@@ -71,7 +72,7 @@
   @include desktop {
     margin-bottom: 0.24rem;
     font-size: 0.25rem;
-    line-height: calc(60 / 25);
+    line-height: calc(30 / 25);
   }
 
   @include mobile {

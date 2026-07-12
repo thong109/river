@@ -41,7 +41,7 @@
     }
 
     .keyvisual-wrapper {
-      padding: calc(236 / 980 * 100vh) calc(550 / 1920 * 100vw) .5rem;
+      padding: 2.36rem calc(550 / 1920 * 100vw) .5rem;
     }
 
     .keyvisual-title {
@@ -55,23 +55,23 @@
   }
 
   @include tablet {
-    height: 10.5rem !important;
+    height: 9rem !important;
   }
 
   @include mobile {
-    height: 6.4rem !important;
+    min-height: 100svh;
 
     .group-bg {
       background: url(../resources/images/top/keyvisual_background_sp.jpg) center center / cover no-repeat;
     }
 
     .keyvisual-wrapper {
-      padding: 1.2rem 0.2rem;
+      padding: .6rem 0.2rem .5rem;
     }
 
     .keyvisual-title {
-      padding-top: 1.38rem;
-      width: 1.34rem;
+      padding-top: 1.6rem;
+      width: 1.2rem;
       margin: 0 auto;
     }
   }
@@ -104,28 +104,33 @@
   }
 
   @include tablet {
-    .group-bg {
-      background-position: top right -.4rem;
-    }
+    min-height: 7rem;
   }
 
   @include mobile {
-    min-height: 5.45rem;
+    min-height: 5.13rem;
 
     .group-bg {
-      padding: .56rem 0 .2rem;
+      display: block;
+      padding: .72rem 0 .4rem;
       background: url(../resources/images/top/icon_bg_01_sp.jpg) center center / cover no-repeat;
     }
 
+    .icon-wrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .title-common-primary {
-      width: 2rem;
+      width: 1.92rem;
       margin: 0 auto 1.37rem;
     }
 
     .paragraph-common {
-      max-width: 2.61rem;
+      max-width: 2.08rem;
       margin: 0 auto;
-      padding-top: .77rem;
+      padding-top: 1.14rem;
     }
   }
 }
@@ -177,6 +182,8 @@
   }
 
   @include tablet {
+    min-height: 8rem;
+
     .wrapper {
       width: calc(100% - 0.8rem);
     }
@@ -306,6 +313,20 @@
 
     .list-item {
       margin-bottom: .4rem;
+
+      &:first-child {
+        .item-content:first-child {
+          width: 1.8rem;
+          flex: 0 0 auto;
+        }
+      }
+
+      &:last-child {
+        .item-content:first-child {
+          width: 1.8rem;
+          flex: 0 0 auto;
+        }
+      }
     }
 
     .content-list {
@@ -335,11 +356,18 @@
     }
   }
 
+  @include tablet {
+    .list-item {
+      margin-bottom: .2rem;
+    }
+  }
+
   @include mobile {
     margin: 0 auto;
+    padding: 0 .2rem;
 
     .content-title {
-      margin-bottom: .03rem;
+      margin: 0 -0.2rem .03rem 0;
       font-size: .1rem;
       line-height: calc(15 / 10);
     }
@@ -348,7 +376,7 @@
     .content-item,
     .bigger,
     .large {
-      font-size: .175rem;
+      font-size: .16rem;
       line-height: calc(35 / 30);
     }
 
@@ -362,6 +390,20 @@
 
       &:last-child {
         margin-bottom: 0;
+      }
+
+      &:first-child {
+        .item-content:first-child {
+          width: .93rem;
+          flex: 0 0 auto;
+        }
+      }
+
+      &:last-child {
+        .item-content:first-child {
+          width: .93rem;
+          flex: 0 0 auto;
+        }
       }
     }
 
@@ -421,6 +463,7 @@
     width: 1.8rem;
     height: auto;
     gap: .1rem;
+    margin-right: .2rem;
   }
 
   .right-button {
@@ -762,38 +805,49 @@
   }
 
   @include tablet {
+    .group-bg {
+      position: relative;
+      background: #e1e1e1;
+      flex-direction: column-reverse;
+    }
+
     .content-wrapper {
-      padding: 2rem 2rem 0.5rem 1rem;
+      padding: 1rem 1rem 2rem;
+      background: url(../resources/images/top/location_bg_01_sp.jpg) no-repeat center bottom -0.6rem / cover;
+    }
+
+    .location-thumbnail {
+      position: relative;
     }
   }
 
   @include mobile {
     .group-bg {
       flex-direction: column-reverse;
+      background: #e1e1e1;
       position: relative;
+      padding-bottom: .2rem;
     }
 
     .location-content {
-      min-height: 3.9rem;
-      background: url(../resources/images/top/location_bg_01_sp.png) no-repeat top left / cover;
+      min-height: 3.5rem;
+      background: url(../resources/images/top/location_bg_01_sp.jpg) no-repeat top left / cover;
     }
 
     .location-thumbnail {
       position: relative;
-      margin-top: -1rem;
+      margin-top: -.1rem;
     }
 
     .content-wrapper {
-      padding: .48rem .5rem 1.13rem;
+      padding: .48rem .2rem 1.13rem;
     }
 
     .title-common-primary {
-      color: $color-light;
       margin-bottom: .26rem;
     }
 
     .paragraph-common {
-      color: $color-light;
       font-size: .095rem;
       line-height: calc(30 / 19);
     }
@@ -860,7 +914,7 @@
   }
 
   @include mobile {
-    min-height: 6.8rem;
+    min-height: 3.19rem;
 
     .group-bg {
       padding: 0.4rem 0;
@@ -873,7 +927,8 @@
     }
 
     .title-common-primary {
-      padding: 0 0.5rem 0;
+      max-width: 1.75rem;
+      margin: 0 auto;
     }
 
     .slide-controller {
@@ -1009,6 +1064,10 @@
     .slide-content {
       padding: 0 0.2rem;
     }
+
+    .slide-controller {
+      display: none;
+    }
   }
 
   @include mobile {
@@ -1112,7 +1171,7 @@
   }
 
   .title-common-secondary {
-    font-weight: 700;
+    font-weight: 400;
   }
 
   @include desktop {
@@ -1124,13 +1183,23 @@
       padding: 1.62rem 0 0.1rem;
       background: url(../resources/images/top/partner_img_01.jpg) center center / cover no-repeat;
     }
+
+    .title-common-primary .title-large {
+      font-size: .42rem;
+    }
+  }
+
+  @include tablet {
+    .central-bg {
+      padding: .8rem 0;
+    }
   }
 
   @include mobile {
     margin-bottom: -0.02rem;
 
     .central-bg {
-      padding: 0.32rem 0;
+      padding: 0.45rem 0 .3rem;
       background: url(../resources/images/top/partner_img_01_sp.jpg) center center / cover no-repeat;
     }
 
@@ -1192,7 +1261,7 @@
     }
 
     .title-common-secondary {
-      font-size: .12rem;
+      font-size: .11rem;
       line-height: calc(14.4 / 12);
     }
 
@@ -1294,14 +1363,22 @@
   }
 
   @include tablet {
+    .swiper-wrapper {
+      margin-left: 0;
+    }
+
     &+& {
       .swiper-wrapper {
-        margin-left: -0.15rem;
+        margin-left: 0;
       }
 
       .swiper-slide {
         padding: 0 0.3rem;
       }
+    }
+
+    .item-image {
+      text-align: center;
     }
   }
 
@@ -1313,6 +1390,10 @@
 
     .swiper {
       padding-top: 0.04rem;
+    }
+
+    .swiper-wrapper {
+      min-height: 1rem;
     }
 
     .swiper-slide {
@@ -1397,7 +1478,7 @@
       min-height: 9.8rem;
 
       &::before {
-        height: 3.88rem;
+        height: calc(388 / 980 * 100vh);
       }
 
       &::after {
@@ -1418,9 +1499,16 @@
     }
   }
 
+  @include tablet {
+    .central-bg {
+      padding: 1rem 0 0.4rem;
+      min-height: 9rem;
+    }
+  }
+
   @include mobile {
     .central-bg {
-      padding: .3rem 0;
+      padding: .44rem 0 .3rem;
 
       &::before {
         height: 1.78rem;
@@ -1460,6 +1548,8 @@
       }
 
       .item-content {
+        color: #800000;
+
         &::before {
           transform: rotate(45deg);
         }
@@ -1481,6 +1571,7 @@
 
   .item-content {
     position: relative;
+    transition: color .35s ease;
 
     &::before {
       position: absolute;
@@ -1499,6 +1590,7 @@
   .content-title {
     text-transform: uppercase;
     @include text-ellipse(3);
+    font-weight: 400;
   }
 
   .date-day {
@@ -1548,7 +1640,7 @@
     .content-title {
       margin-bottom: 0.64rem;
       font-size: 0.2rem;
-      line-height: calc(3 / 2);
+      line-height: calc(24 / 20);
     }
 
     .date-day {
@@ -1562,8 +1654,12 @@
   }
 
   @include tablet {
+    .swiper {
+      margin-left: 0;
+    }
+
     .list-wrapper {
-      margin: 0 -0.1rem;
+      margin: 0;
     }
 
     .list-item {
@@ -1675,8 +1771,6 @@
 
 .section-top-monopoly {
   .group-bg {
-    background: url(../resources/images/top/monopoly_bg_01.jpg) center center / cover no-repeat;
-
     &::before {
       position: absolute;
       content: "";
@@ -1702,6 +1796,7 @@
       display: flex;
       flex-wrap: wrap;
       @include reset-list;
+      position: relative;
     }
 
     .item-wrapper {
@@ -1735,15 +1830,10 @@
         content: "";
         position: absolute;
         z-index: 1;
-        bottom: 0;
-        left: 0;
         width: 100%;
         height: 100%;
         pointer-events: none;
         inset: 0;
-        background: linear-gradient(to bottom,
-            rgba($color: #004431, $alpha: 0) 40%,
-            rgba($color: #004431, $alpha: 1) 100%);
       }
     }
 
@@ -1780,6 +1870,10 @@
   @include desktop {
     min-height: 9.8rem;
 
+    .group-bg {
+      background: url(../resources/images/top/monopoly_bg_01.jpg) center center / cover no-repeat;
+    }
+
     .wrapper {
       max-width: 18.44rem;
     }
@@ -1804,17 +1898,6 @@
       gap: 1.32rem;
       justify-content: flex-end;
       position: relative;
-
-      &::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        right: 0;
-        left: 2.4rem;
-        height: 1px;
-        border-bottom: 1px solid #fff;
-        opacity: 0.2;
-      }
     }
 
     .title-common-primary {
@@ -1833,24 +1916,44 @@
     }
 
     .list-wrapper {
-      gap: 0.52rem 0;
+      gap: 0.52rem .1rem;
     }
 
     .monopoly-list {
       max-width: 8.37rem;
 
+      .list-wrapper {
+        &::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          right: 0;
+          left: 0;
+          width: 100%;
+          height: 1px;
+          border-bottom: 1px solid #fff;
+          opacity: 0.2;
+        }
+      }
+
       .item-image {
-        width: 2.60rem;
+        width: 100%;
         height: 2.20rem;
+
+        &::after {
+          background: linear-gradient(to bottom,
+              rgba($color: #004431, $alpha: 0) 40%,
+              rgba($color: #004431, $alpha: 1) 100%);
+        }
       }
 
       .item-wrapper {
-        max-width: 2.7rem;
+        max-width: 100%;
         min-height: 2.2rem;
       }
 
       .list-item {
-        width: calc(100% / 3);
+        width: calc((100% - .2rem) / 3);
       }
     }
 
@@ -1892,20 +1995,27 @@
         width: 100%;
       }
     }
+
+    .monopoly-wrapper {
+      display: block;
+    }
+
+    .monopoly-list {
+      margin: 0 auto;
+    }
   }
 
   @include mobile {
-    min-height: 6.8rem;
-
     .group-bg {
+      min-height: 7.07rem;
       position: relative;
-      padding: .8rem 0 .24rem;
+      padding: .75rem 0 .2rem;
+      justify-content: space-between;
       background-image: url(../resources/images/top/monopoly_bg_01_sp.jpg);
     }
 
     .list-item {
-      width: calc(100% / 2);
-      margin-bottom: 0.2rem;
+      width: calc((100% - .1rem) / 2);
     }
 
     .monopoly-list .item-info {
@@ -1914,14 +2024,14 @@
     }
 
     .title-common-primary {
-      width: .685rem;
+      width: .61rem;
       height: auto;
     }
 
     .heading-sub {
-      margin: -0.25rem 0 .12rem;
-      font-size: .225rem;
-      line-height: calc(75 / 45);
+      margin: -0.2rem 0 .12rem;
+      font-size: 0.205rem;
+      line-height: calc(24.3 / 20.5);
     }
 
     .monopoly-decoration {
@@ -1930,7 +2040,7 @@
     }
 
     .monopoly-heading {
-      margin-bottom: 0.4rem;
+      margin-bottom: .94rem;
     }
 
     .monopoly-logo {
@@ -1948,12 +2058,17 @@
       }
 
       .list-item {
-        max-width: 1.4rem;
         margin-bottom: 0.13rem;
       }
 
       .item-image {
-        width: 1.3rem;
+        width: 100%;
+
+        &::after {
+          background: linear-gradient(to bottom,
+              rgba($color: #004431, $alpha: 0) 40%,
+              rgba($color: #004431, $alpha: 1) 90%);
+        }
       }
 
       .item-title {
@@ -2026,7 +2141,7 @@
 
     .architecture-wrapper {
       text {
-        font-size: .2rem;
+        font-size: 20px;
         line-height: calc(30 / 20);
       }
     }
@@ -2034,18 +2149,16 @@
     .content-wrapper {
       max-width: 5.2rem;
       margin-left: auto;
+      padding-top: 1.64rem;
+    }
+
+    .title-common-primary {
+      margin-bottom: .18rem;
     }
   }
 
   @include tablet {
     min-height: 8rem;
-
-    .architecture-wrapper {
-      text {
-        font-size: .25rem;
-        line-height: calc(24 / 20);
-      }
-    }
   }
 
   @include mobile {
@@ -2057,12 +2170,12 @@
     }
 
     .architecture-content {
-      padding: .36rem .5rem;
+      padding: .36rem .2rem;
     }
 
     .architecture-wrapper {
       text {
-        font-size: .2rem;
+        font-size: 20px;
         line-height: calc(30 / 20);
       }
     }
