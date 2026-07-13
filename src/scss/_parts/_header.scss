@@ -780,8 +780,8 @@ html.is-dark-bg-02 {
     }
 
     .item-link {
-      font-size: 0.18rem;
-      line-height: calc(40 / 18);
+      font-size: 0.14rem;
+      line-height: calc(36 / 18);
     }
   }
 }
@@ -882,6 +882,13 @@ html.is-dark-bg-02 {
     visibility: visible;
   }
 
+  .popup-content {
+    background: #00604c url(../resources/images/common/header_bg_02.png) no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   @include mobile {}
 }
 
@@ -905,7 +912,7 @@ html.is-dark-bg-02 {
   @include desktop {
     max-width: 16rem;
     height: 100%;
-    max-height: 60vh;
+    max-height: 76vh;
 
     .popup-body {
       display: flex;
@@ -919,7 +926,14 @@ html.is-dark-bg-02 {
       height: 100%;
       width: 6.8rem;
       border-radius: 0.2rem;
-      padding: 1.15rem 0.7rem 0.5rem;
+      padding: 1rem 0.7rem 0.5rem;
+    }
+  }
+
+  @media print,
+  (min-width:1679px) {
+    .popup-wrapper {
+      max-height: 74vh;
     }
   }
 
@@ -940,8 +954,6 @@ html.is-dark-bg-02 {
 
 .popup-close {
   position: absolute;
-  top: 0.15rem;
-  right: 0.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -959,6 +971,8 @@ html.is-dark-bg-02 {
 
   @include desktop {
     border: 1px solid rgba(255, 255, 255, .6);
+    top: 0.15rem;
+    right: 0.15rem;
 
     svg {
       width: 0.2rem;
@@ -967,9 +981,11 @@ html.is-dark-bg-02 {
   }
 
   @include mobile {
-    width: 0.3rem;
-    height: 0.3rem;
-    border: 1px solid rgba($color: #00604c, $alpha: .6);
+    width: 0.25rem;
+    height: 0.25rem;
+    border: 1px solid rgba($color: #fff, $alpha: .6);
+    top: 0.1rem;
+    right: 0.1rem;
 
     svg {
       width: 0.1rem;
@@ -977,7 +993,7 @@ html.is-dark-bg-02 {
     }
 
     path {
-      fill: #000;
+      fill: #fff;
     }
   }
 }
@@ -1005,6 +1021,14 @@ html.is-dark-bg-02 {
     @include mobile {
       margin-bottom: 0.2rem;
       font-size: 0.22rem;
+    }
+  }
+
+  @include mobile {
+    .popup-image {
+      img {
+        object-position: center calc(100% - .8rem);
+      }
     }
   }
 }

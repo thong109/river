@@ -58,7 +58,7 @@
     padding: 0.6rem 0.2rem 0.5rem;
   }
   .section-top-keyvisual .keyvisual-title {
-    padding-top: 1.6rem;
+    padding-top: 10vh;
     width: 1.2rem;
     margin: 0 auto;
   }
@@ -98,7 +98,7 @@
   .section-top-icon .group-bg {
     display: block;
     padding: 0.72rem 0 0.4rem;
-    background: url(../resources/images/top/icon_bg_01_sp.jpg) center center/cover no-repeat;
+    background: url(../resources/images/top/icon_bg_01_sp.jpg) center right/cover no-repeat;
   }
   .section-top-icon .icon-wrapper {
     display: flex;
@@ -116,6 +116,9 @@
   }
 }
 
+.section-top-overview {
+  overflow: hidden;
+}
 .section-top-overview .group-bg::before {
   position: absolute;
   content: "";
@@ -298,22 +301,21 @@
 @media only screen and (max-width: 767.98px) {
   .list-top-overview {
     margin: 0 auto;
-    padding: 0 0.2rem;
   }
   .list-top-overview .content-title {
     margin: 0 -0.2rem 0.03rem 0;
-    font-size: 0.1rem;
+    font-size: 0.08rem;
     line-height: 1.5;
   }
   .list-top-overview .content-detail,
   .list-top-overview .content-item,
   .list-top-overview .bigger,
   .list-top-overview .large {
-    font-size: 0.16rem;
+    font-size: 0.14rem;
     line-height: 1.1666666667;
   }
   .list-top-overview .small {
-    font-size: 0.14rem;
+    font-size: 0.12rem;
     line-height: 1.1666666667;
   }
   .list-top-overview .list-item {
@@ -323,11 +325,11 @@
     margin-bottom: 0;
   }
   .list-top-overview .list-item:first-child .item-content:first-child {
-    width: 0.93rem;
+    width: 0.767rem;
     flex: 0 0 auto;
   }
   .list-top-overview .list-item:last-child .item-content:first-child {
-    width: 0.93rem;
+    width: 0.767rem;
     flex: 0 0 auto;
   }
   .list-top-overview .item-wrapper.is-full .content-item {
@@ -376,7 +378,6 @@
   width: 1.8rem;
   height: auto;
   gap: 0.1rem;
-  margin-right: 0.2rem;
 }
 .section-top-video .right-button {
   display: flex;
@@ -569,6 +570,9 @@
     width: 0.2rem;
     min-width: 0.4rem;
   }
+  .section-top-video .left-button {
+    margin-right: 0.2rem;
+  }
   .section-top-video .left-button button,
   .section-top-video .right-button button {
     width: 0.15rem;
@@ -585,6 +589,12 @@
   }
 }
 @media only screen and (max-width: 767.98px) {
+  .section-top-video {
+    min-height: 1.4rem;
+  }
+  .section-top-video video {
+    min-height: 1.4rem;
+  }
   .section-top-video .player-vid {
     width: 0.3rem;
     height: 0.3rem;
@@ -943,13 +953,9 @@
   animation: ring 2s infinite;
 }
 .block-top-utilities::after {
-  width: calc(100% + 0.15rem);
-  height: calc(100% + 0.15rem);
   animation-delay: 0s;
 }
 .block-top-utilities::before {
-  width: calc(100% + 0.3rem);
-  height: calc(100% + 0.3rem);
   animation-delay: 1.5s;
 }
 .block-top-utilities .block-title {
@@ -964,6 +970,14 @@
     height: 1.35rem;
     padding: 0.2rem;
   }
+  .block-top-utilities::after {
+    width: calc(100% + 0.15rem);
+    height: calc(100% + 0.15rem);
+  }
+  .block-top-utilities::before {
+    width: calc(100% + 0.3rem);
+    height: calc(100% + 0.3rem);
+  }
   .block-top-utilities .block-title {
     font-size: 0.16rem;
     line-height: 1.2;
@@ -971,9 +985,17 @@
 }
 @media only screen and (max-width: 767.98px) {
   .block-top-utilities {
-    width: 0.68rem;
-    height: 0.68rem;
-    padding: 0.1rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    padding: 0.05rem;
+  }
+  .block-top-utilities::after {
+    width: calc(100% + 0.05rem);
+    height: calc(100% + 0.05rem);
+  }
+  .block-top-utilities::before {
+    width: calc(100% + 0.1rem);
+    height: calc(100% + 0.1rem);
   }
   .block-top-utilities .block-title {
     font-size: 0.08rem;
@@ -1066,7 +1088,7 @@
     height: 0.48rem;
   }
   .list-top-partner .title-common-secondary {
-    font-size: 0.11rem;
+    font-size: 0.09rem;
     line-height: 1.2;
   }
   .list-top-partner .list-wrapper {
@@ -1671,14 +1693,15 @@
 }
 @media only screen and (max-width: 767.98px) {
   .section-top-monopoly .group-bg {
-    min-height: 7.07rem;
+    min-height: 6rem;
     position: relative;
     padding: 0.75rem 0 0.2rem;
     justify-content: space-between;
     background-image: url(../resources/images/top/monopoly_bg_01_sp.jpg);
+    background-position: center left;
   }
   .section-top-monopoly .list-item {
-    width: calc((100% - 0.1rem) / 2);
+    width: calc((100% - 0.05rem) / 2);
   }
   .section-top-monopoly .monopoly-list .item-info {
     font-size: 0.14rem;
@@ -1720,7 +1743,7 @@
     background: linear-gradient(to bottom, rgba(0, 68, 49, 0) 40%, #004431 90%);
   }
   .section-top-monopoly .monopoly-list .item-title {
-    font-size: 0.1rem;
+    font-size: 0.09rem;
   }
 }
 
@@ -1792,14 +1815,14 @@
 }
 @media only screen and (max-width: 767.98px) {
   .section-top-architecture {
-    min-height: 5.92rem;
+    min-height: 5.3rem;
   }
   .section-top-architecture .group-bg {
     justify-content: flex-end;
-    height: 5.92rem;
+    height: 5.3rem;
   }
   .section-top-architecture .architecture-content {
-    padding: 0.36rem 0.2rem;
+    padding: 0.36rem 0.1rem;
   }
   .section-top-architecture .architecture-wrapper text {
     font-size: 20px;

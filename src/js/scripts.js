@@ -1098,6 +1098,8 @@
 
   const initIntro = () => {
     const isTablet = () => window.innerWidth < 1024.98;
+    const maskIntro = document.getElementById("mask");
+    if (!maskIntro) return;
 
     const revealTitleFade = () => {
       document.querySelectorAll('.js-title-fade').forEach((el, i) => {

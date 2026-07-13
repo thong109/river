@@ -817,3 +817,100 @@ input[type="range"]::-moz-range-thumb:active {
 .is-Firefox .progressbar {
   height: 2px;
 }
+
+.pagination-common {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pagination-common .pagination-arrow-wrapper {
+  border-radius: 50%;
+  background: url(../resources/images/common/arrow_icon_05.svg) center center/contain no-repeat;
+  display: block;
+  border: 1px solid #fff;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.pagination-common .pagination-arrow-wrapper.is-prev {
+  transform: rotate(180deg);
+}
+
+.pagination-common .pagination-arrow-wrapper:hover {
+  border-color: #ffbdd6;
+  background: #ffbdd6 url(../resources/images/common/arrow_icon_05.svg) center center/contain no-repeat;
+}
+
+.pagination-common .pagination-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pagination-common .pagination-entry-wrapper {
+  color: rgba(255, 255, 255, 0.502);
+  text-align: center;
+  line-height: 1.2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.pagination-common .pagination-entry-wrapper.is-active {
+  color: #0e312a;
+  background-color: #ffbdd6;
+}
+
+.pagination-common .pagination-entry-wrapper:hover {
+  color: #0e312a;
+  background-color: #ffbdd6;
+}
+
+@media print,
+(min-width: 768px) {
+  .pagination-common {
+    gap: 0.2rem;
+  }
+
+  .pagination-common .pagination-wrapper {
+    gap: 0.1rem;
+  }
+
+  .pagination-common .pagination-arrow-wrapper {
+    width: 0.52rem;
+    height: 0.52rem;
+  }
+
+  .pagination-common .pagination-entry-wrapper {
+    font-size: 0.16rem;
+    width: 0.52rem;
+    height: 0.52rem;
+    padding: 0.08rem 0.1rem 0.04rem;
+  }
+}
+
+@media only screen and (max-width: 767.98px) {
+  .pagination-common {
+    gap: 0.2rem;
+  }
+
+  .pagination-common .pagination-wrapper {
+    gap: 0.1rem;
+  }
+
+  .pagination-common .pagination-arrow-wrapper {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+
+  .pagination-common .pagination-entry-wrapper {
+    font-size: 0.16rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    padding: 0.08rem 0.04rem 0.04rem;
+  }
+}

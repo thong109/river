@@ -9,6 +9,7 @@
   src: url("../resources/fonts/1FTV-VIP-British-Green.ttf") format("truetype");
   font-display: swap;
 }
+
 @font-face {
   font-family: ftv;
   font-style: italic;
@@ -16,6 +17,7 @@
   src: url("../resources/fonts/1FTVVIPBritishGreen-Italic.ttf") format("truetype");
   font-display: swap;
 }
+
 @font-face {
   font-family: SVN-Gotham-Book;
   font-style: normal;
@@ -23,6 +25,7 @@
   src: url("../resources/fonts/SVN-Gotham-Book.otf") format("opentype");
   font-display: swap;
 }
+
 @font-face {
   font-family: SVN-Gotham;
   font-style: normal;
@@ -30,6 +33,7 @@
   src: url("../resources/fonts/SVN-Gotham-Regular.otf") format("opentype");
   font-display: swap;
 }
+
 @font-face {
   font-family: SVN-Aptima;
   font-style: normal;
@@ -37,6 +41,7 @@
   src: url("../resources/fonts/SVN-Aptima.ttf") format("opentype");
   font-display: swap;
 }
+
 @font-face {
   font-family: BeautiqueDisplay;
   font-style: normal;
@@ -44,6 +49,7 @@
   src: url("../resources/fonts/BeautiqueDisplay-Medium.otf") format("opentype");
   font-display: swap;
 }
+
 @font-face {
   font-family: BeautiqueDisplay-Medium;
   font-style: normal;
@@ -70,14 +76,15 @@ html {
     @include scroll-hidden;
 
     min-height: 100vh;
-    font-size: calc(100dvw / 3.1);
+    font-size: calc(100dvw / 2.5);
   }
 }
 
 body {
   background: $color-default;
   color: $color-default;
-  font-family: $font-default;
+  // font-family: $font-default;
+  font-family: SVN-Gotham-Book;
   font-size: $fontsize-default;
   font-weight: $fontweight-default;
   line-height: $lineheight-default;

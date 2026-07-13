@@ -70,7 +70,7 @@
     }
 
     .keyvisual-title {
-      padding-top: 1.6rem;
+      padding-top: 10vh;
       width: 1.2rem;
       margin: 0 auto;
     }
@@ -113,7 +113,7 @@
     .group-bg {
       display: block;
       padding: .72rem 0 .4rem;
-      background: url(../resources/images/top/icon_bg_01_sp.jpg) center center / cover no-repeat;
+      background: url(../resources/images/top/icon_bg_01_sp.jpg) center right / cover no-repeat;
     }
 
     .icon-wrapper {
@@ -136,6 +136,8 @@
 }
 
 .section-top-overview {
+  overflow: hidden;
+
   .group-bg {
     &::before {
       position: absolute;
@@ -364,11 +366,10 @@
 
   @include mobile {
     margin: 0 auto;
-    padding: 0 .2rem;
 
     .content-title {
       margin: 0 -0.2rem .03rem 0;
-      font-size: .1rem;
+      font-size: .08rem;
       line-height: calc(15 / 10);
     }
 
@@ -376,12 +377,12 @@
     .content-item,
     .bigger,
     .large {
-      font-size: .16rem;
+      font-size: .14rem;
       line-height: calc(35 / 30);
     }
 
     .small {
-      font-size: .14rem;
+      font-size: .12rem;
       line-height: calc(28 / 24);
     }
 
@@ -394,14 +395,14 @@
 
       &:first-child {
         .item-content:first-child {
-          width: .93rem;
+          width: 0.767rem;
           flex: 0 0 auto;
         }
       }
 
       &:last-child {
         .item-content:first-child {
-          width: .93rem;
+          width: 0.767rem;
           flex: 0 0 auto;
         }
       }
@@ -463,7 +464,6 @@
     width: 1.8rem;
     height: auto;
     gap: .1rem;
-    margin-right: .2rem;
   }
 
   .right-button {
@@ -680,6 +680,10 @@
       min-width: .4rem;
     }
 
+    .left-button {
+      margin-right: .2rem;
+    }
+
     .left-button button,
     .right-button button {
       width: 0.15rem;
@@ -699,6 +703,12 @@
   }
 
   @include mobile {
+    min-height: 1.4rem;
+
+    video {
+      min-height: 1.4rem;
+    }
+
     .player-vid {
       width: .3rem;
       height: .3rem;
@@ -1118,14 +1128,10 @@
   }
 
   &::after {
-    width: calc(100% + .15rem);
-    height: calc(100% + .15rem);
     animation-delay: 0s;
   }
 
   &::before {
-    width: calc(100% + .3rem);
-    height: calc(100% + .3rem);
     animation-delay: 1.5s;
   }
 
@@ -1141,6 +1147,16 @@
     height: 1.35rem;
     padding: .2rem;
 
+    &::after {
+      width: calc(100% + .15rem);
+      height: calc(100% + .15rem);
+    }
+
+    &::before {
+      width: calc(100% + .3rem);
+      height: calc(100% + .3rem);
+    }
+
     .block-title {
       font-size: .16rem;
       line-height: calc(19.2 / 16);
@@ -1148,9 +1164,19 @@
   }
 
   @include mobile {
-    width: .68rem;
-    height: .68rem;
-    padding: .1rem;
+    width: .6rem;
+    height: .6rem;
+    padding: .05rem;
+
+    &::after {
+      width: calc(100% + .05rem);
+      height: calc(100% + .05rem);
+    }
+
+    &::before {
+      width: calc(100% + .1rem);
+      height: calc(100% + .1rem);
+    }
 
     .block-title {
       font-size: .08rem;
@@ -1261,7 +1287,7 @@
     }
 
     .title-common-secondary {
-      font-size: .11rem;
+      font-size: .09rem;
       line-height: calc(14.4 / 12);
     }
 
@@ -2007,15 +2033,16 @@
 
   @include mobile {
     .group-bg {
-      min-height: 7.07rem;
+      min-height: 6rem;
       position: relative;
       padding: .75rem 0 .2rem;
       justify-content: space-between;
       background-image: url(../resources/images/top/monopoly_bg_01_sp.jpg);
+      background-position: center left;
     }
 
     .list-item {
-      width: calc((100% - .1rem) / 2);
+      width: calc((100% - .05rem) / 2);
     }
 
     .monopoly-list .item-info {
@@ -2072,7 +2099,7 @@
       }
 
       .item-title {
-        font-size: 0.1rem;
+        font-size: 0.09rem;
       }
     }
   }
@@ -2162,15 +2189,15 @@
   }
 
   @include mobile {
-    min-height: 5.92rem;
+    min-height: 5.3rem;
 
     .group-bg {
       justify-content: flex-end;
-      height: 5.92rem;
+      height: 5.3rem;
     }
 
     .architecture-content {
-      padding: .36rem .2rem;
+      padding: .36rem .1rem;
     }
 
     .architecture-wrapper {

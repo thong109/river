@@ -1,0 +1,85 @@
+extends ../_base/_layout.pug
+block vars
+	- var metaTitle = 'The Emerald River Park'
+	- var path = '..'
+	- var page = 'news'
+	- var imgPC = path + '/resources/images/news/'
+	- var imgSP = path + '/resources/images/news/sp/'
+	- var imgCommonPC = path + '/resources/images/common/'
+	- var imgCommonSP = path + '/resources/images/common/sp/'
+	- var videoCommon = path + '/resources/video/'
+
+block content
+	main
+		section.section-news
+			.wrapper
+				h2.title-common-primary
+					span.title-large TIN TỨC
+				.list-top-news
+					ul.list-wrapper
+						li.list-item
+							a.item-wrapper(href="#")
+								.item-image
+									img.object-common(src=imgPC+"news_img_01.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park phát triển mô hình đô thị nghỉ dưỡng ven sông")
+								.item-content
+									h4.content-title The Emerald River Park phát triển mô hình đô thị nghỉ dưỡng ven sông
+									time.content-date
+										span.date-day 18
+										span.date-time .05.2026
+						li.list-item
+							a.item-wrapper(href="#")
+								.item-image
+									img.object-common(src=imgPC+"news_img_02.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong")
+								.item-content
+									h4.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
+									time.content-date
+										span.date-day 18
+										span.date-time .05.2026
+						li.list-item
+							a.item-wrapper(href="#")
+								.item-image
+									img.object-common(src=imgPC+"news_img_03.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong")
+								.item-content
+									h4.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
+									time.content-date
+										span.date-day 18
+										span.date-time .05.2026
+						li.list-item
+							a.item-wrapper(href="#")
+								.item-image
+									img.object-common(src=imgPC+"news_img_01.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park phát triển mô hình đô thị nghỉ dưỡng ven sông")
+								.item-content
+									h4.content-title The Emerald River Park phát triển mô hình đô thị nghỉ dưỡng ven sông
+									time.content-date
+										span.date-day 18
+										span.date-time .05.2026
+						li.list-item
+							a.item-wrapper(href="#")
+								.item-image
+									img.object-common(src=imgPC+"news_img_02.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong")
+								.item-content
+									h4.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
+									time.content-date
+										span.date-day 18
+										span.date-time .05.2026
+						li.list-item
+							a.item-wrapper(href="#")
+								.item-image
+									img.object-common(src=imgPC+"news_img_03.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong")
+								.item-content
+									h4.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
+									time.content-date
+										span.date-day 18
+										span.date-time .05.2026
+					.pagination-common
+						.pagination-arrow
+							span.pagination-arrow-wrapper.is-prev.is-disabled
+						ol.pagination-wrapper
+							li.pagination-news
+								span.pagination-news-wrapper.is-active 01
+							li.pagination-news
+								a.pagination-news-wrapper(href="#") 02
+							li.pagination-news
+								a.pagination-news-wrapper(href="#") 03
+						.pagination-arrow
+							a.pagination-arrow-wrapper.is-next(href="#")

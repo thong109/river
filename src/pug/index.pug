@@ -1,6 +1,6 @@
 extends ./_base/_layout.pug
 block vars
-  - var metaTitle = 'Home'
+  - var metaTitle = 'The Emerald River Park'
   - var path = '.'
   - var page = 'top'
   - var imgPC = path + '/resources/images/top/'
@@ -10,7 +10,7 @@ block vars
   - var videoCommon = path + '/resources/video/'
 
 block content
-  .mask
+  .mask#mask
     .wrap-logo
       svg.load-icon(x="0px" y="0px" viewBox="0 0 153 90")
         path.st0.stroke-line(d="M89.32,28.87c-1.18-0.45-2.36-0.96-3.49-1.52c-7.05-3.6-15.63-4.45-23.1-1.71c-2.23,0.83-4.4,1.91-6.19,3.49c6.98-0.84,14.08-0.44,20.76,1.7c1.45,0.47,2.92,1.02,4.32,1.64c0.89,0.39,1.82,0.85,2.71,1.22c0.71,0.29,1.46,0.57,2.19,0.8c5.32,1.74,11.52,1.67,16.51-1.01c2.13-1.16,4.1-2.69,5.39-4.76C102.3,31.35,95.45,31.24,89.32,28.87")
@@ -165,7 +165,7 @@ block content
               playsinline
               preload="auto"
             )
-              source(src="https://samplelib.com/lib/preview/mp4/sample-5s.mp4" type="video/mp4")
+              source(src=videoCommon+"keyvisual_video.mp4" type="video/mp4")
             .controls.hide
               .left-button
                 .video-time
@@ -459,7 +459,7 @@ block content
                               span.date-time .05.2026
                   .swiper-pagination.sm
                 .news-controller.hero-sub.js-title
-                  a(href="#").button-common-primary.is-right.is-white XEM TẤT CẢ
+                  a(href=path+"/news/").button-common-primary.is-right.is-white XEM TẤT CẢ
       section.panel.section-top-partner.js-bg#section-partner
         .group-central
           .inner
@@ -593,13 +593,13 @@ block content
                         a.trans(href="mailto:theemeraldriverparkofficial@gmail.com") Theemeraldriverparkofficial@gmail.com
                     ul.socials-list
                       li.list-item
-                        a.item-wrapper.trans(href="#" target="_blank" rel="noopener")
+                        a.item-wrapper.trans(href="https://www.facebook.com/terpofficial/" target="_blank" rel="noopener")
                           img.object-common(src=imgCommonPC+"social_icon_01.svg" width="67" height="67" loading="lazy" alt="Facebook")
                       li.list-item
-                        a.item-wrapper.trans(href="#" target="_blank" rel="noopener")
+                        a.item-wrapper.trans(href="https://www.youtube.com/@official.theemeraldriverpark" target="_blank" rel="noopener")
                           img.object-common(src=imgCommonPC+"social_icon_02.svg" width="67" height="67" loading="lazy" alt="Youtube")
                       li.list-item
-                        a.item-wrapper.trans(href="#" target="_blank" rel="noopener")
+                        a.item-wrapper.trans(href="https://www.tiktok.com/@terpofficial" target="_blank" rel="noopener")
                           img.object-common(src=imgCommonPC+"social_icon_03.svg" width="67" height="67" loading="lazy" alt="Tiktok")
                   a.footer-logo.sm.trans.hero-title.js-title(href=path+"/")
                     img.image-common(src=imgCommonPC+"header_logo.svg" width="153" height="90" alt="The emerald river park" loading="lazy")
