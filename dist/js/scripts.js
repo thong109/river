@@ -1099,7 +1099,6 @@
   const initIntro = () => {
     const isTablet = () => window.innerWidth < 1024.98;
     const maskIntro = document.getElementById("mask");
-    if (!maskIntro) return;
 
     const revealTitleFade = () => {
       document.querySelectorAll('.js-title-fade').forEach((el, i) => {
@@ -1114,6 +1113,23 @@
         }, i * 50);
       });
     };
+
+    const startApp = () => {
+      setTimeout(() => {
+        if (!isTablet()) {
+          document.body.style.overflow = "hidden";
+        }
+        app();
+        initMobileAnimations();
+      }, 600);
+    };
+
+    if (!maskIntro) {
+      WindBody.classList.add('showed');
+      revealTitleFade();
+      startApp();
+      return;
+    }
 
     if (!isTablet()) {
       document.body.style.overflow = "hidden";
@@ -1132,7 +1148,6 @@
         if (!isTablet()) {
           revealTitleFade();
         } else {
-          // On mobile, just ensure visibility without the hide-then-show animation
           document.querySelectorAll('.js-title-fade').forEach((el) => {
             el.classList.add('is-show');
           });
@@ -1140,15 +1155,7 @@
       }, 50);
     });
 
-    setTimeout(() => {
-      setTimeout(() => {
-        if (!isTablet()) {
-          document.body.style.overflow = "hidden";
-        }
-        app();
-        initMobileAnimations();
-      }, 600);
-    }, 1200);
+    startApp();
   };
 
   const scrollPage = () => {
