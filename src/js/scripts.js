@@ -118,14 +118,12 @@
     const subs = panels.map((p) => Array.from(p.querySelectorAll(".hero-sub")).filter(Boolean));
     const stage = document.querySelector(".slider-stage");
     const navEl = document.getElementById("nav");
-    const navItems = navEl.querySelectorAll(".nav-item");
+    const navItems = navEl ? navEl.querySelectorAll(".nav-item") : [];
     const headerLogo = document.getElementById("logo-primary");
 
     if (
       !headerLogo ||
-      !navEl ||
       !stage ||
-      !navItems.length ||
       !panels ||
       !outers ||
       !inners ||
@@ -186,89 +184,93 @@
     };
 
     /* ---------------- NAV ---------------- */
-    navItems.forEach((item, idx) => {
-      item.addEventListener("click", () => {
-        if (s.navLock) return;
+    if (navItems.length) {
+      navItems.forEach((item, idx) => {
+        item.addEventListener("click", () => {
+          if (s.navLock) return;
 
-        if (isTablet()) {
-          const target = document.getElementById(item.dataset.target);
-          if (!target) return;
-          target.scrollIntoView({
-            behavior: "smooth",
-          });
-          return;
-        }
-
-        if (idx < SLIDER_COUNT) {
-          if (!s.active) {
-            s.navLock = true;
-            relock(idx, () => (s.navLock = false));
-          } else {
-            if (s.animating) return;
-            goto(idx, idx > s.cur ? 1 : -1);
+          if (isTablet()) {
+            const target = document.getElementById(item.dataset.target);
+            if (!target) return;
+            target.scrollIntoView({
+              behavior: "smooth",
+            });
+            return;
           }
-        } else {
-          const target = document.getElementById(item.dataset.target);
-          if (!target) return;
 
-          s.navLock = true;
-          updateNavByTarget(item.dataset.target);
-
-          const normalScroll = document.querySelector(".normal-scroll");
-
-          release(() => {
-            if (normalScroll) {
-              const y = getOffset(target, normalScroll);
-
-              window.scrollTo({
-                top: y,
-                behavior: "smooth",
-              });
+          if (idx < SLIDER_COUNT) {
+            if (!s.active) {
+              s.navLock = true;
+              relock(idx, () => (s.navLock = false));
             } else {
-              target.scrollIntoView({
-                behavior: "smooth",
-              });
+              if (s.animating) return;
+              goto(idx, idx > s.cur ? 1 : -1);
             }
+          } else {
+            const target = document.getElementById(item.dataset.target);
+            if (!target) return;
 
-            setTimeout(() => (s.navLock = false), 1000);
-          });
-        }
+            s.navLock = true;
+            updateNavByTarget(item.dataset.target);
+
+            const normalScroll = document.querySelector(".normal-scroll");
+
+            release(() => {
+              if (normalScroll) {
+                const y = getOffset(target, normalScroll);
+
+                window.scrollTo({
+                  top: y,
+                  behavior: "smooth",
+                });
+              } else {
+                target.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }
+
+              setTimeout(() => (s.navLock = false), 1000);
+            });
+          }
+        });
       });
-    });
+    }
 
     const mobileLinks = document.querySelectorAll(
       ".navigation-menu .item-link",
     );
 
-    mobileLinks.forEach((link) => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
+    if (mobileLinks.length) {
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
 
-        const hash = (link.getAttribute("href") || "").split("#")[1];
-        const panelIndex = panels.findIndex((panel) => panel.id === hash);
-        const navItem = Array.from(navItems).find(
-          (item) => item.dataset.target === hash,
-        );
-        if (!navItem && panelIndex < 0) return;
+          const hash = (link.getAttribute("href") || "").split("#")[1];
+          const panelIndex = panels.findIndex((panel) => panel.id === hash);
+          const navItem = Array.from(navItems).find(
+            (item) => item.dataset.target === hash,
+          );
+          if (!navItem && panelIndex < 0) return;
 
-        window.dispatchEvent(new CustomEvent("header:close-menu"));
+          window.dispatchEvent(new CustomEvent("header:close-menu"));
 
-        setTimeout(() => {
-          if (s.active) {
-            observer?.enable();
-          }
+          setTimeout(() => {
+            if (s.active) {
+              observer?.enable();
+            }
 
-          if (panelIndex >= 0 && !s.active) {
-            s.navLock = true;
-            relock(panelIndex, () => (s.navLock = false));
-          } else if (panelIndex >= 0 && !s.animating) {
-            goto(panelIndex, panelIndex > s.cur ? 1 : -1);
-          } else if (navItem) {
-            navItem.click();
-          }
-        }, 550);
+            if (panelIndex >= 0 && !s.active) {
+              s.navLock = true;
+              relock(panelIndex, () => (s.navLock = false));
+            } else if (panelIndex >= 0 && !s.animating) {
+              goto(panelIndex, panelIndex > s.cur ? 1 : -1);
+            } else if (navItem) {
+              navItem.click();
+            }
+          }, 550);
+        });
       });
-    });
+    }
 
     /* ---------------- GOTO ---------------- */
     const goto = (i, dir, cb) => {
@@ -617,66 +619,68 @@
       );
     }
 
-    const sectionIds = Array.from(navItems)
-      .map((n) => n.dataset.target)
-      .filter(Boolean);
+    if (navItems.length) {
+      const sectionIds = Array.from(navItems)
+        .map((n) => n.dataset.target)
+        .filter(Boolean);
 
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+      const sections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
 
-    if (sections.length) {
-      const scrollSections = sections.filter(
-        (sec) => !sec.classList.contains("panel"),
-      );
-      const bgSections = scrollSections.filter((sec) =>
-        sec.classList.contains("js-bg"),
-      );
+      if (sections.length) {
+        const scrollSections = sections.filter(
+          (sec) => !sec.classList.contains("panel"),
+        );
+        const bgSections = scrollSections.filter((sec) =>
+          sec.classList.contains("js-bg"),
+        );
 
-      const updateDarkBg = () => {
-        if (window.__APP_STATE__?.sliderState?.active) {
-          return;
-        }
-        const anyVisible = bgSections.some((sec) => {
-          const rect = sec.getBoundingClientRect();
-          return rect.top < window.innerHeight && rect.bottom > 0;
-        });
-        document.documentElement.classList.toggle("is-dark-bg", anyVisible);
-      };
-
-      const updateNavOnScroll = () => {
-        if (window.__APP_STATE__?.sliderState?.active) return;
-        if (s.navLock) return;
-
-        let best = null;
-        let bestDist = Infinity;
-        scrollSections.forEach((sec) => {
-          const rect = sec.getBoundingClientRect();
-          if (rect.bottom > 0) {
-            const dist = Math.abs(rect.top);
-            if (dist < bestDist) {
-              bestDist = dist;
-              best = sec;
-            }
+        const updateDarkBg = () => {
+          if (window.__APP_STATE__?.sliderState?.active) {
+            return;
           }
+          const anyVisible = bgSections.some((sec) => {
+            const rect = sec.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
+          });
+          document.documentElement.classList.toggle("is-dark-bg", anyVisible);
+        };
+
+        const updateNavOnScroll = () => {
+          if (window.__APP_STATE__?.sliderState?.active) return;
+          if (s.navLock) return;
+
+          let best = null;
+          let bestDist = Infinity;
+          scrollSections.forEach((sec) => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.bottom > 0) {
+              const dist = Math.abs(rect.top);
+              if (dist < bestDist) {
+                bestDist = dist;
+                best = sec;
+              }
+            }
+          });
+          if (best) updateNavByTarget(best.id);
+        };
+
+        window.addEventListener("scroll", updateDarkBg, {
+          passive: true,
         });
-        if (best) updateNavByTarget(best.id);
-      };
+        window.addEventListener("scroll", updateNavOnScroll, {
+          passive: true,
+        });
 
-      window.addEventListener("scroll", updateDarkBg, {
-        passive: true,
-      });
-      window.addEventListener("scroll", updateNavOnScroll, {
-        passive: true,
-      });
-
-      const origRelease = release;
-      window.addEventListener("slider:released", () => {
-        setTimeout(() => {
-          updateDarkBg();
-          updateNavOnScroll();
-        }, 650);
-      });
+        const origRelease = release;
+        window.addEventListener("slider:released", () => {
+          setTimeout(() => {
+            updateDarkBg();
+            updateNavOnScroll();
+          }, 650);
+        });
+      }
     }
   };
 
