@@ -1,0 +1,233 @@
+@charset "utf-8";
+@use "_base/base"as *;
+
+.section-top-location {
+  .location-thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .location-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  .content-wrapper {
+    height: 100%;
+    width: 100%;
+  }
+
+  .js-map {
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  .thumbnail-wrapper {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+  }
+
+  .thumbnail-inner {
+    width: 100%;
+    height: 100%;
+  }
+
+  .paragraph-common {
+    color: #031e18;
+  }
+
+  @include desktop {
+    min-height: 9.8rem;
+
+    .title-common-primary {
+      margin-bottom: .45rem;
+    }
+
+    .content-wrapper {
+      background: url(../resources/images/common/location_bg_01.png) no-repeat top left;
+      max-width: 10.66rem;
+      background-size: 10.66rem 100%;
+      padding: 2.52rem 2.7rem 0.5rem 1.52rem;
+    }
+
+    .paragraph-common {
+      max-width: 4.1rem;
+      font-size: .19rem;
+      line-height: calc(30 / 19);
+    }
+
+    .thumbnail-inner {
+      transform: scale(1) !important;
+    }
+  }
+
+  @include tablet {
+    .group-bg {
+      position: relative;
+      background: #e1e1e1;
+      flex-direction: column-reverse;
+    }
+
+    .content-wrapper {
+      padding: 1rem 1rem 2rem;
+      background: url(../resources/images/common/location_bg_01_sp.jpg) no-repeat center bottom -0.6rem / cover;
+    }
+
+    .location-thumbnail {
+      position: relative;
+    }
+  }
+
+  @include mobile {
+    .group-bg {
+      flex-direction: column-reverse;
+      background: #e1e1e1;
+      position: relative;
+      padding-bottom: .2rem;
+    }
+
+    .location-content {
+      min-height: 3.5rem;
+      background: url(../resources/images/common/location_bg_01_sp.jpg) no-repeat top left / cover;
+    }
+
+    .location-thumbnail {
+      position: relative;
+      margin-top: -.1rem;
+    }
+
+    .content-wrapper {
+      padding: .48rem .2rem 1.13rem;
+    }
+
+    .title-common-primary {
+      margin-bottom: .26rem;
+    }
+
+    .paragraph-common {
+      font-size: .095rem;
+      line-height: calc(30 / 19);
+    }
+  }
+}
+
+.section-top-regional {
+  @include desktop {
+    min-height: 9.8rem;
+
+    .group-bg {
+      padding: 0.3rem 0;
+      background: url(../resources/images/location/regional_bg_01.jpg) center center / cover no-repeat;
+    }
+
+    .title-common-primary {
+      margin-bottom: 0.18rem;
+
+      .title-large {
+        font-size: 0.42rem;
+      }
+    }
+
+    .paragraph-common {
+      font-size: 0.19rem;
+      line-height: calc(30 / 19);
+    }
+
+    .regional-wrapper {
+      max-width: 5.58rem;
+      margin-left: auto;
+      padding-right: 0.9rem;
+    }
+  }
+
+  @include tablet {
+    min-height: 8rem;
+  }
+}
+
+.list-location-regional {
+  .list-wrapper {
+    @include reset-list;
+  }
+
+  .item-time {
+    font-family: $font-beautique;
+    font-weight: 500;
+    filter: drop-shadow(1.5px 2.598px 0px rgba(5, 53, 36, 0.3));
+    display: flex;
+    align-items: flex-start;
+    gap: 0.05rem;
+    margin: 0;
+  }
+
+  .time-number,
+  .time-text {
+    background: linear-gradient(to bottom,
+        #f8e9a8 0%,
+        #ead892 35%,
+        #d2b56e 70%,
+        #be9857 100%);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .item-text {
+    color: #f8faf9;
+    margin: 0;
+  }
+
+  @include desktop {
+    margin-top: 0.5rem;
+
+    .list-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .list-item:nth-child(1) {
+      grid-column: 1;
+    }
+
+    .list-item:nth-child(2) {
+      grid-column: 1;
+    }
+
+    .list-item:nth-child(3) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .list-item:nth-child(4) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .list-item:nth-child(5) {
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    .time-number {
+      font-size: 0.68rem;
+    }
+
+    .time-text {
+      padding-top: 0.12rem;
+      font-size: 0.24rem;
+    }
+
+    .item-text {
+      margin-top: -0.16rem;
+      font-size: 0.18rem;
+      line-height: calc(26 / 18);
+    }
+  }
+}

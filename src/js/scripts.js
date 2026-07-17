@@ -118,14 +118,12 @@
     const subs = panels.map((p) => Array.from(p.querySelectorAll(".hero-sub")).filter(Boolean));
     const stage = document.querySelector(".slider-stage");
     const navEl = document.getElementById("nav");
-    const navItems = navEl.querySelectorAll(".nav-item");
+    const navItems = navEl ? navEl.querySelectorAll(".nav-item") : [];
     const headerLogo = document.getElementById("logo-primary");
 
     if (
       !headerLogo ||
-      !navEl ||
       !stage ||
-      !navItems.length ||
       !panels ||
       !outers ||
       !inners ||
@@ -186,89 +184,101 @@
     };
 
     /* ---------------- NAV ---------------- */
-    navItems.forEach((item, idx) => {
-      item.addEventListener("click", () => {
-        if (s.navLock) return;
+    if (navItems.length) {
+      navItems.forEach((item, idx) => {
+        item.addEventListener("click", () => {
+          if (s.navLock) return;
 
-        if (isTablet()) {
-          const target = document.getElementById(item.dataset.target);
-          if (!target) return;
-          target.scrollIntoView({
-            behavior: "smooth",
-          });
-          return;
-        }
-
-        if (idx < SLIDER_COUNT) {
-          if (!s.active) {
-            s.navLock = true;
-            relock(idx, () => (s.navLock = false));
-          } else {
-            if (s.animating) return;
-            goto(idx, idx > s.cur ? 1 : -1);
+          if (isTablet()) {
+            const target = document.getElementById(item.dataset.target);
+            if (!target) return;
+            target.scrollIntoView({
+              behavior: "smooth",
+            });
+            return;
           }
-        } else {
-          const target = document.getElementById(item.dataset.target);
-          if (!target) return;
 
-          s.navLock = true;
-          updateNavByTarget(item.dataset.target);
-
-          const normalScroll = document.querySelector(".normal-scroll");
-
-          release(() => {
-            if (normalScroll) {
-              const y = getOffset(target, normalScroll);
-
-              window.scrollTo({
-                top: y,
-                behavior: "smooth",
-              });
+          if (idx < SLIDER_COUNT) {
+            if (!s.active) {
+              s.navLock = true;
+              relock(idx, () => (s.navLock = false));
             } else {
-              target.scrollIntoView({
-                behavior: "smooth",
-              });
+              if (s.animating) return;
+              goto(idx, idx > s.cur ? 1 : -1);
             }
+          } else {
+            const target = document.getElementById(item.dataset.target);
+            if (!target) return;
 
-            setTimeout(() => (s.navLock = false), 1000);
-          });
-        }
+            s.navLock = true;
+            updateNavByTarget(item.dataset.target);
+
+            const normalScroll = document.querySelector(".normal-scroll");
+
+            release(() => {
+              if (normalScroll) {
+                const y = getOffset(target, normalScroll);
+
+                window.scrollTo({
+                  top: y,
+                  behavior: "smooth",
+                });
+              } else {
+                target.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }
+
+              setTimeout(() => (s.navLock = false), 1000);
+            });
+          }
+        });
       });
-    });
+    }
 
     const mobileLinks = document.querySelectorAll(
       ".navigation-menu .item-link",
     );
 
-    mobileLinks.forEach((link) => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-
-        const hash = (link.getAttribute("href") || "").split("#")[1];
-        const panelIndex = panels.findIndex((panel) => panel.id === hash);
-        const navItem = Array.from(navItems).find(
-          (item) => item.dataset.target === hash,
-        );
-        if (!navItem && panelIndex < 0) return;
-
-        window.dispatchEvent(new CustomEvent("header:close-menu"));
-
-        setTimeout(() => {
-          if (s.active) {
-            observer?.enable();
+    if (mobileLinks.length) {
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href") || "";
+          const hash = href.split("#")[1];
+          
+          // If no hash, allow normal navigation
+          if (!hash) {
+            window.dispatchEvent(new CustomEvent("header:close-menu"));
+            return;
           }
+          
+          e.preventDefault();
 
-          if (panelIndex >= 0 && !s.active) {
-            s.navLock = true;
-            relock(panelIndex, () => (s.navLock = false));
-          } else if (panelIndex >= 0 && !s.animating) {
-            goto(panelIndex, panelIndex > s.cur ? 1 : -1);
-          } else if (navItem) {
-            navItem.click();
-          }
-        }, 550);
+          const panelIndex = panels.findIndex((panel) => panel.id === hash);
+          const navItem = Array.from(navItems).find(
+            (item) => item.dataset.target === hash,
+          );
+          if (!navItem && panelIndex < 0) return;
+
+          window.dispatchEvent(new CustomEvent("header:close-menu"));
+
+          setTimeout(() => {
+            if (s.active) {
+              observer?.enable();
+            }
+
+            if (panelIndex >= 0 && !s.active) {
+              s.navLock = true;
+              relock(panelIndex, () => (s.navLock = false));
+            } else if (panelIndex >= 0 && !s.animating) {
+              goto(panelIndex, panelIndex > s.cur ? 1 : -1);
+            } else if (navItem) {
+              navItem.click();
+            }
+          }, 550);
+        });
       });
-    });
+    }
 
     /* ---------------- GOTO ---------------- */
     const goto = (i, dir, cb) => {
@@ -617,66 +627,68 @@
       );
     }
 
-    const sectionIds = Array.from(navItems)
-      .map((n) => n.dataset.target)
-      .filter(Boolean);
+    if (navItems.length) {
+      const sectionIds = Array.from(navItems)
+        .map((n) => n.dataset.target)
+        .filter(Boolean);
 
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+      const sections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
 
-    if (sections.length) {
-      const scrollSections = sections.filter(
-        (sec) => !sec.classList.contains("panel"),
-      );
-      const bgSections = scrollSections.filter((sec) =>
-        sec.classList.contains("js-bg"),
-      );
+      if (sections.length) {
+        const scrollSections = sections.filter(
+          (sec) => !sec.classList.contains("panel"),
+        );
+        const bgSections = scrollSections.filter((sec) =>
+          sec.classList.contains("js-bg"),
+        );
 
-      const updateDarkBg = () => {
-        if (window.__APP_STATE__?.sliderState?.active) {
-          return;
-        }
-        const anyVisible = bgSections.some((sec) => {
-          const rect = sec.getBoundingClientRect();
-          return rect.top < window.innerHeight && rect.bottom > 0;
-        });
-        document.documentElement.classList.toggle("is-dark-bg", anyVisible);
-      };
-
-      const updateNavOnScroll = () => {
-        if (window.__APP_STATE__?.sliderState?.active) return;
-        if (s.navLock) return;
-
-        let best = null;
-        let bestDist = Infinity;
-        scrollSections.forEach((sec) => {
-          const rect = sec.getBoundingClientRect();
-          if (rect.bottom > 0) {
-            const dist = Math.abs(rect.top);
-            if (dist < bestDist) {
-              bestDist = dist;
-              best = sec;
-            }
+        const updateDarkBg = () => {
+          if (window.__APP_STATE__?.sliderState?.active) {
+            return;
           }
+          const anyVisible = bgSections.some((sec) => {
+            const rect = sec.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
+          });
+          document.documentElement.classList.toggle("is-dark-bg", anyVisible);
+        };
+
+        const updateNavOnScroll = () => {
+          if (window.__APP_STATE__?.sliderState?.active) return;
+          if (s.navLock) return;
+
+          let best = null;
+          let bestDist = Infinity;
+          scrollSections.forEach((sec) => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.bottom > 0) {
+              const dist = Math.abs(rect.top);
+              if (dist < bestDist) {
+                bestDist = dist;
+                best = sec;
+              }
+            }
+          });
+          if (best) updateNavByTarget(best.id);
+        };
+
+        window.addEventListener("scroll", updateDarkBg, {
+          passive: true,
         });
-        if (best) updateNavByTarget(best.id);
-      };
+        window.addEventListener("scroll", updateNavOnScroll, {
+          passive: true,
+        });
 
-      window.addEventListener("scroll", updateDarkBg, {
-        passive: true,
-      });
-      window.addEventListener("scroll", updateNavOnScroll, {
-        passive: true,
-      });
-
-      const origRelease = release;
-      window.addEventListener("slider:released", () => {
-        setTimeout(() => {
-          updateDarkBg();
-          updateNavOnScroll();
-        }, 650);
-      });
+        const origRelease = release;
+        window.addEventListener("slider:released", () => {
+          setTimeout(() => {
+            updateDarkBg();
+            updateNavOnScroll();
+          }, 650);
+        });
+      }
     }
   };
 
@@ -1099,7 +1111,6 @@
   const initIntro = () => {
     const isTablet = () => window.innerWidth < 1024.98;
     const maskIntro = document.getElementById("mask");
-    if (!maskIntro) return;
 
     const revealTitleFade = () => {
       document.querySelectorAll('.js-title-fade').forEach((el, i) => {
@@ -1114,6 +1125,23 @@
         }, i * 50);
       });
     };
+
+    const startApp = () => {
+      setTimeout(() => {
+        if (!isTablet()) {
+          document.body.style.overflow = "hidden";
+        }
+        app();
+        initMobileAnimations();
+      }, 600);
+    };
+
+    if (!maskIntro) {
+      WindBody.classList.add('showed');
+      revealTitleFade();
+      startApp();
+      return;
+    }
 
     if (!isTablet()) {
       document.body.style.overflow = "hidden";
@@ -1132,7 +1160,6 @@
         if (!isTablet()) {
           revealTitleFade();
         } else {
-          // On mobile, just ensure visibility without the hide-then-show animation
           document.querySelectorAll('.js-title-fade').forEach((el) => {
             el.classList.add('is-show');
           });
@@ -1140,15 +1167,7 @@
       }, 50);
     });
 
-    setTimeout(() => {
-      setTimeout(() => {
-        if (!isTablet()) {
-          document.body.style.overflow = "hidden";
-        }
-        app();
-        initMobileAnimations();
-      }, 600);
-    }, 1200);
+    startApp();
   };
 
   const scrollPage = () => {
@@ -1668,6 +1687,9 @@
     const sliders = document.querySelectorAll('.js-utilities-slider');
     if (!sliders.length) return;
     const isTablet = () => window.innerWidth < 1024.98;
+    const num1 = isTablet() ? .5 : .75;
+    const num2 = isTablet() ? .5 : .75;
+    const num3 = isTablet() ? .5 : .75;
 
     sliders.forEach((slider) => {
       new Swiper(slider, {
@@ -1708,16 +1730,16 @@
             let swiper = this;
             for (let i = 0; i < swiper.slides.length; i++) {
               $(".slide-img", swiper.slides[i]).attr({
-                "data-swiper-parallax": (!isTablet() ? 0.75 : .3) * swiper.width,
+                "data-swiper-parallax": !isTablet() ? 0.75 : .3 * swiper.width,
                 "data-swiper-parallax-opacity": 1
               });
 
               $(".utilities-detail", swiper.slides[i]).attr({
-                "data-swiper-parallax": (!isTablet() ? 0.65 : .3) * swiper.width
+                "data-swiper-parallax": !isTablet() ? 0.65 : .3 * swiper.width
               });
 
               $(".block-top-utilities", swiper.slides[i]).attr({
-                "data-swiper-parallax": (!isTablet() ? 0.5 : .3) * swiper.width
+                "data-swiper-parallax": !isTablet() ? 0.5 : .3 * swiper.width
               });
             }
           },
@@ -1736,33 +1758,13 @@
     if (isDesktop()) {
       const toggleDesktop = () => {
         const s = window.__APP_STATE__?.sliderState;
-
-        // If sliderState doesn't exist (pages without app()), use scroll-based behavior
-        if (!s) {
-          const threshold = 300;
-          const scrollTop = $(window).scrollTop();
-          $btn.toggleClass("is-active", scrollTop > threshold);
-          return;
-        }
-
-        const hidden = s?.active && s?.cur <= 0;
+        const hidden = !s || (s?.active && s?.cur <= 0);
         $btn.toggleClass("is-active", !hidden);
       };
 
       toggleDesktop();
       window.addEventListener("slider:panel-change", toggleDesktop);
       window.addEventListener("slider:released", toggleDesktop);
-
-      // Set up scroll listener for pages without sliderState
-      const scrollHandler = () => {
-        const s = window.__APP_STATE__?.sliderState;
-        if (!s) {
-          const scrollTop = $(window).scrollTop();
-          const threshold = 300;
-          $btn.toggleClass("is-active", scrollTop > threshold);
-        }
-      };
-      $(window).on("scroll", scrollHandler);
 
       $btn.on("click", () => {
         const s = window.__APP_STATE__?.sliderState;
