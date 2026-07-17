@@ -1,0 +1,153 @@
+extends ../../_base/_layout.pug
+block vars
+  - var metaTitle = 'The Emerald River Park'
+  - var path = '../..'
+  - var page = 'news'
+  - var imgPC = path + '/resources/images/news/'
+  - var imgSP = path + '/resources/images/news/sp/'
+  - var imgCommonPC = path + '/resources/images/common/'
+  - var imgCommonSP = path + '/resources/images/common/sp/'
+  - var videoCommon = path + '/resources/video/'
+
+block content
+  main
+    section.section-news-article
+      .wrapper
+        .article-wrapper
+          time.article-date(datetime="18/05/2026")
+            span.date-day 18
+            span.date-time .05.2026
+          h1.article-title Tập đoàn Lê Phong ký kết hợp tác chiến lược<br class="md">phát triển dự án The Emerald River Park
+          .article-post
+            .post-content
+              p
+                strong DNVN - Ngày 11/5, Tập đoàn Lê Phong chính thức ký kết hợp tác chiến lược cùng các đối tác hàng đầu để phát triển dự án khu căn hộ cao cấp The Emerald River Park (Dòng Sông Ngọc Lục Bảo). Đây được xem là chiến lược phát triển dòng căn hộ cao cấp ven sông của Tập đoàn Lê Phong tại khu vực phường Lái Thiêu, TP Hồ Chí Minh.
+              p Lễ ký kết hợp tác chiến lược lần này quy tụ các đơn vị uy tín trong nhiều lĩnh vực. Theo đó, Tập đoàn Lê Phong đã chính thức thiết lập mối quan hệ hợp tác toàn diện với các thương hiệu uy tín trong và ngoài nước. Sự hiện diện của các đối tác này chính là “bảo chứng vàng” cho chất lượng, tiến độ và giá trị gia tăng bền vững của dự án trong tương lai.
+              .wp-caption.aligncenter
+                img(src=imgPC+"news_img_04.jpg" alt="Đại diện Tập đoàn Lê Phong và đối tác ký kết thoả thuận ngày 11/5.")
+                p.wp-caption-text Đại diện Tập đoàn Lê Phong và đối tác ký kết thoả thuận ngày 11/5.
+              h2 Đánh dấu một cột mốc mới trên hành trình phát triển mạnh mẽ
+              p Phát biểu tại buổi lễ, ông Bùi Ngươn Phong – Chủ tịch HĐQT, nhà sáng lập hệ sinh thái tập đoàn Lê Phong, nhấn mạnh: “Sự kiện lần này đánh dấu một cột mốc mới trên hành trình phát triển mạnh mẽ của tập đoàn Lê Phong. Bằng tất cả tâm huyết và sự chuẩn bị kỹ lưỡng, Lê Phong cùng các đối tác cam kết kiến tạo The Emerald River Park trở thành khu căn hộ cao cấp ven sông với quy hoạch đồng bộ, chất lượng xây dựng vượt trội và hệ tiện ích chuẩn nghỉ dưỡng. Chúng tôi tin rằng sự đồng hành của các đơn vị hàng đầu sẽ góp phần mang đến một sản phẩm bất động sản bền vững, đáp ứng nhu cầu an cư và đầu tư ngày càng cao của thị trường”.
+              .wp-caption.aligncenter
+                img(src=imgPC+"news_img_05.jpg" alt="Phối cảnh dự án The Emerald River Park.")
+                p.wp-caption-text Phối cảnh dự án The Emerald River Park.
+              p Phát triển theo định hướng “đô thị nghỉ dưỡng ven sông”, The Emerald River Park sở hữu nhiều lợi thế nổi bật như vị trí cận thủy hiếm có, hệ tiện ích đa tầng từ mặt đất đến tầng cao. Đặc biệt, dự án tiên phong định hình xu hướng “giao thông xanh” với bến du thuyền đẳng cấp 5 sao ngay trước khu căn hộ.
+            .article-controller
+              p Chia sẽ:
+              .controller-list
+                a.list-item.trans(href="" target="_blank")
+                  img.object-common(src=imgPC+"social_icon_01.svg" width="60" height="60" loading="lazy" alt="Facebook")
+                a.list-item.trans(href="#" target="_blank")
+                  img.object-common(src=imgPC+"social_icon_02.svg" width="60" height="60" loading="lazy" alt="Zalo")
+      .article-related
+        h2.title-common-primary
+          span.title-large TIN TỨC KHÁC
+        .list-top-news
+          ul.list-wrapper
+            li.list-item
+              a.item-wrapper(href=path+"/news/detail/")
+                .item-image
+                  img.object-common(src=imgPC+"news_img_01.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park phát triển mô hình đô thị nghỉ dưỡng ven sông")
+                .item-content
+                  h4.content-title The Emerald River Park phát triển mô hình đô thị nghỉ dưỡng ven sông
+                  time.content-date
+                    span.date-day 18
+                    span.date-time .05.2026
+            li.list-item
+              a.item-wrapper(href=path+"/news/detail/")
+                .item-image
+                  img.object-common(src=imgPC+"news_img_02.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong")
+                .item-content
+                  h4.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
+                  time.content-date
+                    span.date-day 18
+                    span.date-time .05.2026
+            li.list-item
+              a.item-wrapper(href=path+"/news/detail/")
+                .item-image
+                  img.object-common(src=imgPC+"news_img_03.jpg" width="432" height="288" loading="lazy" alt="The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong")
+                .item-content
+                  h4.content-title The Emerald River Park – Hướng đi khác biệt của Tập đoàn Lê Phong
+                  time.content-date
+                    span.date-day 18
+                    span.date-time .05.2026
+    section.panel.footer-common
+      .group-central
+        .inner
+          .central-bg
+            .wrapper
+              a.button-top.fixed-element.js-button-top(href="#")
+                img(src=imgCommonPC+"arrow_top.svg" width="30" height="17" loading="lazy" alt="Lên đầu trang")
+              a.footer-logo.md.trans.hero-title.js-title(href=path+"/")
+                img.image-common(src=imgCommonPC+"header_logo.svg" width="153" height="90" alt="The emerald river park" loading="lazy")
+              .footer-wrapper.hero-title.js-title
+                .footer-common-information
+                  ul.information-list
+                    li.list-item
+                      p.item-title vị trí dự án:
+                      address Tọa lạc tại phường Lái Thiêu, TP.HCM
+                    li.list-item
+                      p.item-title VỊ TRÍ Sales Gallary:
+                      address Số 68, Đường Đê Bao, KP. Bình Đức, <br>P. Lái Thiêu, TP. Hồ Chí Minh
+                    li.list-item
+                      p.item-title Hotline:
+                      a.item-phone.trans(href="tel:1900 2663") 1900 2663
+                    li.list-item
+                      p.item-title Email: 
+                      a.trans(href="mailto:theemeraldriverparkofficial@gmail.com") Theemeraldriverparkofficial@gmail.com
+                  ul.socials-list
+                    li.list-item
+                      a.item-wrapper.trans(href="https://www.facebook.com/terpofficial/" target="_blank" rel="noopener")
+                        img.object-common(src=imgCommonPC+"social_icon_01.svg" width="67" height="67" loading="lazy" alt="Facebook")
+                    li.list-item
+                      a.item-wrapper.trans(href="https://www.youtube.com/@official.theemeraldriverpark" target="_blank" rel="noopener")
+                        img.object-common(src=imgCommonPC+"social_icon_02.svg" width="67" height="67" loading="lazy" alt="Youtube")
+                    li.list-item
+                      a.item-wrapper.trans(href="https://www.tiktok.com/@terpofficial" target="_blank" rel="noopener")
+                        img.object-common(src=imgCommonPC+"social_icon_03.svg" width="67" height="67" loading="lazy" alt="Tiktok")
+                a.footer-logo.sm.trans.hero-title.js-title(href=path+"/")
+                  img.image-common(src=imgCommonPC+"header_logo.svg" width="153" height="90" alt="The emerald river park" loading="lazy")
+                .footer-common-contact
+                  form.wpcf7-form.init(action="" method="post" aria-label="Contact form" novalidate data-status="init")
+                    .contact-form
+                      p.contact-title ĐĂNG KÝ <span>TƯ VẤN</span>
+                      .form-group
+                        .group-input
+                          p
+                            span.wpcf7-form-control-wrap(data-name="your-name")
+                              input.wpcf7-form-control.wpcf7-text.wpcf7-validates-as-required.input-common(size="52" maxlength="400" aria-required="true" aria-invalid="false" placeholder="Họ tên *" type="text" name="your-name")
+                        .group-input
+                          p
+                            span.wpcf7-form-control-wrap(data-name="your-phone")
+                              input.wpcf7-form-control.wpcf7-tel.wpcf7-validates-as-required.wpcf7-text.wpcf7-validates-as-tel.input-common(size="52" maxlength="400" aria-required="true" aria-invalid="false" placeholder="Điện thoại *" type="tel" name="your-phone")
+                      .form-group
+                        p
+                          span.wpcf7-form-control-wrap(data-name="your-email")
+                            input.wpcf7-form-control.wpcf7-email.wpcf7-text.wpcf7-validates-as-email.input-common(size="52" maxlength="400" aria-invalid="false" placeholder="EMAIL" type="email" name="your-email")
+                      .form-group
+                        p
+                          span.wpcf7-form-control-wrap(data-name="your-message")
+                            textarea.wpcf7-form-control.wpcf7-textarea.textarea-common(cols="52" rows="10" maxlength="2000" aria-invalid="false" placeholder="LỜI NHẮN" name="your-message")
+                      .form-controller
+                        input.wpcf7-form-control.wpcf7-hidden#current-lang(value="vi" type="hidden" name="current-lang")
+                        p
+                          button.wpcf7-form-control.wpcf7-submit.has-spinner.button-contact(type="submit")
+                            span GỬI ĐĂNG KÝ
+                          span.wpcf7-spinner
+                    .wpcf7-response-output(aria-hidden="true")
+              .footer-info.hero-sub
+                ul.info-list
+                  li.list-item CÔNG TY CỔ PHẦN TẬP ĐOÀN LÊ PHONG
+                  li.list-item MST: 3702923540
+                  li.list-item Người đại diện: BÙI NGƯƠN PHONG
+                  li.list-item Chức vụ: CHỦ TỊCH HỘI ĐỒNG QUẢN TRỊ Kiêm TỔNG GIÁM ĐỐC
+                p.footer-note
+                  span Lưu ý:
+                  |  Hình ảnh mang tính chất minh họa. Chủ đầu tư có quyền thay đổi những thông tin. Hình ảnh liên quan đến dự án ở tài liệu này hoặc bất kỳ những phát sinh nào theo yêu cầu của cơ quan nhà nước có thẩm quyền.
+                .footer-navigation.hero-sub
+                  small
+                    | 2026 © THE EMERALD RIVER PARK. 
+                    span ALL RIGHTS RESERVED
+                  .navigation-list
+                    a.list-item.trans(href="#") Chính sách bảo mật
+                    a.list-item.trans(href="#") Điều khoản chung

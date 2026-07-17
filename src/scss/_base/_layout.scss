@@ -27,6 +27,14 @@
 }
 
 @font-face {
+  font-family: SVN-Gotham-Bold;
+  font-style: normal;
+  font-weight: normal;
+  src: url("../resources/fonts/SVN-Gotham-Bold.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
   font-family: SVN-Gotham;
   font-style: normal;
   font-weight: 400;

@@ -1,6 +1,10 @@
 @charset "utf-8";
 @use "../_base/base"as *;
 
+.footer-common {
+  position: relative;
+}
+
 .footer-logo {
   display: none;
   margin: 0 auto;
@@ -278,26 +282,26 @@
   border: none;
   background: transparent;
   border-bottom: 1px solid #dee2e1;
-  color: #fff;
+  color: #48665f;
   font-family: SVN-Gotham-Book;
 
   &::-webkit-input-placeholder {
-    color: #fff;
+    color: #48665f;
     text-transform: uppercase;
   }
 
   &::-moz-placeholder {
-    color: #fff;
+    color: #48665f;
     text-transform: uppercase;
   }
 
   &:-ms-input-placeholder {
-    color: #fff;
+    color: #48665f;
     text-transform: uppercase;
   }
 
   &::placeholder {
-    color: #fff;
+    color: #48665f;
     text-transform: uppercase;
   }
 
@@ -320,6 +324,35 @@
   .input-common {
     font-size: 0.08rem;
     padding-bottom: 0.08rem;
+  }
+}
+
+.popup-wrapper {
+
+  .input-common,
+  .textarea-common {
+    color: #fff;
+
+    &::-webkit-input-placeholder {
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    &::-moz-placeholder {
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    &:-ms-input-placeholder {
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    &::placeholder {
+      color: #fff;
+      text-transform: uppercase;
+    }
+
   }
 }
 

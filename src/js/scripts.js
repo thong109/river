@@ -1668,9 +1668,6 @@
     const sliders = document.querySelectorAll('.js-utilities-slider');
     if (!sliders.length) return;
     const isTablet = () => window.innerWidth < 1024.98;
-    const num1 = isTablet() ? .5 : .75;
-    const num2 = isTablet() ? .5 : .75;
-    const num3 = isTablet() ? .5 : .75;
 
     sliders.forEach((slider) => {
       new Swiper(slider, {
@@ -1711,16 +1708,16 @@
             let swiper = this;
             for (let i = 0; i < swiper.slides.length; i++) {
               $(".slide-img", swiper.slides[i]).attr({
-                "data-swiper-parallax": !isTablet() ? 0.75 : .3 * swiper.width,
+                "data-swiper-parallax": (!isTablet() ? 0.75 : .3) * swiper.width,
                 "data-swiper-parallax-opacity": 1
               });
 
               $(".utilities-detail", swiper.slides[i]).attr({
-                "data-swiper-parallax": !isTablet() ? 0.65 : .3 * swiper.width
+                "data-swiper-parallax": (!isTablet() ? 0.65 : .3) * swiper.width
               });
 
               $(".block-top-utilities", swiper.slides[i]).attr({
-                "data-swiper-parallax": !isTablet() ? 0.5 : .3 * swiper.width
+                "data-swiper-parallax": (!isTablet() ? 0.5 : .3) * swiper.width
               });
             }
           },
@@ -1739,13 +1736,33 @@
     if (isDesktop()) {
       const toggleDesktop = () => {
         const s = window.__APP_STATE__?.sliderState;
-        const hidden = !s || (s?.active && s?.cur <= 0);
+
+        // If sliderState doesn't exist (pages without app()), use scroll-based behavior
+        if (!s) {
+          const threshold = 300;
+          const scrollTop = $(window).scrollTop();
+          $btn.toggleClass("is-active", scrollTop > threshold);
+          return;
+        }
+
+        const hidden = s?.active && s?.cur <= 0;
         $btn.toggleClass("is-active", !hidden);
       };
 
       toggleDesktop();
       window.addEventListener("slider:panel-change", toggleDesktop);
       window.addEventListener("slider:released", toggleDesktop);
+
+      // Set up scroll listener for pages without sliderState
+      const scrollHandler = () => {
+        const s = window.__APP_STATE__?.sliderState;
+        if (!s) {
+          const scrollTop = $(window).scrollTop();
+          const threshold = 300;
+          $btn.toggleClass("is-active", scrollTop > threshold);
+        }
+      };
+      $(window).on("scroll", scrollHandler);
 
       $btn.on("click", () => {
         const s = window.__APP_STATE__?.sliderState;
