@@ -6,6 +6,8 @@
   text-transform: uppercase;
   color: $color-light;
   font-weight: 500;
+  position: relative;
+  z-index: 1;
 
   span {
     display: block;
@@ -68,11 +70,32 @@
 .title-common-secondary {
   font-weight: 400;
   text-transform: uppercase;
+  position: relative;
+  z-index: 1;
 
   @include desktop {
     margin-bottom: 0.24rem;
     font-size: 0.25rem;
     line-height: calc(30 / 25);
+  }
+
+  @include mobile {
+    margin-bottom: 0.24rem;
+    font-size: 0.2rem;
+    line-height: calc(3 / 2);
+  }
+}
+
+.title-common-tertiary {
+  font-family: $font-aptima;
+  color: $color-white;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+
+  @include desktop {
+    font-size: .35rem;
+    line-height: calc(42 / 35);
   }
 
   @include mobile {

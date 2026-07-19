@@ -183,6 +183,16 @@
     }
   }
 
+  @include height-zoom {
+    .group-bg {
+      padding-bottom: .3rem;
+    }
+
+    .title-common-primary {
+      margin-bottom: .3rem;
+    }
+  }
+
   @include tablet {
     min-height: 8rem;
 
@@ -1109,7 +1119,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #073F33 url(../resources/images/top/utilities_map.png) no-repeat center / cover;
+  background: #073F33 url(../resources/images/common/utilities_map.png) no-repeat center / cover;
   position: relative;
   cursor: pointer;
   flex-shrink: 0;
@@ -1331,6 +1341,12 @@
     }
   }
 
+  @include height-zoom {
+    .title-common-primary {
+      margin-bottom: .3rem;
+    }
+  }
+
   @include tablet {
     .central-bg {
       padding: .8rem 0;
@@ -1504,6 +1520,14 @@
     }
   }
 
+  @include height-zoom {
+    margin-bottom: .1rem;
+
+    &+& {
+      margin-top: .2rem;
+    }
+  }
+
   @include tablet {
     .swiper-wrapper {
       margin-left: 0;
@@ -1638,6 +1662,20 @@
 
     .news-controller {
       margin-top: 0.76rem;
+    }
+  }
+
+  @include height-zoom {
+    .central-bg {
+      padding: .6rem 0;
+    }
+
+    .title-common-primary {
+      margin-bottom: .3rem;
+    }
+
+    .news-controller {
+      margin-top: .3rem;
     }
   }
 

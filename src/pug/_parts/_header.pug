@@ -22,7 +22,7 @@ header.header-common
         a.header-phone(href="#")
           span.header-icon.is-phone
           span 19002663
-        span.header-cta.js-open-popup
+        span.header-cta.js-open-popup(data-popup="popup-consult")
           span.header-icon.is-cta
           span tư vấn
     .header-common-navigation
@@ -73,7 +73,7 @@ header.header-common
   //- Popup
   #popup-consult.popup-overlay
     .popup-wrapper
-      span.popup-close
+      span.popup-close.js-close-popup
         svg(viewBox="0 0 40 40", width="40", height="40")
           path(fill="#fff", d="m39.7 2c0.4-0.5 0.4-1.2 0-1.6-0.5-0.4-1.2-0.4-1.6 0l-11.4 11.6c-3.7 3.7-9.7 3.7-13.4 0l-11.4-11.6c-0.4-0.4-1.1-0.4-1.6 0-0.4 0.4-0.4 1.1 0 1.6l11.4 11.5c3.7 3.8 3.7 9.8 0 13.6l-10.9 11.1c-0.5 0.4-0.5 1.1 0 1.5 0.4 0.5 1.1 0.5 1.5 0l11-11.1c3.7-3.7 9.7-3.7 13.4 0l11 11.1c0.4 0.5 1.1 0.5 1.5 0 0.5-0.4 0.5-1.1 0-1.5l-10.9-11.1c-3.7-3.8-3.7-9.8 0-13.6z")
       .popup-body

@@ -7,13 +7,13 @@
   const tabletBreak = 1280;
   const mobileBreak = 767.98;
   const mobileXSBreak = 360;
-  const Mask = document.querySelector('.mask'),
+  const Mask = document.querySelector(".mask"),
     WindBody = document.body,
     HTML = document.documentElement;
-  history.scrollRestoration = 'manual';
+  history.scrollRestoration = "manual";
   window.scrollTo(0, 0);
 
-  window.addEventListener('beforeunload', () => {
+  window.addEventListener("beforeunload", () => {
     window.scrollTo(0, 0);
   });
 
@@ -38,7 +38,7 @@
       html.classList.toggle("is-device-ipad", /ipad/.test(userAgent));
       html.classList.toggle(
         "is-device-ios",
-        /(iphone|ipod|ipad)/.test(userAgent),
+        /(iphone|ipod|ipad)/.test(userAgent)
       );
       html.classList.toggle("is-device-android", userAgent.includes("android"));
 
@@ -63,12 +63,12 @@
         if (window.screen.width < mobileXSBreak) {
           viewport?.setAttribute(
             "content",
-            `width=${mobileXSBreak}, user-scalable=0`,
+            `width=${mobileXSBreak}, user-scalable=0`
           );
         } else {
           viewport?.setAttribute(
             "content",
-            "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0",
+            "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"
           );
         }
         html.classList.add("is-device-mobile");
@@ -91,7 +91,7 @@
 
         viewport?.setAttribute(
           "content",
-          "width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=0",
+          "width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=0"
         );
       }
     };
@@ -112,10 +112,12 @@
     const images = panels.map((p) => p.querySelector(".group-bg"));
     const headings = panels.map((p) =>
       Array.from(p.querySelectorAll(".hero-title")).filter(
-        (el) => !el.classList.contains("js-title-fade"),
-      ),
+        (el) => !el.classList.contains("js-title-fade")
+      )
     );
-    const subs = panels.map((p) => Array.from(p.querySelectorAll(".hero-sub")).filter(Boolean));
+    const subs = panels.map((p) =>
+      Array.from(p.querySelectorAll(".hero-sub")).filter(Boolean)
+    );
     const stage = document.querySelector(".slider-stage");
     const navEl = document.getElementById("nav");
     const navItems = navEl ? navEl.querySelectorAll(".nav-item") : [];
@@ -157,12 +159,12 @@
 
     const updateNav = (i) =>
       navItems.forEach((n, j) =>
-        n.classList.toggle("active", j === i && j < SLIDER_COUNT),
+        n.classList.toggle("active", j === i && j < SLIDER_COUNT)
       );
 
     const updateNavByTarget = (targetId) =>
       navItems.forEach((n) =>
-        n.classList.toggle("active", n.dataset.target === targetId),
+        n.classList.toggle("active", n.dataset.target === targetId)
       );
 
     const showUI = () => {
@@ -237,7 +239,7 @@
     }
 
     const mobileLinks = document.querySelectorAll(
-      ".navigation-menu .item-link",
+      ".navigation-menu .item-link"
     );
 
     if (mobileLinks.length) {
@@ -245,18 +247,18 @@
         link.addEventListener("click", (e) => {
           const href = link.getAttribute("href") || "";
           const hash = href.split("#")[1];
-          
+
           // If no hash, allow normal navigation
           if (!hash) {
             window.dispatchEvent(new CustomEvent("header:close-menu"));
             return;
           }
-          
+
           e.preventDefault();
 
           const panelIndex = panels.findIndex((panel) => panel.id === hash);
           const navItem = Array.from(navItems).find(
-            (item) => item.dataset.target === hash,
+            (item) => item.dataset.target === hash
           );
           if (!navItem && panelIndex < 0) return;
 
@@ -313,15 +315,15 @@
           headings[i].forEach((h) =>
             gsap.set(h, {
               autoAlpha: 1,
-              yPercent: 0
-            }),
+              yPercent: 0,
+            })
           );
         if (subs[i]?.length)
           subs[i].forEach((sub) =>
             gsap.set(sub, {
               autoAlpha: 1,
-              yPercent: 0
-            }),
+              yPercent: 0,
+            })
           );
 
         panels.forEach((p, idx) => p.classList.toggle("is-active", idx === i));
@@ -363,11 +365,13 @@
           panels[i].querySelectorAll(".swiper").forEach((el) => {
             if (el.swiper) el.swiper.update();
           });
-          window.dispatchEvent(new CustomEvent("slider:panel-change", {
-            detail: {
-              index: i
-            }
-          }));
+          window.dispatchEvent(
+            new CustomEvent("slider:panel-change", {
+              detail: {
+                index: i,
+              },
+            })
+          );
           cb?.();
         },
       });
@@ -379,10 +383,11 @@
 
         if (images[s.cur]) {
           tl.to(
-            images[s.cur], {
+            images[s.cur],
+            {
               yPercent: -14 * d,
             },
-            0,
+            0
           );
         }
       }
@@ -390,40 +395,46 @@
       const curTargets = [outers[i], inners[i]].filter(Boolean);
       if (curTargets.length) {
         tl.fromTo(
-          curTargets, {
+          curTargets,
+          {
             yPercent: (j) => (j ? -100 * d : 100 * d),
             immediateRender: false,
-          }, {
+          },
+          {
             yPercent: 0,
           },
-          0,
+          0
         );
       }
 
       if (images[i]) {
         tl.fromTo(
-          images[i], {
+          images[i],
+          {
             yPercent: 14 * d,
-          }, {
+          },
+          {
             yPercent: 0,
           },
-          0,
+          0
         );
       }
 
       if (headings[i]?.length) {
         headings[i].forEach((h, j) => {
           tl.fromTo(
-            h, {
+            h,
+            {
               autoAlpha: 0,
               yPercent: 200 * d,
-            }, {
+            },
+            {
               autoAlpha: 1,
               yPercent: 0,
               duration: 0.9,
               ease: "power2.out",
             },
-            0.18,
+            0.18
           );
         });
       }
@@ -431,29 +442,36 @@
       if (subs[i]?.length) {
         subs[i].forEach((sub, j) => {
           tl.fromTo(
-            sub, {
+            sub,
+            {
               autoAlpha: 0,
               yPercent: 200 * d,
-            }, {
+            },
+            {
               autoAlpha: 1,
               yPercent: 0,
               duration: 0.8,
               ease: "power2.out",
             },
-            0.28,
+            0.28
           );
         });
       }
 
       s.cur = i;
 
+      window.__APP_STATE__.goto = goto;
+
       /* Update dark bg for panel with .js-bg */
       const currentPanel = panels[i];
       if (currentPanel) {
         const isBg = currentPanel.classList.contains("js-bg");
-        const isLocation = currentPanel.classList.contains("js-bg-2")
+        const isLocation = currentPanel.classList.contains("js-bg-2");
         document.documentElement.classList.toggle("is-dark-bg", isBg);
-        document.documentElement.classList.toggle("is-dark-bg-02", isBg && isLocation);
+        document.documentElement.classList.toggle(
+          "is-dark-bg-02",
+          isBg && isLocation
+        );
       }
     };
 
@@ -531,16 +549,18 @@
           s.switching = false;
           s.animating = false;
           panels.forEach((p, idx) =>
-            p.classList.toggle("is-active", idx === target),
+            p.classList.toggle("is-active", idx === target)
           );
           // updateLogo(target);
           observer?.enable();
           onDone?.();
-          window.dispatchEvent(new CustomEvent("slider:panel-change", {
-            detail: {
-              index: target
-            }
-          }));
+          window.dispatchEvent(
+            new CustomEvent("slider:panel-change", {
+              detail: {
+                index: target,
+              },
+            })
+          );
 
           setTimeout(() => {
             window.dispatchEvent(new Event("scroll"));
@@ -577,7 +597,6 @@
       window.__APP_STATE__.observer = observer;
     };
 
-
     /* ---------------- START ---------------- */
     if (!isTablet()) {
       const hash = window.location.hash?.replace("#", "");
@@ -587,9 +606,11 @@
 
         history.replaceState(null, "", window.location.pathname);
 
-        const matchedPanelIndex = panels.findIndex((panel) => panel.id === hash);
+        const matchedPanelIndex = panels.findIndex(
+          (panel) => panel.id === hash
+        );
         const matchedNavItem = Array.from(navItems).find(
-          (item) => item.dataset.target === hash,
+          (item) => item.dataset.target === hash
         );
 
         setTimeout(() => {
@@ -604,7 +625,7 @@
               release(() =>
                 target.scrollIntoView({
                   behavior: "smooth",
-                }),
+                })
               );
             } else {
               target.scrollIntoView({
@@ -623,7 +644,7 @@
       panels.forEach((p) =>
         gsap.set(p, {
           clearProps: "all",
-        }),
+        })
       );
     }
 
@@ -638,10 +659,10 @@
 
       if (sections.length) {
         const scrollSections = sections.filter(
-          (sec) => !sec.classList.contains("panel"),
+          (sec) => !sec.classList.contains("panel")
         );
         const bgSections = scrollSections.filter((sec) =>
-          sec.classList.contains("js-bg"),
+          sec.classList.contains("js-bg")
         );
 
         const updateDarkBg = () => {
@@ -693,7 +714,7 @@
   };
 
   const slideKeyvisual = () => {
-    const sliders = document.querySelectorAll('.js-slider-keyvisual');
+    const sliders = document.querySelectorAll(".js-slider-keyvisual");
     if (!sliders.length) return;
 
     updateParallax(sliders);
@@ -705,34 +726,34 @@
         speed: 2000,
         autoplay: {
           delay: 3000,
-          disableOnInteraction: false
+          disableOnInteraction: false,
         },
         pagination: {
-          el: element.querySelector('.swiper-pagination'),
-          clickable: true
+          el: element.querySelector(".swiper-pagination"),
+          clickable: true,
         },
-        grabCursor: true
+        grabCursor: true,
       });
 
       kvSliders.push(swiper);
     });
 
-    window.addEventListener('resize', () => updateParallax(sliders));
-  }
+    window.addEventListener("resize", () => updateParallax(sliders));
+  };
 
   let kvSliders = [];
   const updateParallax = (sliders) => {
-    const isPC = window.matchMedia('(min-width: 768px)').matches;
+    const isPC = window.matchMedia("(min-width: 768px)").matches;
     const parallaxValue = isPC ? 365 : 300;
 
     sliders.forEach((element) => {
-      const slideImages = element.querySelectorAll('.slider-image');
+      const slideImages = element.querySelectorAll(".slider-image");
       slideImages.forEach((img) => {
         img.dataset.swiperParallax = parallaxValue;
         img.dataset.swiperParallaxOpacity = 1;
       });
     });
-  }
+  };
 
   // Helper
 
@@ -784,58 +805,200 @@
       popup,
       body: popup.querySelector(".popup-body"),
       title: popup.querySelector(".popup-title"),
-      closeBtn: popup.querySelector(".popup-close"),
       overlay: popup.querySelector(".popup-overlay"),
     };
   };
 
+  const createPopup = ({ id, className = "", hasTitle = true }) => {
+    if (document.getElementById(id)) return;
+
+    const popup = document.createElement("div");
+    popup.id = id;
+    popup.className = `media-popup ${className}`;
+
+    popup.innerHTML = `
+      <div class="popup-overlay"></div>
+      <div class="popup-box">
+        <button class="popup-close trans js-close-popup"></button>
+        <div class="popup-body" id="${id}-body"></div>
+      </div>
+    `;
+
+    document.body.appendChild(popup);
+  };
+
   const initPopup = () => {
-    const popupEl = getPopupElements("popup-consult");
+    const media = getPopupElements("mediaPopup");
     const $header = $("header.header-common");
+    if (!$header.length || !media) return;
 
-    if (!popupEl || !$header) return;
-
-    const {
-      popup,
-      closeBtn
-    } = popupEl;
     const openTriggers = document.querySelectorAll(".js-open-popup");
+    let currentPopup = null;
 
-    const open = () => {
+    const open = (popupId) => {
+      const popupEl = getPopupElements(popupId);
+      if (!popupEl) return;
+      const { popup } = popupEl;
+
+      currentPopup = popup;
+
       $header.removeClass("is-hide");
-      document.body.style.overflow = 'hidden';
-      // WinScroll.stop();
+      document.body.style.overflow = "hidden";
       freezeWindow(true);
       window.__APP_STATE__?.observer?.disable();
+
       setTimeout(() => {
         popup.classList.add("is-open");
       }, 300);
     };
 
-    const close = () => {
+    const close = (popup) => {
+      if (!popup) return;
       popup.classList.remove("is-open");
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
       freezeWindow(false);
       if (window.__APP_STATE__?.sliderState?.active) {
         window.__APP_STATE__?.observer?.enable();
       }
+      currentPopup = null;
     };
 
+    // Mở popup
     openTriggers.forEach((trigger) => {
       trigger.addEventListener("click", (e) => {
         e.preventDefault();
-        open();
+        const popupId = trigger.dataset.popup;
+        if (!popupId) return;
+        open(popupId);
       });
     });
 
-    closeBtn?.addEventListener("click", close);
+    // Đóng popup
+    document.addEventListener("click", (e) => {
+      if (!currentPopup) return;
 
-    popup.addEventListener("click", (e) => {
-      if (e.target === popup) close();
+      // click overlay (chính popup container)
+      if (
+        e.target === currentPopup ||
+        e.target.closest(".popup-overlay") === currentPopup
+      ) {
+        close(currentPopup);
+        return;
+      }
+
+      // click nút close (bất kỳ element nào có class close bên trong popup)
+      if (e.target.closest(".js-close-popup")) {
+        close(currentPopup);
+      }
     });
 
+    // Đóng bằng phím Escape
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && popup.classList.contains("is-open")) close();
+      if (e.key === "Escape" && currentPopup) {
+        close(currentPopup);
+      }
+    });
+
+    document.addEventListener("click", async (e) => {
+      const slide = e.target.closest(".js-slide-image");
+      const video = e.target.closest(".js-slide-video");
+
+      if (slide && media) {
+        const { body, title } = media;
+        const images = JSON.parse(slide.dataset.gallery || "[]");
+        if (!images.length) return;
+
+        const slideItems = images
+          .map(
+            (img) => `
+          <div class="swiper-slide">
+            <div class="slide-wrapper">
+              <div class="slide-image">
+                <img class="object-common" src="${img.url}" alt="${img.alt}"
+                  loading="eager" width="${img.w}" height="${img.h}" />
+              </div>
+            </div>
+          </div>`
+          )
+          .join("");
+
+        body.innerHTML = `
+          <section class="section-gallery">
+            <div class="wrapper">
+              <div class="list-top-gallery-detail js-slider-gallery-detail">
+                <div class="swiper">
+                  <div class="swiper-wrapper">${slideItems}</div>
+                  <div class="swiper-button-prev trans"></div>
+                  <div class="swiper-button-next trans"></div>
+                  <div class="swiper-controller">
+                    <div></div>
+                    <p class="swiper-title">${slide.dataset.title || ""}</p>
+                    <div class="swiper-pagination"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>`;
+
+        open(media.popup.id);
+        if (window.Swiper) sliderGalleryDetail(body);
+        return;
+      }
+
+      if (video && media) {
+        const { body, title } = media;
+        const url = video.dataset.url;
+        open(media.popup.id);
+
+        const finalUrl = url.includes("?")
+          ? url + "&autoplay=1&mute=1"
+          : url + "?autoplay=1&mute=1";
+
+        body.innerHTML = `
+            <section class="section-gallery">
+              <div class="wrapper">
+                <div class="list-top-gallery-detail">
+                  <div class="slide-video yt-iframe-wrap">
+                    <iframe class="object-common"
+                      src="${finalUrl}"
+                      allow="autoplay; encrypted-media"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen>
+                    </iframe>
+                  </div>
+                </div>
+                <div class="swiper-controller">
+                  <p class="swiper-title">${video.dataset.title || ""}</p>
+                </div>
+              </div>
+            </section>
+          `;
+        return;
+      }
+    });
+  };
+
+  const sliderGalleryDetail = (scope = document) => {
+    const sliders = scope.querySelectorAll(".js-slider-gallery-detail");
+    if (!sliders.length) return;
+
+    sliders.forEach((container) => {
+      const slider = container.querySelector(".swiper");
+      if (!slider || slider.swiper) return;
+
+      new Swiper(slider, {
+        loop: true,
+        speed: 500,
+        slidesPerView: 1,
+        navigation: {
+          nextEl: slider.querySelector(".swiper-button-next"),
+          prevEl: slider.querySelector(".swiper-button-prev"),
+        },
+        pagination: {
+          el: slider.querySelector(".swiper-pagination"),
+          type: "fraction",
+        },
+      });
     });
   };
 
@@ -849,10 +1012,12 @@
 
     targets.forEach((el) => {
       gsap.fromTo(
-        el, {
+        el,
+        {
           autoAlpha: 0,
           y: 100,
-        }, {
+        },
+        {
           autoAlpha: 1,
           y: 0,
           duration: 0.8,
@@ -862,7 +1027,7 @@
             start: "top 85%",
             toggleActions: "play none none none",
           },
-        },
+        }
       );
     });
   };
@@ -1011,8 +1176,7 @@
     };
 
     const usesPanelState = () =>
-      isDesktop() &&
-      section.classList.contains("panel");
+      isDesktop() && section.classList.contains("panel");
 
     const checkPanelState = () => {
       if (usesPanelState()) {
@@ -1029,9 +1193,10 @@
           }
 
           updateVideoState(entry.isIntersecting);
-        }, {
-          threshold: 0.35,
         },
+        {
+          threshold: 0.35,
+        }
       );
 
       observer.observe(section);
@@ -1040,10 +1205,14 @@
         "scroll",
         () => {
           const rect = section.getBoundingClientRect();
-          updateVideoState(rect.top < window.innerHeight * 0.65 && rect.bottom > window.innerHeight * 0.35);
-        }, {
-          passive: true,
+          updateVideoState(
+            rect.top < window.innerHeight * 0.65 &&
+              rect.bottom > window.innerHeight * 0.35
+          );
         },
+        {
+          passive: true,
+        }
       );
     }
 
@@ -1113,15 +1282,15 @@
     const maskIntro = document.getElementById("mask");
 
     const revealTitleFade = () => {
-      document.querySelectorAll('.js-title-fade').forEach((el, i) => {
-        el.classList.remove('is-show');
+      document.querySelectorAll(".js-title-fade").forEach((el, i) => {
+        el.classList.remove("is-show");
         gsap.set(el, {
           clearProps: "opacity,visibility,transform",
         });
         void el.offsetHeight;
 
         setTimeout(() => {
-          el.classList.add('is-show');
+          el.classList.add("is-show");
         }, i * 50);
       });
     };
@@ -1137,7 +1306,7 @@
     };
 
     if (!maskIntro) {
-      WindBody.classList.add('showed');
+      WindBody.classList.add("showed");
       revealTitleFade();
       startApp();
       return;
@@ -1148,20 +1317,20 @@
     }
 
     delay(1000, () => {
-      Mask?.classList.add('showed');
+      Mask?.classList.add("showed");
     });
     delay(3000, () => {
-      Mask?.classList.add('hide');
+      Mask?.classList.add("hide");
     });
     delay(3800, () => {
       Mask?.remove();
       setTimeout(() => {
-        WindBody.classList.add('showed');
+        WindBody.classList.add("showed");
         if (!isTablet()) {
           revealTitleFade();
         } else {
-          document.querySelectorAll('.js-title-fade').forEach((el) => {
-            el.classList.add('is-show');
+          document.querySelectorAll(".js-title-fade").forEach((el) => {
+            el.classList.add("is-show");
           });
         }
       }, 50);
@@ -1205,17 +1374,17 @@
   };
 
   const triggerClick = () => {
-    const classClickActive = 'is-click-active';
+    const classClickActive = "is-click-active";
 
-    const classClosing = 'is-closing';
+    const classClosing = "is-closing";
 
-    const header = document.querySelector('.header-common');
+    const header = document.querySelector(".header-common");
 
-    const overlayMenu = document.querySelector('.overlay-menu');
+    const overlayMenu = document.querySelector(".overlay-menu");
 
-    const navigationWrapper = document.querySelector('.navigation-wrapper');
+    const navigationWrapper = document.querySelector(".navigation-wrapper");
 
-    const clickElements = document.querySelectorAll('.js-click');
+    const clickElements = document.querySelectorAll(".js-click");
 
     // const buttonClose = document.querySelector('.js-button-close');
 
@@ -1244,16 +1413,16 @@
       });
 
       // Remove is-menu-closing → CSS transitions width 0 → 100%
-      header.classList.remove('is-menu-closing');
+      header.classList.remove("is-menu-closing");
 
       // ACTIVE
-      header.classList.add('is-menu-open');
+      header.classList.add("is-menu-open");
       element.classList.add(classClickActive);
       overlayMenu.classList.add(classClickActive);
       navigationWrapper.classList.add(classClickActive);
 
       // LOCK SCROLL
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
       // WinScroll.stop();
       freezeWindow(true);
       window.__APP_STATE__?.observer?.disable();
@@ -1265,7 +1434,7 @@
     const closeMenu = () => {
       isOpen = false;
 
-      header.classList.add('is-menu-closing');
+      header.classList.add("is-menu-closing");
 
       overlayMenu.classList.remove(classClickActive);
       navigationWrapper.classList.remove(classClickActive);
@@ -1282,9 +1451,9 @@
       });
 
       setTimeout(() => {
-        header.classList.remove('is-menu-open');
+        header.classList.remove("is-menu-open");
 
-        header.classList.remove('is-menu-closing');
+        header.classList.remove("is-menu-closing");
 
         overlayMenu.classList.remove(classClickActive, classClosing);
 
@@ -1294,7 +1463,7 @@
           el.classList.remove(classClickActive, classClosing);
         });
 
-        document.body.style.overflow = '';
+        document.body.style.overflow = "";
         freezeWindow(false);
         if (window.__APP_STATE__?.sliderState?.active) {
           window.__APP_STATE__?.observer?.enable();
@@ -1302,11 +1471,11 @@
       }, 500);
     };
 
-    window.addEventListener('header:close-menu', closeMenu);
+    window.addEventListener("header:close-menu", closeMenu);
 
     // TOGGLE
     clickElements.forEach((element) => {
-      element.addEventListener('click', (e) => {
+      element.addEventListener("click", (e) => {
         e.stopPropagation();
 
         if (isOpen) {
@@ -1318,7 +1487,7 @@
     });
 
     // OVERLAY CLOSE
-    overlayMenu.addEventListener('click', closeMenu);
+    overlayMenu.addEventListener("click", closeMenu);
 
     // BUTTON CLOSE
     // buttonClose.addEventListener('click', closeMenu);
@@ -1330,10 +1499,12 @@
 
     fadeInElements.forEach((element) => {
       gsap.fromTo(
-        element, {
+        element,
+        {
           opacity: 0,
           y: 50,
-        }, {
+        },
+        {
           opacity: 1,
           y: 0,
           duration: 0.8,
@@ -1343,7 +1514,7 @@
             start: "top 80%",
             toggleActions: "play none none reverse",
           },
-        },
+        }
       );
     });
   };
@@ -1352,7 +1523,7 @@
     if (isDesktop()) return;
 
     const mobileLinks = document.querySelectorAll(
-      ".navigation-menu .item-link",
+      ".navigation-menu .item-link"
     );
 
     const getTargetSection = (hash) => {
@@ -1366,7 +1537,8 @@
         const hash = href.split("#")[1];
         const linkPath = href.split("#")[0];
 
-        const isSamePage = !linkPath ||
+        const isSamePage =
+          !linkPath ||
           linkPath === window.location.pathname ||
           linkPath === window.location.origin + window.location.pathname ||
           linkPath.endsWith(window.location.pathname);
@@ -1419,12 +1591,14 @@
     wrapper.style.webkitBackfaceVisibility = "hidden";
 
     const prefix = reverse ? "marquee-rev-px" : "marquee-px";
-    const keyframeName = `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const keyframeName = `${prefix}-${Date.now()}-${Math.random()
+      .toString(36)
+      .slice(2)}`;
     const style = document.createElement("style");
 
-    style.textContent = reverse ?
-      `@keyframes ${keyframeName} { from { transform: translate3d(-${oneSetWidth}px, 0, 0); } to { transform: translate3d(0, 0, 0); } }` :
-      `@keyframes ${keyframeName} { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-${oneSetWidth}px, 0, 0); } }`;
+    style.textContent = reverse
+      ? `@keyframes ${keyframeName} { from { transform: translate3d(-${oneSetWidth}px, 0, 0); } to { transform: translate3d(0, 0, 0); } }`
+      : `@keyframes ${keyframeName} { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-${oneSetWidth}px, 0, 0); } }`;
     document.head.appendChild(style);
 
     wrapper.style.width = "max-content";
@@ -1444,17 +1618,14 @@
     document.documentElement.classList.toggle(
       "is-dark-bg",
       bgSections.some((sec) => {
-        const {
-          top,
-          bottom
-        } = sec.getBoundingClientRect();
+        const { top, bottom } = sec.getBoundingClientRect();
         return top < window.innerHeight && bottom > 0;
-      }),
+      })
     );
   };
 
-  const sliderProjects = () => {
-    const sliders = document.querySelectorAll(".js-top-projects");
+  const sliderGalleryImages = () => {
+    const sliders = document.querySelectorAll(".js-gallery-images");
     if (!sliders.length) return;
 
     sliders.forEach((container) => {
@@ -1463,7 +1634,8 @@
       new Swiper(slider, {
         loop: true,
         speed: 500,
-        slidesPerView: 'auto',
+        slidesPerView: 2,
+        spaceBetween: 20,
         autoplay: {
           delay: 3000,
           disableOnInteraction: false,
@@ -1472,62 +1644,34 @@
     });
   };
 
-  const dragProjectsImage = () => {
-    const wrappers = document.querySelectorAll(".section-top-projects .projects-wrapper");
-    if (!wrappers.length) return;
+  const sliderGalleryVideo = () => {
+    const sliders = document.querySelectorAll(".js-gallery-videos");
+    if (!sliders.length) return;
 
-    const minVisibleWidth = 50;
-    const maxVisibleWidth = 100;
-    const isDragDesktop = () => window.innerWidth >= 1024.98;
-    const clamp = (value) => Math.min(maxVisibleWidth, Math.max(minVisibleWidth, value));
+    sliders.forEach((container) => {
+      const slider = container.querySelectorAll(".swiper")[0];
 
-    wrappers.forEach((wrapper) => {
-      const image = wrapper.querySelector(".projects-image");
-      if (!image) return;
-
-      const setImageClip = (clientX) => {
-        const rect = wrapper.getBoundingClientRect();
-        const visibleWidth = clamp(((rect.right - clientX) / rect.width) * 100);
-        const clipLeft = 100 - visibleWidth;
-        wrapper.style.setProperty("--projects-image-clip-left", `${clipLeft}%`);
-        image.classList.toggle("is-active", visibleWidth > minVisibleWidth);
-      };
-
-      image.addEventListener("pointerdown", (event) => {
-        if (!isDragDesktop()) return;
-
-        const rect = wrapper.getBoundingClientRect();
-        const clipLeft = parseFloat(getComputedStyle(wrapper).getPropertyValue("--projects-image-clip-left")) || 50;
-        const handleX = rect.left + (rect.width * clipLeft) / 100;
-        const handleArea = Math.max(36, rect.width * 0.04);
-        const isHandle = Math.abs(event.clientX - handleX) <= handleArea;
-        if (!isHandle) return;
-
-        event.preventDefault();
-        image.classList.add("is-dragging");
-        image.setPointerCapture?.(event.pointerId);
-        setImageClip(event.clientX);
-
-        const onPointerMove = (moveEvent) => {
-          setImageClip(moveEvent.clientX);
-        };
-
-        const onPointerUp = () => {
-          image.classList.remove("is-dragging");
-          window.removeEventListener("pointermove", onPointerMove);
-          window.removeEventListener("pointerup", onPointerUp);
-          window.removeEventListener("pointercancel", onPointerUp);
-        };
-
-        window.addEventListener("pointermove", onPointerMove);
-        window.addEventListener("pointerup", onPointerUp);
-        window.addEventListener("pointercancel", onPointerUp);
+      new Swiper(slider, {
+        loop: false,
+        speed: 800,
+        slidesPerView: "auto",
+        spaceBetween: 50,
+        initialSlide: 0,
+        // autoplay: {
+        //   delay: 3000,
+        //   disableOnInteraction: false,
+        // },
+        centeredSlides: true,
+        pagination: {
+          el: container.querySelector(".swiper-pagination"),
+          clickable: true,
+        }
       });
     });
   };
 
   const partnersSlider = () => {
-    const sliders = document.querySelectorAll('.js-partnet-slider');
+    const sliders = document.querySelectorAll(".js-partnet-slider");
     if (!sliders.length) return;
 
     sliders.forEach((slider) => {
@@ -1546,7 +1690,7 @@
         },
 
         pagination: {
-          el: slider.querySelector('.swiper-pagination'),
+          el: slider.querySelector(".swiper-pagination"),
           clickable: true,
         },
 
@@ -1556,7 +1700,7 @@
             slidesPerGroup: Math.ceil(groupNum / 2),
             grid: {
               rows: 2,
-              fill: 'row',
+              fill: "row",
             },
           },
 
@@ -1584,7 +1728,7 @@
     const mapWrapper = document.querySelector(".js-map");
     const zoomInBtn = document.querySelector(".map-controller .button-plus");
     const zoomOutBtn = document.querySelector(
-      ".map-controller .button-negative",
+      ".map-controller .button-negative"
     );
 
     if (!mapWrapper || !zoomInBtn || !zoomOutBtn) return;
@@ -1671,9 +1815,10 @@
         translateX = touch.clientX / currentZoom - startX;
         translateY = touch.clientY / currentZoom - startY;
         updateUI();
-      }, {
-        passive: false,
       },
+      {
+        passive: false,
+      }
     );
 
     window.addEventListener("touchend", () => {
@@ -1684,12 +1829,9 @@
   };
 
   const utilitiesSlider = () => {
-    const sliders = document.querySelectorAll('.js-utilities-slider');
+    const sliders = document.querySelectorAll(".js-utilities-slider");
     if (!sliders.length) return;
     const isTablet = () => window.innerWidth < 1024.98;
-    const num1 = isTablet() ? .5 : .75;
-    const num2 = isTablet() ? .5 : .75;
-    const num3 = isTablet() ? .5 : .75;
 
     sliders.forEach((slider) => {
       new Swiper(slider, {
@@ -1702,8 +1844,8 @@
         },
         grabCursor: true,
         pagination: {
-          el: slider.querySelector('.swiper-pagination'),
-          type: 'fraction',
+          el: slider.querySelector(".swiper-pagination"),
+          type: "fraction",
 
           formatFractionCurrent(number) {
             return number;
@@ -1722,30 +1864,33 @@
           },
         },
         navigation: {
-          nextEl: '.js-utilities-slider .button-next',
-          prevEl: '.js-utilities-slider .button-prev',
+          nextEl: ".js-utilities-slider .button-next",
+          prevEl: ".js-utilities-slider .button-prev",
         },
         on: {
           init: function () {
             let swiper = this;
             for (let i = 0; i < swiper.slides.length; i++) {
               $(".slide-img", swiper.slides[i]).attr({
-                "data-swiper-parallax": !isTablet() ? 0.75 : .3 * swiper.width,
-                "data-swiper-parallax-opacity": 1
+                "data-swiper-parallax":
+                  (!isTablet() ? 0.75 : 0.3) * swiper.width,
+                "data-swiper-parallax-opacity": 1,
               });
 
               $(".utilities-detail", swiper.slides[i]).attr({
-                "data-swiper-parallax": !isTablet() ? 0.65 : .3 * swiper.width
+                "data-swiper-parallax":
+                  (!isTablet() ? 0.65 : 0.3) * swiper.width,
               });
 
               $(".block-top-utilities", swiper.slides[i]).attr({
-                "data-swiper-parallax": !isTablet() ? 0.5 : .3 * swiper.width
+                "data-swiper-parallax":
+                  (!isTablet() ? 0.5 : 0.3) * swiper.width,
               });
             }
           },
           resize: function () {
             this.update();
-          }
+          },
         },
       });
     });
@@ -1758,7 +1903,15 @@
     if (isDesktop()) {
       const toggleDesktop = () => {
         const s = window.__APP_STATE__?.sliderState;
-        const hidden = !s || (s?.active && s?.cur <= 0);
+
+        if (!s) {
+          const threshold = 300;
+          const scrollTop = $(window).scrollTop();
+          $btn.toggleClass("is-active", scrollTop > threshold);
+          return;
+        }
+
+        const hidden = s?.active && s?.cur <= 0;
         $btn.toggleClass("is-active", !hidden);
       };
 
@@ -1766,15 +1919,28 @@
       window.addEventListener("slider:panel-change", toggleDesktop);
       window.addEventListener("slider:released", toggleDesktop);
 
+      const scrollHandler = () => {
+        const s = window.__APP_STATE__?.sliderState;
+        if (!s) {
+          const scrollTop = $(window).scrollTop();
+          const threshold = 300;
+          $btn.toggleClass("is-active", scrollTop > threshold);
+        }
+      };
+      $(window).on("scroll", scrollHandler);
+
       $btn.on("click", () => {
+        document.activeElement?.blur();
         const s = window.__APP_STATE__?.sliderState;
         if (s?.active) {
-          const firstNav = document.querySelector('.nav-item');
-          if (firstNav) firstNav.click();
+          window.__APP_STATE__?.goto?.(0, 1);
         } else {
-          $("html, body").animate({
-            scrollTop: 0
-          }, 500);
+          $("html, body").animate(
+            {
+              scrollTop: 0,
+            },
+            500
+          );
         }
       });
 
@@ -1792,10 +1958,11 @@
     $(window).on("scroll", toggle);
 
     $btn.on("click", () => {
-      $("html, body").animate({
+      $("html, body").animate(
+        {
           scrollTop: 0,
         },
-        500,
+        500
       );
     });
   };
@@ -1812,7 +1979,6 @@
       const init = () => {
         const isMobile = window.matchMedia("(max-width: 767.98px)").matches;
 
-        // MOBILE: init swiper
         if (isMobile) {
           if (swiper) return;
 
@@ -1826,14 +1992,13 @@
               disableOnInteraction: false,
             },
             pagination: {
-              el: container.querySelector('.swiper-pagination'),
+              el: container.querySelector(".swiper-pagination"),
               clickable: true,
             },
           });
           return;
         }
 
-        // PC: destroy swiper
         if (swiper) {
           swiper.destroy(true, true);
           swiper = null;
@@ -1847,9 +2012,7 @@
 
   window.WebFontConfig = {
     custom: {
-      families: [
-        "Montserrat:n3,n4,n5,n6,n7",
-      ],
+      families: ["Montserrat:n3,n4,n5,n6,n7"],
       urls: [
         "https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap",
       ],
@@ -1872,16 +2035,17 @@
   scrollPage();
   initMobileNavLinks();
   slideKeyvisual();
-  window.addEventListener("scroll", handleDarkBg, {
-    passive: true
-  });
-  sliderProjects();
-  dragProjectsImage();
+  sliderGalleryImages();
+  sliderGalleryVideo();
   partnersSlider();
   topVideoPlayOnScroll();
   initMapZoom();
   utilitiesSlider();
   buttonTop();
   commonSliderMobile();
+  createPopup({
+    id: "mediaPopup",
+  });
   initPopup();
+  window.addEventListener("scroll", handleDarkBg, { passive: true });
 })();

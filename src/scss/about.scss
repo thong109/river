@@ -183,6 +183,16 @@
     }
   }
 
+  @include height-zoom {
+    .group-bg {
+      padding-bottom: .3rem;
+    }
+
+    .title-common-primary {
+      margin-bottom: .3rem;
+    }
+  }
+
   @include tablet {
     min-height: 8rem;
 

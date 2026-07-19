@@ -1,0 +1,94 @@
+extends ../_base/_layout.pug
+block vars
+  - var metaTitle = 'The Emerald River Park | Contact'
+  - var path = '..'
+  - var page = 'contact'
+  - var imgPC = path + '/resources/images/contact/'
+  - var imgSP = path + '/resources/images/contact/sp/'
+  - var imgCommonPC = path + '/resources/images/common/'
+  - var imgCommonSP = path + '/resources/images/common/sp/'
+  - var videoCommon = path + '/resources/video/'
+
+block content
+  main
+    .slider-stage(aria-hidden="true")
+      section.panel.footer-common
+        .group-central
+          .inner
+            .central-bg
+              .wrapper
+                a.button-top.fixed-element.js-button-top(href="#")
+                  img(src=imgCommonPC+"arrow_top.svg" width="30" height="17" loading="lazy" alt="Lên đầu trang")
+                a.footer-logo.md.trans.hero-title.js-title(href=path+"/")
+                  img.image-common(src=imgCommonPC+"header_logo.svg" width="153" height="90" alt="The emerald river park" loading="lazy")
+                .footer-wrapper.hero-title.js-title
+                  .footer-common-information
+                    ul.information-list
+                      li.list-item
+                        p.item-title vị trí dự án:
+                        address Tọa lạc tại phường Lái Thiêu, TP.HCM
+                      li.list-item
+                        p.item-title VỊ TRÍ Sales Gallary:
+                        address Số 68, Đường Đê Bao, KP. Bình Đức, <br>P. Lái Thiêu, TP. Hồ Chí Minh
+                      li.list-item
+                        p.item-title Hotline:
+                        a.item-phone.trans(href="tel:1900 2663") 1900 2663
+                      li.list-item
+                        p.item-title Email: 
+                        a.trans(href="mailto:theemeraldriverparkofficial@gmail.com") Theemeraldriverparkofficial@gmail.com
+                    ul.socials-list
+                      li.list-item
+                        a.item-wrapper.trans(href="https://www.facebook.com/terpofficial/" target="_blank" rel="noopener")
+                          img.object-common(src=imgCommonPC+"social_icon_01.svg" width="67" height="67" loading="lazy" alt="Facebook")
+                      li.list-item
+                        a.item-wrapper.trans(href="https://www.youtube.com/@official.theemeraldriverpark" target="_blank" rel="noopener")
+                          img.object-common(src=imgCommonPC+"social_icon_02.svg" width="67" height="67" loading="lazy" alt="Youtube")
+                      li.list-item
+                        a.item-wrapper.trans(href="https://www.tiktok.com/@terpofficial" target="_blank" rel="noopener")
+                          img.object-common(src=imgCommonPC+"social_icon_03.svg" width="67" height="67" loading="lazy" alt="Tiktok")
+                  a.footer-logo.sm.trans.hero-title.js-title(href=path+"/")
+                    img.image-common(src=imgCommonPC+"header_logo.svg" width="153" height="90" alt="The emerald river park" loading="lazy")
+                  .footer-common-contact
+                    form.wpcf7-form.init(action="" method="post" aria-label="Contact form" novalidate data-status="init")
+                      .contact-form
+                        p.contact-title ĐĂNG KÝ <span>TƯ VẤN</span>
+                        .form-group
+                          .group-input
+                            p
+                              span.wpcf7-form-control-wrap(data-name="your-name")
+                                input.wpcf7-form-control.wpcf7-text.wpcf7-validates-as-required.input-common(size="52" maxlength="400" aria-required="true" aria-invalid="false" placeholder="Họ tên *" type="text" name="your-name")
+                          .group-input
+                            p
+                              span.wpcf7-form-control-wrap(data-name="your-phone")
+                                input.wpcf7-form-control.wpcf7-tel.wpcf7-validates-as-required.wpcf7-text.wpcf7-validates-as-tel.input-common(size="52" maxlength="400" aria-required="true" aria-invalid="false" placeholder="Điện thoại *" type="tel" name="your-phone")
+                        .form-group
+                          p
+                            span.wpcf7-form-control-wrap(data-name="your-email")
+                              input.wpcf7-form-control.wpcf7-email.wpcf7-text.wpcf7-validates-as-email.input-common(size="52" maxlength="400" aria-invalid="false" placeholder="EMAIL" type="email" name="your-email")
+                        .form-group
+                          p
+                            span.wpcf7-form-control-wrap(data-name="your-message")
+                              textarea.wpcf7-form-control.wpcf7-textarea.textarea-common(cols="52" rows="10" maxlength="2000" aria-invalid="false" placeholder="LỜI NHẮN" name="your-message")
+                        .form-controller
+                          input.wpcf7-form-control.wpcf7-hidden#current-lang(value="vi" type="hidden" name="current-lang")
+                          p
+                            button.wpcf7-form-control.wpcf7-submit.has-spinner.button-contact(type="submit")
+                              span GỬI ĐĂNG KÝ
+                            span.wpcf7-spinner
+                      .wpcf7-response-output(aria-hidden="true")
+                .footer-info.hero-sub
+                  ul.info-list
+                    li.list-item CÔNG TY CỔ PHẦN TẬP ĐOÀN LÊ PHONG
+                    li.list-item MST: 3702923540
+                    li.list-item Người đại diện: BÙI NGƯƠN PHONG
+                    li.list-item Chức vụ: CHỦ TỊCH HỘI ĐỒNG QUẢN TRỊ Kiêm TỔNG GIÁM ĐỐC
+                  p.footer-note
+                    span Lưu ý:
+                    |  Hình ảnh mang tính chất minh họa. Chủ đầu tư có quyền thay đổi những thông tin. Hình ảnh liên quan đến dự án ở tài liệu này hoặc bất kỳ những phát sinh nào theo yêu cầu của cơ quan nhà nước có thẩm quyền.
+                  .footer-navigation.hero-sub
+                    small
+                      | 2026 © THE EMERALD RIVER PARK. 
+                      span ALL RIGHTS RESERVED
+                    .navigation-list
+                      a.list-item.trans(href="#") Chính sách bảo mật
+                      a.list-item.trans(href="#") Điều khoản chung
