@@ -2,6 +2,10 @@
 @use "_base/base"as *;
 
 .section-top-products {
+  .group-bg {
+    background: url(../resources/images/common/bg_common_02.jpg) no-repeat center / cover;
+  }
+
   text {
     font-family: "ArialMT", "Arial", sans-serif;
     font-size: 20px;
@@ -25,12 +29,52 @@
 
   .products-wrapper {
     position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
 
     svg {
       position: absolute;
       top: 0;
       left: 0;
-      pointer-events: none;
+    }
+  }
+
+  .products-bg {
+    pointer-events: none;
+  }
+
+  .g-hover {
+    position: relative;
+
+    .hit-area {
+      pointer-events: all;
+      fill: transparent;
+    }
+
+    .bg-icon {
+      transition: opacity 0.3s ease-in-out;
+      cursor: pointer;
+    }
+
+    .bg-icon,
+    .bg-hover {
+      opacity: 0;
+    }
+
+    .bg-default {
+      opacity: 1;
+    }
+
+    &:hover {
+      .bg-default {
+        opacity: 0;
+      }
+
+      .bg-hover,
+      .bg-icon {
+        opacity: 1;
+      }
     }
   }
 }

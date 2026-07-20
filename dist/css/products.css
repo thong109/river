@@ -1,3 +1,6 @@
+.section-top-products .group-bg {
+  background: url(../resources/images/common/bg_common_02.jpg) no-repeat center/cover;
+}
 .section-top-products text {
   font-family: "ArialMT", "Arial", sans-serif;
   font-size: 20px;
@@ -17,12 +20,42 @@
 }
 .section-top-products .products-wrapper {
   position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
 }
 .section-top-products .products-wrapper svg {
   position: absolute;
   top: 0;
   left: 0;
+}
+.section-top-products .products-bg {
   pointer-events: none;
+}
+.section-top-products .g-hover {
+  position: relative;
+}
+.section-top-products .g-hover .hit-area {
+  pointer-events: all;
+  fill: transparent;
+}
+.section-top-products .g-hover .bg-icon {
+  transition: opacity 0.3s ease-in-out;
+  cursor: pointer;
+}
+.section-top-products .g-hover .bg-icon,
+.section-top-products .g-hover .bg-hover {
+  opacity: 0;
+}
+.section-top-products .g-hover .bg-default {
+  opacity: 1;
+}
+.section-top-products .g-hover:hover .bg-default {
+  opacity: 0;
+}
+.section-top-products .g-hover:hover .bg-hover,
+.section-top-products .g-hover:hover .bg-icon {
+  opacity: 1;
 }
 
 .pulse-ring {
