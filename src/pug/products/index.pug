@@ -1,0 +1,62 @@
+extends ../_base/_layout.pug
+block vars
+	- var metaTitle = 'The Emerald River Park | Products'
+	- var path = '..'
+	- var page = 'products'
+	- var imgPC = path + '/resources/images/products/'
+	- var imgSP = path + '/resources/images/products/sp/'
+	- var imgCommonPC = path + '/resources/images/common/'
+	- var imgCommonSP = path + '/resources/images/common/sp/'
+	- var videoCommon = path + '/resources/video/'
+
+block content
+	main
+		.slider-stage(aria-hidden="true")
+			section.panel.section-top-products
+				.group-central
+					.inner
+						.group-bg
+							.products-wrapper
+								.products-bg
+									img.object-common(src=imgPC+"products_img_01.jpg" width="1920" height="980" loading="eager" alt="Mặt bằng")
+								svg.object-common(width="100%" height="100%" viewBox="0 0 1920 980" space="preserve" preserveAspectRatio="xMidYMid slice")
+									g
+										rect(x="1523" y="221" width="104" height="44" rx="4" fill="#85170F")
+										g(transform="matrix(1,0,0,1,1575.541504,251.466277)")
+											text(x="-29.946px" y="0px") ARCO
+										g
+											path.line(d="M 1630 243H 1711Q 1716 243 1716 248V 311Q 1716 316 1711 316")
+											circle.pulse-ring(cx="1716" cy="324" r="10")
+											circle(cx="1716" cy="324" r="6")
+									g
+										rect(x="1374.698" y="221.419" width="104" height="44" rx="4" fill="#85170F")
+										g(transform="matrix(1,0,0,1,1425.239258,251.8851)")
+											text(x="-34.556px" y="0px") CRETA
+										g
+											rect.line(x="1425.698" y="263.419" width="1" height="182")
+											circle.pulse-ring(cx="1425.698" cy="450.419" r="10")
+											circle(cx="1425.698" cy="450.419" r="6")
+									g
+										rect(x="1205.698" y="187.419" width="104" height="44" rx="4" fill="#85170F")
+										g(transform="matrix(1,0,0,1,1257.239258,217.8851)")
+											text(x="-30.503px" y="0px") SORO
+										g
+											rect.line(x="1256.698" y="229.419" width="1" height="212")
+											circle.pulse-ring(cx="1256.698" cy="446.419" r="10")
+											circle(cx="1256.698" cy="446.419" r="6")
+									g
+										rect(x="875" y="187" width="104" height="44" rx="4" fill="#85170F")
+										g(transform="matrix(1,0,0,1,926.541504,217.466277)")
+											text(x="-24.395px" y="0px") VIRA
+										g
+											rect.line(x="926" y="229" width="1" height="152" style="fill:white;fill-opacity:0.4;")
+											circle.pulse-ring(cx="926" cy="386" r="10")
+											circle(cx="926" cy="386" r="6")
+									g
+										rect(x="624.722" y="318.402" width="104" height="44" rx="4" fill="#85170F")
+										g
+											rect.line(x="675.722" y="360.402" width="1" height="212")
+											circle.pulse-ring(cx="675.722" cy="577.402" r="10")
+											circle(cx="675.722" cy="577.402" r="6")
+										g(transform="matrix(1,0,0,1,676.263245,348.868377)")
+											text(x="-36.235px" y="0px") GLORY

@@ -1,0 +1,55 @@
+@charset "utf-8";
+@use "_base/base"as *;
+
+.section-top-products {
+  text {
+    font-family: "ArialMT", "Arial", sans-serif;
+    font-size: 20px;
+    fill: white;
+  }
+
+  circle {
+    fill: rgb(127, 0, 0);
+  }
+
+  .line {
+    fill: white;
+    opacity: .5;
+  }
+
+  path.line {
+    fill: none;
+    stroke-width: 1;
+    stroke: #fff;
+  }
+
+  .products-wrapper {
+    position: relative;
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  }
+}
+
+.pulse-ring {
+  fill-opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringPulse 1.5s ease-out infinite;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}

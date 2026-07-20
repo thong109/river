@@ -1,0 +1,44 @@
+.section-top-products text {
+  font-family: "ArialMT", "Arial", sans-serif;
+  font-size: 20px;
+  fill: white;
+}
+.section-top-products circle {
+  fill: rgb(127, 0, 0);
+}
+.section-top-products .line {
+  fill: white;
+  opacity: 0.5;
+}
+.section-top-products path.line {
+  fill: none;
+  stroke-width: 1;
+  stroke: #fff;
+}
+.section-top-products .products-wrapper {
+  position: relative;
+}
+.section-top-products .products-wrapper svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.pulse-ring {
+  fill-opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringPulse 1.5s ease-out infinite;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
