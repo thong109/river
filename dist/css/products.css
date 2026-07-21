@@ -6,17 +6,20 @@
   font-size: 20px;
   fill: white;
 }
-.section-top-products circle {
+.section-top-products .box {
   fill: rgb(127, 0, 0);
 }
-.section-top-products .line {
-  fill: white;
-  opacity: 0.5;
+.section-top-products .pulse-ring {
+  fill-opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringPulse 1.5s ease-out infinite;
 }
 .section-top-products path.line {
   fill: none;
   stroke-width: 1;
   stroke: #fff;
+  opacity: 0.5;
 }
 .section-top-products .products-wrapper {
   position: relative;
@@ -34,6 +37,7 @@
 }
 .section-top-products .g-hover {
   position: relative;
+  pointer-events: none;
 }
 .section-top-products .g-hover .hit-area {
   pointer-events: all;
@@ -42,6 +46,7 @@
 .section-top-products .g-hover .bg-icon {
   transition: opacity 0.3s ease-in-out;
   cursor: pointer;
+  pointer-events: all;
 }
 .section-top-products .g-hover .bg-icon,
 .section-top-products .g-hover .bg-hover {
@@ -57,12 +62,9 @@
 .section-top-products .g-hover:hover .bg-icon {
   opacity: 1;
 }
-
-.pulse-ring {
-  fill-opacity: 0.3;
+.section-top-products .circle .bg-icon {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ringPulse 1.5s ease-out infinite;
 }
 
 @keyframes ringPulse {
@@ -74,4 +76,63 @@
     transform: scale(2.5);
     opacity: 0;
   }
+}
+.block-product-detail {
+  position: relative;
+}
+.block-product-detail .product-image {
+  position: relative;
+}
+.block-product-detail .product-image svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.block-product-detail style tspan {
+  white-space: pre;
+}
+.block-product-detail .a {
+  fill: #006a51;
+}
+.block-product-detail .b {
+  font-size: 22px;
+  text-transform: uppercase;
+  fill: #ffffff;
+  font-family: "S VN";
+}
+.block-product-detail .c {
+  fill: #800000;
+}
+.block-product-detail .d {
+  font-size: 16px;
+  fill: #ffffff;
+  font-weight: bold;
+  font-family: "Neue Plak";
+}
+.block-product-detail .e {
+  font-size: 30px;
+  text-transform: uppercase;
+  fill: #ffffff;
+  font-family: "S VN";
+}
+.block-product-detail .f {
+  font-size: 35px;
+  text-transform: uppercase;
+  fill: #ffffff;
+  font-family: "Beautique Display";
+}
+.block-product-detail .g {
+  font-size: 45px;
+  text-transform: uppercase;
+  fill: #ffffff;
+  font-family: "Beautique Display";
+}
+.block-product-detail .h {
+  font-size: 42px;
+  text-transform: uppercase;
+  fill: #ffffff;
+  font-weight: 500;
+  font-family: "Beautique Display";
 }

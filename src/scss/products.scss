@@ -12,19 +12,22 @@
     fill: white;
   }
 
-  circle {
+  .box {
     fill: rgb(127, 0, 0);
   }
 
-  .line {
-    fill: white;
-    opacity: .5;
+  .pulse-ring {
+    fill-opacity: 0.3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ringPulse 1.5s ease-out infinite;
   }
 
   path.line {
     fill: none;
     stroke-width: 1;
     stroke: #fff;
+    opacity: .5;
   }
 
   .products-wrapper {
@@ -46,6 +49,7 @@
 
   .g-hover {
     position: relative;
+    pointer-events: none;
 
     .hit-area {
       pointer-events: all;
@@ -55,6 +59,7 @@
     .bg-icon {
       transition: opacity 0.3s ease-in-out;
       cursor: pointer;
+      pointer-events: all;
     }
 
     .bg-icon,
@@ -77,13 +82,13 @@
       }
     }
   }
-}
 
-.pulse-ring {
-  fill-opacity: 0.3;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ringPulse 1.5s ease-out infinite;
+  .circle {
+    .bg-icon {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+  }
 }
 
 @keyframes ringPulse {
@@ -96,4 +101,76 @@
     transform: scale(2.5);
     opacity: 0;
   }
+}
+
+.block-product-detail {
+  position: relative;
+
+  .product-image {
+    position: relative;
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  style tspan {
+    white-space: pre
+  }
+
+  .a {
+    fill: #006a51
+  }
+
+  .b {
+    font-size: 22px;
+    text-transform: uppercase;
+    fill: #ffffff;
+    font-family: "S VN"
+  }
+
+  .c {
+    fill: #800000
+  }
+
+  .d {
+    font-size: 16px;
+    fill: #ffffff;
+    font-weight: bold;
+    font-family: "Neue Plak"
+  }
+
+  .e {
+    font-size: 30px;
+    text-transform: uppercase;
+    fill: #ffffff;
+    font-family: "S VN"
+  }
+
+  .f {
+    font-size: 35px;
+    text-transform: uppercase;
+    fill: #ffffff;
+    font-family: "Beautique Display"
+  }
+
+  .g {
+    font-size: 45px;
+    text-transform: uppercase;
+    fill: #ffffff;
+    font-family: "Beautique Display"
+  }
+
+  .h {
+    font-size: 42px;
+    text-transform: uppercase;
+    fill: #ffffff;
+    font-weight: 500;
+    font-family: "Beautique Display"
+  }
+
 }
