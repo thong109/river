@@ -823,60 +823,68 @@
     };
   };
 
-  const tabsGallery = (scope = document) => {
-    const tabs = scope.querySelectorAll(".js-tabs");
-    if (!tabs.length) return;
+  const tabsGallery = () => {
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".js-tabs .tab-btn");
 
-    tabs.forEach((tab) => {
+      if (!btn) return;
+
+      const tab = btn.closest(".js-tabs");
+      if (!tab) return;
+
+      const target = btn.dataset.tab;
+      const nextPanel = tab.querySelector(`#${CSS.escape(target)}`);
+
+      if (!nextPanel || btn.classList.contains("active")) return;
+
       const buttons = tab.querySelectorAll(".tab-btn");
+      const panels = tab.querySelectorAll(".tab-panel");
+      const currentPanel = tab.querySelector(".tab-panel.active");
 
-      buttons.forEach((btn) => {
-        if (btn.dataset.tabsBound === "true") return;
-        btn.dataset.tabsBound = "true";
-
-        btn.addEventListener("click", () => {
-          const target = btn.dataset.tab;
-          const nextPanel = tab.querySelector(`#${target}`);
-
-          if (!nextPanel || btn.classList.contains("active")) return;
-
-          buttons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-
-          const currentPanel = tab.querySelector(".tab-panel.active");
-          if (currentPanel) {
-            gsap.to(currentPanel, {
-              autoAlpha: 0,
-              duration: 0.2,
-              ease: "power1.inOut",
-              onComplete: () => {
-                currentPanel.classList.remove("active");
-                nextPanel.classList.add("active");
-                gsap.fromTo(
-                  nextPanel, {
-                    autoAlpha: 0,
-                  }, {
-                    autoAlpha: 1,
-                    duration: 0.25,
-                    ease: "power1.out",
-                  },
-                );
-              },
-            });
-          } else {
-            nextPanel.classList.add("active");
-            gsap.fromTo(
-              nextPanel, {
-                autoAlpha: 0,
-              }, {
-                autoAlpha: 1,
-                duration: 0.25,
-                ease: "power1.out",
-              },
-            );
-          }
-        });
+      buttons.forEach((button) => {
+        button.classList.remove("active");
       });
+
+      btn.classList.add("active");
+
+      if (currentPanel && currentPanel !== nextPanel) {
+        gsap.to(currentPanel, {
+          autoAlpha: 0,
+          duration: 0.2,
+          ease: "power1.inOut",
+          onComplete: () => {
+            currentPanel.classList.remove("active");
+
+            gsap.set(nextPanel, {
+              autoAlpha: 0,
+            });
+
+            nextPanel.classList.add("active");
+
+            gsap.to(nextPanel, {
+              autoAlpha: 1,
+              duration: 0.25,
+              ease: "power1.out",
+            });
+          },
+        });
+      } else {
+        panels.forEach((panel) => {
+          panel.classList.remove("active");
+        });
+
+        nextPanel.classList.add("active");
+
+        gsap.fromTo(
+          nextPanel, {
+            autoAlpha: 0,
+          }, {
+            autoAlpha: 1,
+            duration: 0.25,
+            ease: "power1.out",
+          }
+        );
+      }
     });
   };
 
@@ -940,6 +948,11 @@
         window.__APP_STATE__?.observer?.enable();
       }
       currentPopup = null;
+
+      // Remove URL hash if present
+      if (window.location.hash) {
+        history.pushState("", document.title, window.location.pathname + window.location.search);
+      }
     };
 
     // Mở popup
@@ -1096,7 +1109,7 @@
           body
         } = premisesDetail;
 
-        open(premisesDetail, {
+        open("premisesDetailPopup", {
           lock: false,
         });
         body.innerHTML = "Loading...";

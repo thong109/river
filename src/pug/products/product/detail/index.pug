@@ -1,0 +1,39 @@
+block vars
+	- var metaTitle = 'The Emerald River Park | Products Detail'
+	- var path = '../../..'
+	- var page = 'products'
+	- var imgPC = path + '/resources/images/products/'
+	- var imgSP = path + '/resources/images/products/sp/'
+	- var imgCommonPC = path + '/resources/images/common/'
+	- var imgCommonSP = path + '/resources/images/common/sp/'
+	- var videoCommon = path + '/resources/video/'
+
+.section-product-detail
+	.wrapper
+		.detail-content
+			ul.content-breadcrumb
+				li.breadcrumb-item THÁP creta
+				li.breadcrumb-item TẦNG 22-38
+			p.content-heading <span>Căn hộ :</span> B-22-01
+			p.content-text
+				span 
+					span.num 2
+					span.txt Phòng ngủ
+				span
+					span.num 2
+					span.txt WC
+			dl.content-list
+				dt Diện tích Tim Tường:
+				dd 76.29 m2
+			dl.conent-list
+				dt Diện tích Thông Thủy:
+				dd 70.48 m2
+		.detail-image
+			img.image-common(src=imgPC+"products_img_04.png" width="795" height="800" loading="lazy" alt="Diagram")
+		.detail-diagram
+			.diagram-wrapper
+				p.diagram-title Hướng &amp; vị trí<br>THÁP CRETA
+				img.image-common(src=imgPC+"products_img_03.png" width="255" height="125" loading="lazy" alt="diagram")
+			.diagram-wrapper
+				p.diagram-title Hướng &amp; vị trí<br>căn hộ
+				img.image-common(src=imgPC+"products_img_05.png" width="160" height="124" loading="lazy" alt="diagram")

@@ -6,18 +6,6 @@
     margin: 0;
   }
 
-  .keyvisual-wrapper {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-  }
-
   .keyvisual-intro {
     position: absolute;
     top: 0;
@@ -35,18 +23,18 @@
     z-index: 2;
   }
 
+  .keyvisual-background {
+    width: 100%;
+    height: 100%;
+  }
+
   @include desktop {
-    .group-bg {
-      background: url(../resources/images/top/keyvisual_background.jpg) center center / cover no-repeat;
-    }
-
-    .keyvisual-wrapper {
-      padding: 2.36rem calc(550 / 1920 * 100vw) .5rem;
-    }
-
     .keyvisual-title {
-      width: 5rem;
-      margin-left: 1.16rem;
+      width: 3.84rem;
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
 
     .button-common-primary {
@@ -56,24 +44,45 @@
 
   @include tablet {
     height: 9rem !important;
+
+    .keyvisual-title {
+      width: 3.2rem;
+      margin-left: 0;
+    }
   }
 
   @include mobile {
     min-height: 100svh;
 
-    .group-bg {
-      background: url(../resources/images/top/keyvisual_background_sp.jpg) center center / cover no-repeat;
-    }
-
-    .keyvisual-wrapper {
-      padding: .6rem 0.2rem .5rem;
-    }
-
     .keyvisual-title {
       padding-top: 10vh;
       width: 1.2rem;
-      margin: 0 auto;
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
+  }
+}
+
+.list-top-keyvisual {
+  width: 100%;
+  height: 100%;
+
+  &>div {
+    width: 100%;
+    height: 100%;
+  }
+
+  .slider-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slider-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
   }
 }
 
@@ -710,6 +719,10 @@
         width: .42rem;
       }
     }
+  }
+
+  @include tablet {
+    height: 8rem !important;
   }
 
   @include mobile {

@@ -66,6 +66,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: NeuePlak-Bold;
+  font-style: normal;
+  font-weight: 700;
+  src: url("../resources/fonts/Neue-Plak-Bold.woff") format("woff");
+  font-display: swap;
+}
+
 html {
   line-height: 1;
   @include scroll-hidden;

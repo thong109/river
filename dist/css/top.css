@@ -1,17 +1,6 @@
 .section-top-keyvisual .keyvisual-title {
   margin: 0;
 }
-.section-top-keyvisual .keyvisual-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-}
 .section-top-keyvisual .keyvisual-intro {
   position: absolute;
   top: 0;
@@ -27,16 +16,17 @@
   transform: translateX(-50%);
   z-index: 2;
 }
+.section-top-keyvisual .keyvisual-background {
+  width: 100%;
+  height: 100%;
+}
 @media print, (min-width: 768px) {
-  .section-top-keyvisual .group-bg {
-    background: url(../resources/images/top/keyvisual_background.jpg) center center/cover no-repeat;
-  }
-  .section-top-keyvisual .keyvisual-wrapper {
-    padding: 2.36rem 28.6458333333vw 0.5rem;
-  }
   .section-top-keyvisual .keyvisual-title {
-    width: 5rem;
-    margin-left: 1.16rem;
+    width: 3.84rem;
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
   .section-top-keyvisual .button-common-primary {
     margin-bottom: 0.32rem;
@@ -46,22 +36,41 @@
   .section-top-keyvisual {
     height: 9rem !important;
   }
+  .section-top-keyvisual .keyvisual-title {
+    width: 3.2rem;
+    margin-left: 0;
+  }
 }
 @media only screen and (max-width: 767.98px) {
   .section-top-keyvisual {
     min-height: 100svh;
   }
-  .section-top-keyvisual .group-bg {
-    background: url(../resources/images/top/keyvisual_background_sp.jpg) center center/cover no-repeat;
-  }
-  .section-top-keyvisual .keyvisual-wrapper {
-    padding: 0.6rem 0.2rem 0.5rem;
-  }
   .section-top-keyvisual .keyvisual-title {
     padding-top: 10vh;
     width: 1.2rem;
-    margin: 0 auto;
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
+}
+
+.list-top-keyvisual {
+  width: 100%;
+  height: 100%;
+}
+.list-top-keyvisual > div {
+  width: 100%;
+  height: 100%;
+}
+.list-top-keyvisual .slider-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+.list-top-keyvisual .slider-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 @media print, (min-width: 768px) {
@@ -594,6 +603,11 @@
   .section-top-video .video-time .time-elapsed,
   .section-top-video .video-time .duration {
     width: 0.42rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024.98px) {
+  .section-top-video {
+    height: 8rem !important;
   }
 }
 @media only screen and (max-width: 767.98px) {

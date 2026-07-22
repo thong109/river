@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 14 12" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-218,-183)">
+        <g opacity="0.35">
+            <g id="ARROW" transform="matrix(1,-0,-0,1,218,183)">
+                <use xlink:href="#_Image1" x="0" y="0" width="14px" height="12px"/>
+            </g>
+        </g>
+    </g>
+    <defs>
+        <image id="_Image1" width="14px" height="12px" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAMCAYAAABSgIzaAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAYElEQVQoka3SwQ1AYBCE0aEATlQgbirQnip0JE56cHNRwXwakI1/Y877stnsSEHAC/gAd9HcGxzAJ3gHt6V4BF/gLYOn33AFXiX1H30jaZZ010VrM0ndmUXl70gXIKrcA8YSiHs71/ZUAAAAAElFTkSuQmCC"/>
+    </defs>
+</svg>

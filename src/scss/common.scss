@@ -1002,6 +1002,10 @@ input[type="range"]::-moz-range-thumb:active {
     visibility 0.5s ease;
 }
 
+.premises-detail-popup {
+  z-index: 10000;
+}
+
 #mediaPopup {
   .popup-box {
     display: flex;
@@ -1134,7 +1138,6 @@ input[type="range"]::-moz-range-thumb:active {
   height: 0.56rem;
   cursor: pointer;
   padding: 0;
-  z-index: 1;
   border-radius: 50%;
   transition: transform .35s ease;
 

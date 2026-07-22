@@ -282,6 +282,13 @@ input[type=search] {
   src: url("../resources/fonts/BeautiqueDisplay-Medium.otf") format("opentype");
   font-display: swap;
 }
+@font-face {
+  font-family: NeuePlak-Bold;
+  font-style: normal;
+  font-weight: 700;
+  src: url("../resources/fonts/Neue-Plak-Bold.woff") format("woff");
+  font-display: swap;
+}
 html {
   line-height: 1;
 }
@@ -527,6 +534,7 @@ html.is-dark-bg-02 .header-logo {
   will-change: opacity, visibility;
   transition: opacity 0.35s ease, visibility 0.35s ease;
   position: relative;
+  margin: 0;
 }
 .header-common .header-logo img {
   transition: opacity 0.35s ease, visibility 0.35s ease;
@@ -3054,6 +3062,10 @@ input[type=range]::-moz-range-thumb:active {
   transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
+.premises-detail-popup {
+  z-index: 10000;
+}
+
 #mediaPopup .popup-box {
   display: flex;
   align-items: center;
@@ -3172,7 +3184,6 @@ input[type=range]::-moz-range-thumb:active {
   height: 0.56rem;
   cursor: pointer;
   padding: 0;
-  z-index: 1;
   border-radius: 50%;
   transition: transform 0.35s ease;
 }

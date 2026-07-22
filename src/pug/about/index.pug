@@ -16,18 +16,45 @@ block content
         .group-central
           .inner
             .group-bg
-              .keyvisual-wrapper
-                h1.keyvisual-title.hero-title.js-title.js-title-fade
-                  picture
-                    source(
-                      media="(max-width: 767.98px)"
-                      srcset=imgPC+"keyvisual_title_sp.png"
-                    )
-                    source(
-                      media="(min-width: 768px)"
-                      srcset=imgPC+"keyvisual_title.png"
-                    )
-                    img.image-common(src=imgPC+"keyvisual_title.png" width="500" height="300" alt="Sống chất tuyệt đỉnh bên sông" loading="eager")
+              .keyvisual-background.keyvisual-wrapper
+                .list-top-keyvisual
+                  .swiper.js-slider-keyvisual
+                    .swiper-wrapper
+                      .swiper-slide.slider-wrapper
+                        .slider-image
+                          picture
+                            source(
+                              media="(max-width: 767.98px)"
+                              srcset=imgPC+"keyvisual_background_sp.jpg"
+                            )
+                            source(
+                              media="(min-width: 768px)"
+                              srcset=imgPC+"keyvisual_background.jpg"
+                            )
+                            img.object-common(src=imgPC+"keyvisual_background.jpg" width="1920" height="980" alt="Sống chất tuyệt đỉnh bên sông" loading="eager")
+                        p.keyvisual-title.hero-title.js-title.js-title-fade
+                          picture
+                            source(
+                              media="(max-width: 767.98px)"
+                              srcset=imgPC+"keyvisual_title_sp.png"
+                            )
+                            source(
+                              media="(min-width: 768px)"
+                              srcset=imgPC+"keyvisual_title.png"
+                            )
+                            img.image-common(src=imgPC+"keyvisual_title.png" width="500" height="300" alt="Sống chất tuyệt đỉnh bên sông" loading="eager")
+                      .swiper-slide.slider-wrapper
+                        .slider-image
+                          picture
+                            source(
+                              media="(max-width: 767.98px)"
+                              srcset=imgPC+"keyvisual_background_sp.jpg"
+                            )
+                            source(
+                              media="(min-width: 768px)"
+                              srcset=imgPC+"keyvisual_background.jpg"
+                            )
+                            img.object-common(src=imgPC+"keyvisual_background.jpg" width="1920" height="980" alt="Sống chất tuyệt đỉnh bên sông" loading="eager")
                 a.button-common-primary.hero-sub.md(href="#") Khám Phá
       section.panel.section-top-icon
         .group-central
