@@ -501,10 +501,37 @@
     display: flex;
     align-items: center;
 
-    &>span {}
+    &>span {
+      position: relative;
+
+      &::after {
+        position: absolute;
+        content: "";
+        display: block;
+        background-color: #3F7F71;
+        border-radius: 50%;
+        top: calc(50% + 1px);
+        right: 0;
+        transform: translateY(-50%);
+      }
+
+      &:last-child {
+        &::after {
+          display: none;
+        }
+      }
+    }
 
     .num {
       font-family: $font-ftv;
+    }
+  }
+
+  .content-list {
+    display: flex;
+
+    dd {
+      flex-shrink: 0;
     }
   }
 
@@ -545,6 +572,17 @@
     }
 
     .content-text {
+      margin: 0 -0.4rem 0.38rem;
+
+      &>span {
+        padding: 0 0.4rem;
+
+        &::after {
+          width: 0.1rem;
+          height: 0.1rem;
+        }
+      }
+
       .num {
         font-size: 0.45rem;
         line-height: calc(54 / 45);
@@ -554,6 +592,10 @@
       .txt {
         font-size: 0.2rem;
       }
+    }
+
+    .content-list {
+      dd {}
     }
   }
 }
