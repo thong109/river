@@ -155,7 +155,7 @@
       right: 0;
       width: 0;
       height: 100%;
-      background: url(../resources/images/about/overview_bg_02.png) no-repeat center / cover;
+      background: url(../resources/images/about/overview_bg_02.png) no-repeat center / 100% 100%;
       pointer-events: none;
       transition: width .6s cubic-bezier(0.8, 0, 1, 1);
     }

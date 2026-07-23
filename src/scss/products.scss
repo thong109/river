@@ -260,6 +260,7 @@
     right: 0;
     z-index: 1;
     width: 100%;
+    pointer-events: none;
   }
 
   .direction-title {
@@ -445,6 +446,7 @@
           top: 0.06rem;
           width: 0.09rem;
           height: 0.09rem;
+          left: -0.045rem;
         }
       }
     }
@@ -477,6 +479,7 @@
       background: url(../resources/images/common/arrow_icon_01.svg) no-repeat center / contain;
       display: block;
       transform: rotate(270deg);
+      opacity: .35;
     }
 
     &:last-child {
@@ -510,7 +513,7 @@
         display: block;
         background-color: #3F7F71;
         border-radius: 50%;
-        top: calc(50% + 1px);
+        top: calc(50% + 10px);
         right: 0;
         transform: translateY(-50%);
       }
@@ -529,9 +532,30 @@
 
   .content-list {
     display: flex;
+    justify-content: space-between;
 
     dd {
       flex-shrink: 0;
+    }
+  }
+
+  .detail-image {
+    width: 100%;
+
+    img {
+      margin: 0 auto;
+    }
+  }
+
+  .diagram-title {
+    color: #fff;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .detail-diagram {
+    img {
+      margin: 0 auto;
     }
   }
 
@@ -539,6 +563,14 @@
     .wrapper {
       display: flex;
       align-items: flex-start;
+      justify-content: space-between;
+      padding: 1rem .2rem;
+      gap: .1rem;
+    }
+
+    .detail-content {
+      width: 3.35rem;
+      flex-shrink: 0;
     }
 
     .content-breadcrumb {
@@ -595,7 +627,70 @@
     }
 
     .content-list {
-      dd {}
+      &+.content-list {
+        margin-top: 0.2rem;
+      }
+
+      dt {
+        font-size: 0.18rem;
+        line-height: calc(21.6 / 18);
+      }
+
+      dd {
+        font-size: 0.22rem;
+        line-height: calc(26.4 / 22);
+      }
+    }
+
+    .detail-image {
+      max-width: 7.95rem;
+      flex-shrink: 0;
+    }
+
+    .detail-diagram {
+      max-width: 2.55rem;
+    }
+
+    .diagram-title {
+      font-size: 0.18rem;
+      line-height: calc(21.6 / 18);
+    }
+
+    .diagram-wrapper {
+      margin-bottom: 0.5rem;
+
+      &:first-child {
+        max-width: 2.55rem;
+      }
+
+      &:last-child {
+        img {
+          max-width: 1.6rem;
+        }
+      }
+    }
+  }
+
+  @include tablet {
+    .wrapper {
+      flex-wrap: wrap;
+      width: calc(100% - 3rem);
+      overflow: hidden scroll;
+      height: 100%;
+      @include scroll-hidden;
+    }
+
+    .detail-content {
+      max-width: 50%;
+    }
+
+    .detail-diagram {
+      max-width: 50%;
+    }
+
+    .detail-image {
+      max-width: 100%;
+      order: 2;
     }
   }
 }

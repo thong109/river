@@ -155,7 +155,7 @@
       right: 0;
       width: 0;
       height: 100%;
-      background: url(../resources/images/top/overview_bg_02.png) no-repeat center / cover;
+      background: url(../resources/images/top/overview_bg_02.png) no-repeat center / 100% 100%;
       pointer-events: none;
       transition: width .6s cubic-bezier(0.8, 0, 1, 1);
     }
@@ -772,6 +772,10 @@
 }
 
 .section-top-location {
+  .group-bg {
+    background: #e1e1e1;
+  }
+
   .location-thumbnail {
     position: absolute;
     top: 0;
@@ -801,6 +805,13 @@
     overflow: hidden;
     width: 100%;
     height: 100%;
+    position: relative;
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
   }
 
   .thumbnail-inner {
@@ -810,6 +821,31 @@
 
   .paragraph-common {
     color: #031e18;
+  }
+
+  .st0,
+  .st1 {
+    fill: none;
+    stroke: #fff;
+    stroke-miterlimit: 10;
+    stroke-dasharray: 4 4;
+
+    animation: dashMove .5s linear infinite;
+  }
+
+  .st1 {
+    stroke-width: 1.5;
+  }
+
+  .map-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translate(10%, -10%);
   }
 
   @include desktop {
@@ -832,6 +868,11 @@
       line-height: calc(30 / 19);
     }
 
+    .thumbnail-wrapper {
+      max-width: 11.41rem;
+      margin-left: auto;
+    }
+
     .thumbnail-inner {
       transform: scale(1) !important;
     }
@@ -840,13 +881,12 @@
   @include tablet {
     .group-bg {
       position: relative;
-      background: #e1e1e1;
       flex-direction: column-reverse;
     }
 
     .content-wrapper {
       padding: 1rem 1rem 2rem;
-      background: url(../resources/images/top/location_bg_01_sp.jpg) no-repeat center bottom -0.6rem / cover;
+      background: url(../resources/images/common/location_bg_01_sp.jpg) no-repeat center bottom -0.6rem / cover;
     }
 
     .location-thumbnail {
@@ -864,7 +904,7 @@
 
     .location-content {
       min-height: 3.5rem;
-      background: url(../resources/images/top/location_bg_01_sp.jpg) no-repeat top left / cover;
+      background: url(../resources/images/common/location_bg_01_sp.jpg) no-repeat top left / cover;
     }
 
     .location-thumbnail {
@@ -883,6 +923,21 @@
     .paragraph-common {
       font-size: .095rem;
       line-height: calc(30 / 19);
+    }
+  }
+}
+
+.section-top-location.is-active {
+  .map-icon {
+    transition: opacity .5s ease .45s, transform .5s ease .45s;
+    opacity: 1;
+    transform: none;
+  }
+
+  @include tablet {
+    .map-icon {
+      opacity: 1;
+      transform: none;
     }
   }
 }
@@ -1204,122 +1259,6 @@
     .block-title {
       font-size: .08rem;
       line-height: calc(9.6 / 8);
-    }
-  }
-}
-
-.section-top-location {
-  .location-thumbnail {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .location-content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-  }
-
-  .content-wrapper {
-    height: 100%;
-    width: 100%;
-  }
-
-  .js-map {
-    transform-origin: center center;
-    will-change: transform;
-  }
-
-  .thumbnail-wrapper {
-    overflow: hidden;
-    width: 100%;
-    height: 100%;
-  }
-
-  .thumbnail-inner {
-    width: 100%;
-    height: 100%;
-  }
-
-  .paragraph-common {
-    color: #031e18;
-  }
-
-  @include desktop {
-    min-height: 9.8rem;
-
-    .title-common-primary {
-      margin-bottom: .45rem;
-    }
-
-    .content-wrapper {
-      background: url(../resources/images/common/location_bg_01.png) no-repeat top left;
-      max-width: 10.66rem;
-      background-size: 10.66rem 100%;
-      padding: 2.52rem 2.7rem 0.5rem 1.52rem;
-    }
-
-    .paragraph-common {
-      max-width: 4.1rem;
-      font-size: .19rem;
-      line-height: calc(30 / 19);
-    }
-
-    .thumbnail-inner {
-      transform: scale(1) !important;
-    }
-  }
-
-  @include tablet {
-    .group-bg {
-      position: relative;
-      background: #e1e1e1;
-      flex-direction: column-reverse;
-    }
-
-    .content-wrapper {
-      padding: 1rem 1rem 2rem;
-      background: url(../resources/images/common/location_bg_01_sp.jpg) no-repeat center bottom -0.6rem / cover;
-    }
-
-    .location-thumbnail {
-      position: relative;
-    }
-  }
-
-  @include mobile {
-    .group-bg {
-      flex-direction: column-reverse;
-      background: #e1e1e1;
-      position: relative;
-      padding-bottom: .2rem;
-    }
-
-    .location-content {
-      min-height: 3.5rem;
-      background: url(../resources/images/common/location_bg_01_sp.jpg) no-repeat top left / cover;
-    }
-
-    .location-thumbnail {
-      position: relative;
-      margin-top: -.1rem;
-    }
-
-    .content-wrapper {
-      padding: .48rem .2rem 1.13rem;
-    }
-
-    .title-common-primary {
-      margin-bottom: .26rem;
-    }
-
-    .paragraph-common {
-      font-size: .095rem;
-      line-height: calc(30 / 19);
     }
   }
 }

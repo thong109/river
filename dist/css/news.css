@@ -76,7 +76,7 @@
 }
 .list-top-news .content-title {
   text-transform: uppercase;
-  display: -webkit-box;
+  display: -webkit-box !important;
   overflow: hidden;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

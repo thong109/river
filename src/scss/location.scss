@@ -2,6 +2,10 @@
 @use "_base/base"as *;
 
 .section-top-location {
+  .group-bg {
+    background: #e1e1e1;
+  }
+
   .location-thumbnail {
     position: absolute;
     top: 0;
@@ -31,6 +35,13 @@
     overflow: hidden;
     width: 100%;
     height: 100%;
+    position: relative;
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
   }
 
   .thumbnail-inner {
@@ -42,6 +53,31 @@
     color: #031e18;
   }
 
+  .st0,
+  .st1 {
+    fill: none;
+    stroke: #fff;
+    stroke-miterlimit: 10;
+    stroke-dasharray: 4 4;
+
+    animation: dashMove .5s linear infinite;
+  }
+
+  .st1 {
+    stroke-width: 1.5;
+  }
+
+  .map-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translate(10%, -10%);
+  }
+
   @include desktop {
     min-height: 9.8rem;
 
@@ -50,7 +86,7 @@
     }
 
     .content-wrapper {
-      background: url(../resources/images/common/location_bg_01.png) no-repeat top left;
+      background: url(../resources/images/top/location_bg_01.png) no-repeat top left;
       max-width: 10.66rem;
       background-size: 10.66rem 100%;
       padding: 2.52rem 2.7rem 0.5rem 1.52rem;
@@ -62,6 +98,11 @@
       line-height: calc(30 / 19);
     }
 
+    .thumbnail-wrapper {
+      max-width: 11.41rem;
+      margin-left: auto;
+    }
+
     .thumbnail-inner {
       transform: scale(1) !important;
     }
@@ -70,7 +111,6 @@
   @include tablet {
     .group-bg {
       position: relative;
-      background: #e1e1e1;
       flex-direction: column-reverse;
     }
 
@@ -117,6 +157,20 @@
   }
 }
 
+.section-top-location.is-active {
+  .map-icon {
+    transition: opacity .5s ease .45s, transform .5s ease .45s;
+    opacity: 1;
+    transform: none;
+  }
+
+  @include tablet {
+    .map-icon {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
 .section-top-regional {
   @include desktop {
     min-height: 9.8rem;

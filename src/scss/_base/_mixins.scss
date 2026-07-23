@@ -58,7 +58,7 @@
 }
 
 @mixin text-ellipse($line) {
-  display: -webkit-box;
+  display: -webkit-box !important;
   overflow: hidden;
   -webkit-line-clamp: $line;
   -webkit-box-orient: vertical;

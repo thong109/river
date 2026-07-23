@@ -919,19 +919,27 @@
 
     const openTriggers = document.querySelectorAll(".js-open-popup");
     let currentPopup = null;
+    const popupStack = [];
 
     const open = (popupId) => {
       const popupEl = getPopupElements(popupId);
       if (!popupEl) return;
+
       const {
         popup
       } = popupEl;
+
+      // Nếu popup này chưa có trong stack thì thêm vào
+      if (!popupStack.includes(popup)) {
+        popupStack.push(popup);
+      }
 
       currentPopup = popup;
 
       $header.removeClass("is-hide");
       document.body.style.overflow = "hidden";
       freezeWindow(true);
+
       window.__APP_STATE__?.observer?.disable();
 
       setTimeout(() => {
@@ -941,17 +949,44 @@
 
     const close = (popup) => {
       if (!popup) return;
+
       popup.classList.remove("is-open");
+
+      // Xóa HTML động tương ứng
+      if (popup === media?.popup) {
+        media.body.innerHTML = "";
+      }
+
+      if (popup === premises?.popup) {
+        premises.body.innerHTML = "";
+      }
+
+      if (popup === premisesDetail?.popup) {
+        premisesDetail.body.innerHTML = "";
+      }
+
+      // Xóa popup khỏi stack
+      const index = popupStack.indexOf(popup);
+
+      if (index !== -1) {
+        popupStack.splice(index, 1);
+      }
+
+      // Lấy popup trước đó
+      currentPopup = popupStack[popupStack.length - 1] || null;
+
+      // Nếu vẫn còn popup trước đó
+      if (currentPopup) {
+        currentPopup.classList.add("is-open");
+        return;
+      }
+
+      // Không còn popup nào
       document.body.style.overflow = "";
       freezeWindow(false);
+
       if (window.__APP_STATE__?.sliderState?.active) {
         window.__APP_STATE__?.observer?.enable();
-      }
-      currentPopup = null;
-
-      // Remove URL hash if present
-      if (window.location.hash) {
-        history.pushState("", document.title, window.location.pathname + window.location.search);
       }
     };
 
@@ -1636,7 +1671,7 @@
 
   const fadeInAnimation = () => {
     const fadeInElements = document.querySelectorAll(".js-fadein");
-    if (!fadeInElements.length) return;
+    const fadeInRightElements = document.querySelectorAll(".js-fadein-right");
 
     fadeInElements.forEach((element) => {
       gsap.fromTo(
@@ -1656,61 +1691,29 @@
         }
       );
     });
-  };
 
-  const initMobileNavLinks = () => {
     if (isDesktop()) return;
 
-    const mobileLinks = document.querySelectorAll(
-      ".navigation-menu .item-link"
-    );
-
-    const getTargetSection = (hash) => {
-      if (!hash) return null;
-      return document.getElementById(hash);
-    };
-
-    mobileLinks.forEach((link) => {
-      link.addEventListener("click", (e) => {
-        const href = link.getAttribute("href") || "";
-        const hash = href.split("#")[1];
-        const linkPath = href.split("#")[0];
-
-        const isSamePage = !linkPath ||
-          linkPath === window.location.pathname ||
-          linkPath === window.location.origin + window.location.pathname ||
-          linkPath.endsWith(window.location.pathname);
-
-        if (!isSamePage) return;
-
-        e.preventDefault();
-
-        window.dispatchEvent(new CustomEvent("header:close-menu"));
-
-        const target = getTargetSection(hash);
-        if (target) {
-          setTimeout(() => {
-            target.scrollIntoView({
-              behavior: "smooth",
-            });
-          }, 550);
+    fadeInRightElements.forEach((element) => {
+      gsap.fromTo(
+        element, {
+          opacity: 0,
+          x: 80,
+          y: -80,
+        }, {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          duration: 0.8,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
         }
-      });
+      );
     });
-
-    const hash = window.location.hash?.replace("#", "");
-    if (!hash) return;
-
-    const target = getTargetSection(hash);
-
-    if (target) {
-      setTimeout(() => {
-        target.scrollIntoView({
-          behavior: "smooth",
-        });
-        history.replaceState(null, "", window.location.pathname);
-      }, 500);
-    }
   };
 
   const measureAndAnimate = (el, wrapper, originalCount, speed, reverse) => {
@@ -2168,7 +2171,6 @@
   triggerClick();
   fadeInAnimation();
   scrollPage();
-  initMobileNavLinks();
   slideKeyvisual();
   sliderGalleryImages();
   sliderGalleryVideo();

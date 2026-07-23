@@ -1,3 +1,6 @@
+.section-top-location .group-bg {
+  background: #e1e1e1;
+}
 .section-top-location .location-thumbnail {
   position: absolute;
   top: 0;
@@ -23,6 +26,12 @@
   overflow: hidden;
   width: 100%;
   height: 100%;
+  position: relative;
+}
+.section-top-location .thumbnail-wrapper svg {
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 .section-top-location .thumbnail-inner {
   width: 100%;
@@ -30,6 +39,27 @@
 }
 .section-top-location .paragraph-common {
   color: #031e18;
+}
+.section-top-location .st0,
+.section-top-location .st1 {
+  fill: none;
+  stroke: #fff;
+  stroke-miterlimit: 10;
+  stroke-dasharray: 4 4;
+  animation: dashMove 0.5s linear infinite;
+}
+.section-top-location .st1 {
+  stroke-width: 1.5;
+}
+.section-top-location .map-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translate(10%, -10%);
 }
 @media print, (min-width: 768px) {
   .section-top-location {
@@ -39,7 +69,7 @@
     margin-bottom: 0.45rem;
   }
   .section-top-location .content-wrapper {
-    background: url(../resources/images/common/location_bg_01.png) no-repeat top left;
+    background: url(../resources/images/top/location_bg_01.png) no-repeat top left;
     max-width: 10.66rem;
     background-size: 10.66rem 100%;
     padding: 2.52rem 2.7rem 0.5rem 1.52rem;
@@ -49,6 +79,10 @@
     font-size: 0.19rem;
     line-height: 1.5789473684;
   }
+  .section-top-location .thumbnail-wrapper {
+    max-width: 11.41rem;
+    margin-left: auto;
+  }
   .section-top-location .thumbnail-inner {
     transform: scale(1) !important;
   }
@@ -56,7 +90,6 @@
 @media (min-width: 768px) and (max-width: 1024.98px) {
   .section-top-location .group-bg {
     position: relative;
-    background: #e1e1e1;
     flex-direction: column-reverse;
   }
   .section-top-location .content-wrapper {
@@ -91,6 +124,18 @@
   .section-top-location .paragraph-common {
     font-size: 0.095rem;
     line-height: 1.5789473684;
+  }
+}
+
+.section-top-location.is-active .map-icon {
+  transition: opacity 0.5s ease 0.45s, transform 0.5s ease 0.45s;
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 768px) and (max-width: 1024.98px) {
+  .section-top-location.is-active .map-icon {
+    opacity: 1;
+    transform: none;
   }
 }
 

@@ -185,3 +185,9 @@
     clip-path: inset(0 0 0 0);
   }
 }
+
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
