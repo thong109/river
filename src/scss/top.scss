@@ -845,7 +845,6 @@
     width: 100%;
     height: 100%;
     opacity: 0;
-    transform: translate(10%, -10%);
   }
 
   @include desktop {
@@ -929,15 +928,16 @@
 
 .section-top-location.is-active {
   .map-icon {
-    transition: opacity .5s ease .45s, transform .5s ease .45s;
-    opacity: 1;
-    transform: none;
+    animation-name: scaleLarge;
+    animation-duration: 1.5s;
+    animation-delay: calc(300ms);
+    animation-fill-mode: forwards;
   }
 
   @include tablet {
     .map-icon {
       opacity: 1;
-      transform: none;
+      animation: none;
     }
   }
 }

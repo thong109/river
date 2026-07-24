@@ -2046,6 +2046,26 @@ html.is-dark-bg-02 .header-logo {
     stroke-dashoffset: -8;
   }
 }
+.ripple-ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 1.8s ease-out infinite;
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(10);
+  }
+}
 .title-common-primary {
   font-family: "BeautiqueDisplay", sans-serif;
   text-transform: uppercase;
@@ -3119,7 +3139,10 @@ input[type=range]::-moz-range-thumb:active {
   transform: translateY(0);
 }
 .popup-wrapper .popup-content {
-  background: #00604c url(../../resources/images/common/header_bg_02.png) no-repeat center/cover;
+  background: #00604c url(../resources/images/common/header_bg_02.png) no-repeat center/cover;
+}
+.popup-wrapper .popup-image {
+  height: 100%;
 }
 @media print, (min-width: 768px) {
   .popup-wrapper {

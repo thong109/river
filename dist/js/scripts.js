@@ -2148,6 +2148,100 @@
     });
   };
 
+  const inlineSvg = () => {
+    const svgImages = document.querySelectorAll(".js-inline-svg");
+
+    if (!svgImages.length) return;
+
+    svgImages.forEach((img) => {
+      const src = img.getAttribute("src");
+
+      if (!src) return;
+
+      fetch(src)
+        .then((response) => response.text())
+        .then((svg) => {
+          const parser = new DOMParser();
+          const svgDoc = parser.parseFromString(svg, "image/svg+xml");
+          const svgElement = svgDoc.querySelector("svg");
+
+          if (!svgElement) return;
+
+          // Giữ lại class của img
+          svgElement.classList.add(...img.classList);
+
+          // Thay img bằng SVG inline
+          img.replaceWith(svgElement);
+        })
+        .catch((error) => {
+          console.error("Cannot load SVG:", error);
+        });
+    });
+  };
+
+  const focusImage = () => {
+    const wrapper = document.querySelector(".js-focus-image");
+    if (!wrapper) return;
+
+    const bg = wrapper.querySelector(".products-bg");
+    if (!bg) return;
+
+    const IMAGE_WIDTH = 1920;
+    const IMAGE_HEIGHT = 980;
+
+    const update = () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      // Scale để ảnh 1920x980 luôn full màn hình (cover)
+      const scaleX = vw / IMAGE_WIDTH;
+      const scaleY = vh / IMAGE_HEIGHT;
+      const scale = Math.max(scaleX, scaleY);
+
+      const scaledWidth = IMAGE_WIDTH * scale;
+      const scaledHeight = IMAGE_HEIGHT * scale;
+
+      // Position: dính mép phải, căn giữa theo chiều dọc
+      let leftPos = vw - scaledWidth;
+      const topPos = (vh - scaledHeight) / 2;
+
+      // Nếu màn hình < 1800 thì left + 120px
+      if (vw < 1800) {
+        leftPos += 120;
+      }
+
+      if (vw < 1800 && vh > 1000) {
+        leftPos += 150;
+      }
+
+      bg.style.position = "fixed";
+      bg.style.top = `${topPos}px`;
+      bg.style.left = `${leftPos}px`;
+      bg.style.width = `${scaledWidth}px`;
+      bg.style.height = `${scaledHeight}px`;
+      bg.style.transform = `none`;
+
+      // Đảm bảo img bên trong cover toàn bộ
+      const img = bg.querySelector("img");
+      if (img) {
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        img.style.objectPosition = "center";
+      }
+    };
+
+    update();
+
+    window.addEventListener("resize", update);
+  };
+
+  const creatDiv = (tag, className) => {
+    const div = document.createElement(tag);
+    div.className = className;
+    return div;
+  };
+
   window.WebFontConfig = {
     custom: {
       families: ["Montserrat:n3,n4,n5,n6,n7"],
@@ -2197,4 +2291,6 @@
     passive: true
   });
   tabsGallery();
+  inlineSvg();
+  focusImage();
 })();

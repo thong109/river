@@ -59,7 +59,6 @@
   width: 100%;
   height: 100%;
   opacity: 0;
-  transform: translate(10%, -10%);
 }
 @media print, (min-width: 768px) {
   .section-top-location {
@@ -128,14 +127,15 @@
 }
 
 .section-top-location.is-active .map-icon {
-  transition: opacity 0.5s ease 0.45s, transform 0.5s ease 0.45s;
-  opacity: 1;
-  transform: none;
+  animation-name: scaleLarge;
+  animation-duration: 1.5s;
+  animation-delay: 300ms;
+  animation-fill-mode: forwards;
 }
 @media (min-width: 768px) and (max-width: 1024.98px) {
   .section-top-location.is-active .map-icon {
     opacity: 1;
-    transform: none;
+    animation: none;
   }
 }
 

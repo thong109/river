@@ -1067,7 +1067,11 @@ input[type="range"]::-moz-range-thumb:active {
   }
 
   .popup-content {
-    background: #00604c url(../../resources/images/common/header_bg_02.png) no-repeat center / cover;
+    background: #00604c url(../resources/images/common/header_bg_02.png) no-repeat center / cover;
+  }
+
+  .popup-image {
+    height: 100%;
   }
 
   @include desktop {
