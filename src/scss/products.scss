@@ -97,7 +97,16 @@
   }
 
   @include tablet {
-    min-height: 6.8rem;
+    .group-bg {
+      min-height: 6.2rem;
+    }
+
+    .products-bg {
+      width: 100% !important;
+      height: 100% !important;
+      position: unset !important;
+      transform: scale(1.2) !important;
+    }
   }
 
   @include mobile {
@@ -141,7 +150,7 @@
   }
 
   .a {
-    fill: #006a51
+    fill: #00482F
   }
 
   .b {
@@ -384,12 +393,28 @@
     .product-title {
       padding-top: .5rem;
     }
+
+    .product-image {
+      height: auto;
+      transform: scale(1.4);
+    }
+  }
+}
+
+.product-map-image {
+  height: 100%;
+
+  @include tablet {
+    display: flex;
+    align-items: center;
   }
 }
 
 .list-premises-tabs {
   height: 100%;
   position: relative;
+  background: url(../resources/images/products/produsts_bg_02.jpg) no-repeat center / cover;
+  overflow: hidden;
 
   .tabs-content,
   .tab-panel {

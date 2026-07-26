@@ -4,7 +4,7 @@
   let __scrollY = 0;
   let __normalScrollY = 0;
   const isDesktop = () => window.innerWidth >= 1024.98;
-  const tabletBreak = 1280;
+  const tabletBreak = 1024.98;
   const mobileBreak = 767.98;
   const mobileXSBreak = 360;
   const Mask = document.querySelector(".mask"),
@@ -888,6 +888,166 @@
     });
   };
 
+  const innerTabs = () => {
+    const updateExternalClass = (tab) => {
+      const activeInnerPanel = tab.querySelector(
+        ".inner-tab-panel.active"
+      );
+
+      const innerBlockList = tab.closest(
+        ".list-utilities-premises"
+      )?.querySelector(
+        ".inner-block-list"
+      );
+
+      if (!innerBlockList) return;
+
+      const isExternal = activeInnerPanel?.querySelector(
+        ".inner-tab-body"
+      )?.classList.contains(
+        "is-external"
+      ) ?? false;
+
+      innerBlockList.classList.toggle("is-external", isExternal);
+      innerBlockList.classList.toggle("is-internal", !isExternal);
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(
+        ".js-inner-tabs .inner-tab-btn"
+      );
+
+      if (!btn) return;
+
+      const tab = btn.closest(
+        ".js-inner-tabs"
+      );
+
+      if (!tab) return;
+
+      const target = btn.dataset.tab;
+
+      const nextPanel = tab.querySelector(
+        `#${CSS.escape(target)}`
+      );
+
+      if (
+        !nextPanel ||
+        btn.classList.contains("active")
+      ) {
+        return;
+      }
+
+      const buttons = tab.querySelectorAll(
+        ".inner-tab-btn"
+      );
+
+      const panels = tab.querySelectorAll(
+        ".inner-tab-panel"
+      );
+
+      const currentPanel = tab.querySelector(
+        ".inner-tab-panel.active"
+      );
+
+      buttons.forEach((button) => {
+        button.classList.remove("active");
+      });
+
+      btn.classList.add("active");
+
+      if (
+        currentPanel &&
+        currentPanel !== nextPanel
+      ) {
+        gsap.to(currentPanel, {
+          autoAlpha: 0,
+          duration: 0.2,
+          ease: "power1.inOut",
+
+          onComplete: () => {
+            currentPanel.classList.remove(
+              "active"
+            );
+
+            gsap.set(nextPanel, {
+              autoAlpha: 0,
+            });
+
+            nextPanel.classList.add(
+              "active"
+            );
+
+            gsap.to(nextPanel, {
+              autoAlpha: 1,
+              duration: 0.25,
+              ease: "power1.out",
+
+              onComplete: () => {
+                updateExternalClass(tab);
+              },
+            });
+          },
+        });
+      } else {
+        panels.forEach((panel) => {
+          panel.classList.remove(
+            "active"
+          );
+        });
+
+        nextPanel.classList.add(
+          "active"
+        );
+
+        gsap.fromTo(
+          nextPanel,
+          {
+            autoAlpha: 0,
+          },
+          {
+            autoAlpha: 1,
+            duration: 0.25,
+            ease: "power1.out",
+
+            onComplete: () => {
+              updateExternalClass(tab);
+            },
+          }
+        );
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".js-tabs .tab-btn");
+
+      if (!btn) return;
+
+      const utilities = btn.closest(".list-utilities-premises");
+      const innerBlockList = utilities?.querySelector(
+        ".inner-block-list"
+      );
+
+      // A floor-tab change resets the inner-tab layout.
+      innerBlockList?.classList.remove("is-external", "is-internal");
+
+      window.setTimeout(() => {
+        const activeInnerTabs = utilities?.querySelector(
+          ".tab-panel.active .js-inner-tabs"
+        );
+
+        if (activeInnerTabs) {
+          updateExternalClass(activeInnerTabs);
+        }
+      }, 500);
+    });
+
+    // Initial check
+    document.querySelectorAll(".js-inner-tabs").forEach(
+      updateExternalClass
+    );
+  };
+
   const createPopup = ({
     id,
     className = "",
@@ -1750,7 +1910,7 @@
   };
 
   const handleDarkBg = () => {
-    if (window.innerWidth > mobileBreak) {
+    if (window.innerWidth > tabletBreak) {
       return;
     }
 
@@ -1877,10 +2037,10 @@
 
     if (!mapWrapper || !zoomInBtn || !zoomOutBtn) return;
 
-    const MIN_ZOOM = 1.2;
+    const MIN_ZOOM = 1.1;
     const MAX_ZOOM = 2;
 
-    let currentZoom = 1.2;
+    let currentZoom = 1.1;
     let translateX = 0;
     let translateY = 0;
 
@@ -1894,7 +2054,7 @@
       if (rafId) return;
 
       rafId = requestAnimationFrame(() => {
-        if (currentZoom === 1.2) {
+        if (currentZoom === 1.1) {
           translateX = 0;
           translateY = 0;
         }
@@ -1923,7 +2083,7 @@
     });
 
     mapWrapper.addEventListener("mousedown", (e) => {
-      if (currentZoom === 1.2) return;
+      if (currentZoom === 1.1) return;
       isDragging = true;
       startX = e.clientX / currentZoom - translateX;
       startY = e.clientY / currentZoom - translateY;
@@ -1931,7 +2091,7 @@
     });
 
     window.addEventListener("mousemove", (e) => {
-      if (!isDragging || currentZoom === 1.2) return;
+      if (!isDragging || currentZoom === 1.1) return;
       translateX = e.clientX / currentZoom - startX;
       translateY = e.clientY / currentZoom - startY;
       updateUI();
@@ -1939,11 +2099,11 @@
 
     window.addEventListener("mouseup", () => {
       isDragging = false;
-      mapWrapper.style.cursor = currentZoom > 1.2 ? "grab" : "default";
+      mapWrapper.style.cursor = currentZoom > 1.1 ? "grab" : "default";
     });
 
     mapWrapper.addEventListener("touchstart", (e) => {
-      if (currentZoom === 1.2) return;
+      if (currentZoom === 1.1) return;
       const touch = e.touches[0];
       isDragging = true;
       startX = touch.clientX / currentZoom - translateX;
@@ -1953,7 +2113,7 @@
     window.addEventListener(
       "touchmove",
       (e) => {
-        if (!isDragging || currentZoom === 1.2) return;
+        if (!isDragging || currentZoom === 1.1) return;
         e.preventDefault();
         const touch = e.touches[0];
         translateX = touch.clientX / currentZoom - startX;
@@ -2148,52 +2308,93 @@
     });
   };
 
-  const inlineSvg = () => {
-    const svgImages = document.querySelectorAll(".js-inline-svg");
+const inlineSvg = () => {
+  const svgImages = document.querySelectorAll(".js-inline-svg");
 
-    if (!svgImages.length) return;
+  if (!svgImages.length) return Promise.resolve();
 
-    svgImages.forEach((img) => {
-      const src = img.getAttribute("src");
+  const promises = [];
 
-      if (!src) return;
+  svgImages.forEach((img) => {
+    const src = img.getAttribute("src");
 
+    if (!src) return;
+
+    promises.push(
       fetch(src)
-        .then((response) => response.text())
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(
+              `HTTP ${response.status}: ${src}`
+            );
+          }
+
+          return response.text();
+        })
         .then((svg) => {
           const parser = new DOMParser();
-          const svgDoc = parser.parseFromString(svg, "image/svg+xml");
+
+          const svgDoc = parser.parseFromString(
+            svg,
+            "image/svg+xml"
+          );
+
           const svgElement = svgDoc.querySelector("svg");
 
-          if (!svgElement) return;
+          if (!svgElement) {
+            throw new Error(
+              `Invalid SVG: ${src}`
+            );
+          }
+
+          // Import SVG vào document hiện tại
+          const importedSvg = document.importNode(
+            svgElement,
+            true
+          );
 
           // Giữ lại class của img
-          svgElement.classList.add(...img.classList);
+          importedSvg.classList.add(
+            ...img.classList
+          );
+
+          // Copy các attribute khác của img
+          [...img.attributes].forEach((attr) => {
+            if (
+              attr.name !== "src" &&
+              attr.name !== "class"
+            ) {
+              importedSvg.setAttribute(
+                attr.name,
+                attr.value
+              );
+            }
+          });
 
           // Thay img bằng SVG inline
-          img.replaceWith(svgElement);
+          img.replaceWith(importedSvg);
         })
         .catch((error) => {
-          console.error("Cannot load SVG:", error);
-        });
-    });
-  };
+          console.error(
+            "Cannot load SVG:",
+            error
+          );
+        })
+    );
+  });
+
+  return Promise.allSettled(promises);
+};
 
   const focusImage = () => {
-    const wrapper = document.querySelector(".js-focus-image");
-    if (!wrapper) return;
-
-    const bg = wrapper.querySelector(".products-bg");
-    if (!bg) return;
-
     const IMAGE_WIDTH = 1920;
     const IMAGE_HEIGHT = 980;
 
-    const update = () => {
+    const updateWrapper = (bg) => {
+      if (!bg) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
 
-      // Scale để ảnh 1920x980 luôn full màn hình (cover)
       const scaleX = vw / IMAGE_WIDTH;
       const scaleY = vh / IMAGE_HEIGHT;
       const scale = Math.max(scaleX, scaleY);
@@ -2201,11 +2402,9 @@
       const scaledWidth = IMAGE_WIDTH * scale;
       const scaledHeight = IMAGE_HEIGHT * scale;
 
-      // Position: dính mép phải, căn giữa theo chiều dọc
       let leftPos = vw - scaledWidth;
       const topPos = (vh - scaledHeight) / 2;
 
-      // Nếu màn hình < 1800 thì left + 120px
       if (vw < 1800) {
         leftPos += 120;
       }
@@ -2221,7 +2420,6 @@
       bg.style.height = `${scaledHeight}px`;
       bg.style.transform = `none`;
 
-      // Đảm bảo img bên trong cover toàn bộ
       const img = bg.querySelector("img");
       if (img) {
         img.style.width = "100%";
@@ -2231,15 +2429,264 @@
       }
     };
 
-    update();
+    // Xử lý wrapper cũ .js-focus-image > .products-bg
+    const oldWrapper = document.querySelector(".js-focus-image");
+    if (oldWrapper) {
+      const productsBg = oldWrapper.querySelector(".products-bg");
+      updateWrapper(productsBg);
+    }
 
-    window.addEventListener("resize", update);
+    // Xử lý .premises-bg bên trong .js-focus-image
+    const premisesBgs = document.querySelectorAll(".js-focus-image .premises-bg");
+    premisesBgs.forEach(updateWrapper);
   };
 
-  const creatDiv = (tag, className) => {
-    const div = document.createElement(tag);
-    div.className = className;
-    return div;
+   const initUtilitiesPairs = () => {
+    const popup = document.getElementById("utilitiesDiagram");
+    if (!popup) return;
+    // data-pair nằm trên .item-wrapper, không phải .list-item
+    const pairItems = popup.querySelectorAll(".item-wrapper[data-pair]");
+    if (!pairItems.length) return;
+
+    const toggle = document.createElement("div");
+    toggle.className = "utilities-map-toggle";
+    toggle.innerHTML = `
+    <figure class="toggle-image">
+      <img class="toggle-img object-common" src="" alt="" loading="lazy">
+    </figure>
+    <span class="toggle-text"></span>
+  `;
+
+    const getActivePanel = () =>
+      popup.querySelector(".tab-panel.active");
+
+    const getSvgContainer = (panel) => {
+      if (!panel) return null;
+      // SVG inline nằm trong inner-tab-panel.active
+      return (
+        panel.querySelector(".inner-tab-panel.active svg") ||
+        panel.querySelector("svg")
+      );
+    };
+
+    const getPairContent = (pair, source) => {
+      const panel =
+        source?.closest(".tab-panel") ||
+        getActivePanel();
+      const item =
+        source?.closest(".item-wrapper[data-pair]") ||
+        panel?.querySelector(
+          `.item-wrapper[data-pair="${pair}"]`,
+        ) ||
+        popup.querySelector(`.item-wrapper[data-pair="${pair}"]`);
+      return {
+        image: item?.dataset.image || source?.dataset.image || "",
+        text: item?.querySelector(".text")?.textContent?.trim() || "",
+      };
+    };
+
+    const positionToggle = (source, pair) => {
+      const panel =
+        source?.closest(".tab-panel") ||
+        getActivePanel();
+      if (!panel) return;
+
+      // Tìm .premises-bg bên trong .inner-tab-panel.active
+      const activeInnerPanel = panel.querySelector(".inner-tab-panel.active");
+      const premisesBg = activeInnerPanel?.querySelector(".premises-bg") || panel.querySelector(".premises-bg");
+      if (!premisesBg) return;
+
+      const svgContainer = getSvgContainer(panel);
+      if (!svgContainer) return;
+
+      const svgEl = svgContainer.nodeType === 1 ? svgContainer : svgContainer.querySelector("svg");
+      if (!svgEl) return;
+
+      const target = svgEl.querySelector(`[data-pair="${pair}"]`);
+      if (!target || !premisesBg) return;
+      if (toggle.parentNode !== premisesBg) premisesBg.appendChild(toggle);
+
+      const premisesRect = premisesBg.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      toggle.style.left = `${targetRect.left - premisesRect.left + targetRect.width / 2}px`;
+      toggle.style.top = `${targetRect.top - premisesRect.top + targetRect.height / 2 - 10}px`;
+    };
+
+    const setSvgPairActive = (pair) => {
+      const panel = getActivePanel();
+      if (!panel) return;
+      const svgContainer = getSvgContainer(panel);
+      if (!svgContainer) return;
+      const svgEl = svgContainer.nodeType === 1 ? svgContainer : svgContainer.querySelector("svg");
+      if (!svgEl) return;
+
+      svgEl.querySelectorAll("[data-pair]").forEach((g) => {
+        g.classList.toggle("is-active", g.getAttribute("data-pair") === pair);
+      });
+    };
+
+    const setActivePair = (pair, source) => {
+      pairItems.forEach((item) => {
+        item.classList.toggle("is-active", item.dataset.pair === pair);
+      });
+      setSvgPairActive(pair);
+      
+      if (pair) {
+        toggle.classList.add("is-active");
+        const content = getPairContent(pair, source);
+        const toggleFigure = toggle.querySelector(".toggle-image");
+        const toggleImage = toggle.querySelector(".toggle-img");
+        const toggleText = toggle.querySelector(".toggle-text");
+
+        if (content.image) {
+          toggleFigure.style.display = "";
+          toggleImage.src = content.image;
+          toggleImage.alt = content.text;
+        } else {
+          toggleFigure.style.display = "none";
+          toggleImage.src = "";
+        }
+
+        if (toggleText) toggleText.textContent = content.text;
+        positionToggle(source, pair);
+      } else {
+        toggle.classList.remove("is-active");
+      }
+    };
+
+    // Đảm bảo toggle nằm trong đúng inner-tab-panel khi chuyển tab
+    const ensureToggleInActivePanel = () => {
+      const activePanel = getActivePanel();
+      if (!activePanel) return;
+      // Tìm .premises-bg bên trong .inner-tab-panel.active
+      const activeInnerPanel = activePanel.querySelector(".inner-tab-panel.active");
+      if (!activeInnerPanel) return;
+      const premisesBg = activeInnerPanel.querySelector(".premises-bg");
+      if (!premisesBg) return;
+      if (toggle.parentNode !== premisesBg) {
+        premisesBg.appendChild(toggle);
+      }
+    };
+
+    pairItems.forEach((item) => {
+      item.addEventListener("mouseenter", () =>
+        setActivePair(item.dataset.pair, item),
+      );
+      item.addEventListener("mouseleave", () => setActivePair(""));
+    });
+
+    // Hover trực tiếp trên <g> trong SVG
+    const addSvgHoverListeners = () => {
+      const activePanel = getActivePanel();
+      if (!activePanel) return;
+      const svgContainer = getSvgContainer(activePanel);
+      if (!svgContainer) return;
+      const svgEl = svgContainer.nodeType === 1 ? svgContainer : svgContainer.querySelector("svg");
+      if (!svgEl) return;
+
+      svgEl.querySelectorAll("[data-pair]").forEach((g) => {
+        g.style.cursor = "pointer";
+        g.addEventListener("mouseenter", () =>
+          setActivePair(g.getAttribute("data-pair"), g),
+        );
+        g.addEventListener("mouseleave", () => setActivePair(""));
+      });
+    };
+
+    // Đảm bảo toggle đã được place trong DOM đúng panel
+    ensureToggleInActivePanel();
+
+    // Gọi lần đầu khi init
+    addSvgHoverListeners();
+
+    // Gọi lại khi chuyển tab (vì SVG thay đổi)
+    popup.querySelectorAll(".tab-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        setActivePair("");
+        // Đợi tab chuyển xong rồi gắn lại listener cho SVG mới
+        setTimeout(() => {
+          addSvgHoverListeners();
+          ensureToggleInActivePanel();
+        }, 350);
+      });
+    });
+
+    // Gọi lại khi chuyển inner tab
+    popup.querySelectorAll(".inner-tab-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        setActivePair("");
+        setTimeout(() => {
+          addSvgHoverListeners();
+          ensureToggleInActivePanel();
+        }, 350);
+      });
+    });
+  };
+
+  const initPremisesScroll = () => {
+    const viewports = document.querySelectorAll(".list-premises-viewport");
+
+    viewports.forEach((viewport) => {
+      const track = viewport.querySelector(".list-premises-track");
+      const btn = viewport.querySelector(".premises-button-next");
+      if (!viewport || !track || !btn) return;
+
+      let currentIndex = 0;
+      let maxIndex = 0;
+
+      const getItemWidth = () => {
+        const firstItem = track.querySelector(".list-premises-detail");
+        return firstItem ? firstItem.offsetWidth : 0;
+      };
+
+      const update = () => {
+        const viewportW = viewport.offsetWidth;
+        const trackW = track.scrollWidth;
+        const itemW = getItemWidth();
+        
+        if (itemW <= 0 || viewportW <= 0) {
+          // Retry after layout is ready
+          requestAnimationFrame(update);
+          return;
+        }
+
+        maxIndex = Math.max(0, Math.ceil((trackW - viewportW) / itemW));
+
+        if (maxIndex <= 0) {
+          btn.style.display = "none";
+        } else {
+          btn.style.display = "";
+        }
+      };
+
+      const scrollTo = (index) => {
+        const itemW = getItemWidth();
+        if (itemW <= 0) return;
+        
+        // Clamp index
+        index = Math.max(0, Math.min(index, maxIndex));
+        track.style.transform = `translateX(-${index * itemW}px)`;
+        btn.classList.toggle("is-reverse", index >= maxIndex);
+      };
+
+      btn.addEventListener("click", () => {
+        if (currentIndex >= maxIndex) {
+          currentIndex = 0;
+        } else {
+          currentIndex++;
+        }
+        scrollTo(currentIndex);
+      });
+
+      // Wait for layout to be ready
+      requestAnimationFrame(() => {
+        requestAnimationFrame(update);
+      });
+      
+      window.addEventListener("resize", () => {
+        requestAnimationFrame(update);
+      });
+    });
   };
 
   window.WebFontConfig = {
@@ -2290,7 +2737,12 @@
   window.addEventListener("scroll", handleDarkBg, {
     passive: true
   });
+  handleDarkBg();
   tabsGallery();
-  inlineSvg();
+  innerTabs();
+  inlineSvg().then(() => {
+    initUtilitiesPairs();
+    initPremisesScroll();
+  });
   focusImage();
 })();

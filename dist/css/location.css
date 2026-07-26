@@ -21,6 +21,7 @@
 .section-top-location .js-map {
   transform-origin: center center;
   will-change: transform;
+  transition: transform 0.25s ease;
 }
 .section-top-location .thumbnail-wrapper {
   overflow: hidden;
@@ -40,17 +41,6 @@
 .section-top-location .paragraph-common {
   color: #031e18;
 }
-.section-top-location .st0,
-.section-top-location .st1 {
-  fill: none;
-  stroke: #fff;
-  stroke-miterlimit: 10;
-  stroke-dasharray: 4 4;
-  animation: dashMove 0.5s linear infinite;
-}
-.section-top-location .st1 {
-  stroke-width: 1.5;
-}
 .section-top-location .map-icon {
   position: absolute;
   top: 0;
@@ -58,7 +48,6 @@
   pointer-events: none;
   width: 100%;
   height: 100%;
-  opacity: 0;
 }
 @media print, (min-width: 768px) {
   .section-top-location {
@@ -92,11 +81,14 @@
     flex-direction: column-reverse;
   }
   .section-top-location .content-wrapper {
-    padding: 1rem 1rem 2rem;
+    padding: 2rem 1rem 3rem;
     background: url(../resources/images/common/location_bg_01_sp.jpg) no-repeat center bottom -0.6rem/cover;
   }
   .section-top-location .location-thumbnail {
     position: relative;
+  }
+  .section-top-location .paragraph-common {
+    max-width: 100%;
   }
 }
 @media only screen and (max-width: 767.98px) {
@@ -115,7 +107,7 @@
     margin-top: -0.1rem;
   }
   .section-top-location .content-wrapper {
-    padding: 0.48rem 0.2rem 1.13rem;
+    padding: 0.8rem 0.2rem 1.13rem;
   }
   .section-top-location .title-common-primary {
     margin-bottom: 0.26rem;
@@ -126,17 +118,12 @@
   }
 }
 
-.section-top-location.is-active .map-icon {
+body:not(:has(.mask)) .section-top-location.is-active .dot-p {
+  opacity: 0;
   animation-name: scaleLarge;
   animation-duration: 1.5s;
-  animation-delay: 300ms;
+  animation-delay: calc(100ms * var(--data-index));
   animation-fill-mode: forwards;
-}
-@media (min-width: 768px) and (max-width: 1024.98px) {
-  .section-top-location.is-active .map-icon {
-    opacity: 1;
-    animation: none;
-  }
 }
 
 @media print, (min-width: 768px) {
@@ -166,6 +153,28 @@
 @media (min-width: 768px) and (max-width: 1024.98px) {
   .section-top-regional {
     min-height: 8rem;
+  }
+}
+@media only screen and (max-width: 767.98px) {
+  .section-top-regional .group-bg {
+    padding: 0.2rem 0;
+    justify-content: flex-end;
+    min-height: 5rem;
+    position: relative;
+    background: url(../resources/images/location/regional_bg_01_sp.jpg) center center/cover no-repeat;
+  }
+  .section-top-regional .title-common-primary {
+    margin-bottom: 0.05rem;
+  }
+  .section-top-regional .title-common-primary .title-large {
+    margin-top: 0;
+  }
+  .section-top-regional .regional-wrapper {
+    padding: 0 0.1rem;
+  }
+  .section-top-regional .paragraph-common {
+    font-size: 0.09rem;
+    line-height: 1.5789473684;
   }
 }
 
@@ -200,7 +209,7 @@
   .list-location-regional .list-wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 0.2rem;
   }
   .list-location-regional .list-item:nth-child(1) {
     grid-column: 1;
@@ -230,6 +239,48 @@
   .list-location-regional .item-text {
     margin-top: -0.16rem;
     font-size: 0.18rem;
+    line-height: 1.4444444444;
+  }
+}
+@media only screen and (max-width: 767.98px) {
+  .list-location-regional {
+    margin-top: 0.1rem;
+  }
+  .list-location-regional .list-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1rem 0.2rem;
+  }
+  .list-location-regional .list-item:nth-child(1) {
+    grid-column: 1;
+  }
+  .list-location-regional .list-item:nth-child(2) {
+    grid-column: 1;
+  }
+  .list-location-regional .list-item:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .list-location-regional .list-item:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .list-location-regional .list-item:nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .list-location-regional .item-time {
+    margin-bottom: -0.02rem;
+  }
+  .list-location-regional .time-number {
+    font-size: 0.24rem;
+  }
+  .list-location-regional .time-text {
+    padding-top: 0.12rem;
+    font-size: 0.1rem;
+  }
+  .list-location-regional .item-text {
+    font-size: 0.08rem;
     line-height: 1.4444444444;
   }
 }

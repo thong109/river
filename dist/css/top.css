@@ -531,7 +531,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  border: 1px solid #006a51;
+  border: 1px solid #00482F;
   border-radius: 50%;
   animation: ring 2s infinite;
 }
@@ -672,6 +672,7 @@
 .section-top-location .js-map {
   transform-origin: center center;
   will-change: transform;
+  transition: transform 0.25s ease;
 }
 .section-top-location .thumbnail-wrapper {
   overflow: hidden;
@@ -691,17 +692,6 @@
 .section-top-location .paragraph-common {
   color: #031e18;
 }
-.section-top-location .st0,
-.section-top-location .st1 {
-  fill: none;
-  stroke: #fff;
-  stroke-miterlimit: 10;
-  stroke-dasharray: 4 4;
-  animation: dashMove 0.5s linear infinite;
-}
-.section-top-location .st1 {
-  stroke-width: 1.5;
-}
 .section-top-location .map-icon {
   position: absolute;
   top: 0;
@@ -709,7 +699,6 @@
   pointer-events: none;
   width: 100%;
   height: 100%;
-  opacity: 0;
 }
 @media print, (min-width: 768px) {
   .section-top-location {
@@ -743,11 +732,14 @@
     flex-direction: column-reverse;
   }
   .section-top-location .content-wrapper {
-    padding: 1rem 1rem 2rem;
+    padding: 2rem 1rem 3rem;
     background: url(../resources/images/common/location_bg_01_sp.jpg) no-repeat center bottom -0.6rem/cover;
   }
   .section-top-location .location-thumbnail {
     position: relative;
+  }
+  .section-top-location .paragraph-common {
+    max-width: 100%;
   }
 }
 @media only screen and (max-width: 767.98px) {
@@ -766,7 +758,7 @@
     margin-top: -0.1rem;
   }
   .section-top-location .content-wrapper {
-    padding: 0.48rem 0.2rem 1.13rem;
+    padding: 0.8rem 0.2rem 1.13rem;
   }
   .section-top-location .title-common-primary {
     margin-bottom: 0.26rem;
@@ -777,17 +769,12 @@
   }
 }
 
-.section-top-location.is-active .map-icon {
+body:not(:has(.mask)) .section-top-location.is-active .dot-p {
+  opacity: 0;
   animation-name: scaleLarge;
   animation-duration: 1.5s;
-  animation-delay: 300ms;
+  animation-delay: calc(100ms * var(--data-index));
   animation-fill-mode: forwards;
-}
-@media (min-width: 768px) and (max-width: 1024.98px) {
-  .section-top-location.is-active .map-icon {
-    opacity: 1;
-    animation: none;
-  }
 }
 
 .section-top-utilities .wrapper {
@@ -1074,7 +1061,7 @@
   color: #800000;
 }
 .section-top-partner .title-common-primary .title-large {
-  color: #006a51;
+  color: #00482F;
 }
 .section-top-partner .title-common-secondary {
   font-weight: 400;
@@ -1329,7 +1316,7 @@
   z-index: 2;
 }
 .section-top-news .title-common-primary .title-large {
-  color: #006a51;
+  color: #00482F;
 }
 .section-top-news .wrapper {
   position: relative;

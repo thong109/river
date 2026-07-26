@@ -215,3 +215,9 @@
     transform: scale(10);
   }
 }
+
+@keyframes rotate {
+  to {
+    transform: rotate(180deg);
+  }
+}

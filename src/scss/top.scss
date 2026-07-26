@@ -799,6 +799,7 @@
   .js-map {
     transform-origin: center center;
     will-change: transform;
+    transition: transform 0.25s ease;
   }
 
   .thumbnail-wrapper {
@@ -823,20 +824,6 @@
     color: #031e18;
   }
 
-  .st0,
-  .st1 {
-    fill: none;
-    stroke: #fff;
-    stroke-miterlimit: 10;
-    stroke-dasharray: 4 4;
-
-    animation: dashMove .5s linear infinite;
-  }
-
-  .st1 {
-    stroke-width: 1.5;
-  }
-
   .map-icon {
     position: absolute;
     top: 0;
@@ -844,7 +831,6 @@
     pointer-events: none;
     width: 100%;
     height: 100%;
-    opacity: 0;
   }
 
   @include desktop {
@@ -884,12 +870,16 @@
     }
 
     .content-wrapper {
-      padding: 1rem 1rem 2rem;
+      padding: 2rem 1rem 3rem;
       background: url(../resources/images/common/location_bg_01_sp.jpg) no-repeat center bottom -0.6rem / cover;
     }
 
     .location-thumbnail {
       position: relative;
+    }
+
+    .paragraph-common {
+      max-width: 100%;
     }
   }
 
@@ -912,7 +902,7 @@
     }
 
     .content-wrapper {
-      padding: .48rem .2rem 1.13rem;
+      padding: .8rem .2rem 1.13rem;
     }
 
     .title-common-primary {
@@ -926,19 +916,13 @@
   }
 }
 
-.section-top-location.is-active {
-  .map-icon {
+body:not(:has(.mask)) .section-top-location.is-active {
+  .dot-p {
+    opacity: 0;
     animation-name: scaleLarge;
     animation-duration: 1.5s;
-    animation-delay: calc(300ms);
+    animation-delay: calc(100ms * var(--data-index));
     animation-fill-mode: forwards;
-  }
-
-  @include tablet {
-    .map-icon {
-      opacity: 1;
-      animation: none;
-    }
   }
 }
 
