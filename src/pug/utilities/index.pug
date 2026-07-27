@@ -45,8 +45,6 @@ block content
                     .slide-content
                       .utilities-body
                         p.utilities-detail Tầng 3: Hồ bơi vô cực view sông
-                        .block-top-utilities
-                          p.block-title Mặt bằng tiện ích
                   .swiper-slide
                     .slide-img
                       img.md.object-common(
@@ -66,13 +64,13 @@ block content
                     .slide-content
                       .utilities-body
                         p.utilities-detail Tầng 5: Sky Garden
-                        .block-top-utilities
-                          p.block-title Mặt bằng tiện ích
                 .slide-controller
                   .button-prev
                   .swiper-pagination
                   .button-next
-      section.panel.section-utilities-premises
+              .block-top-utilities
+                p.block-title Mặt bằng tiện ích
+      section.panel.section-utilities-premises#section-premises
         .group-central
           .inner
             .group-bg
@@ -88,10 +86,101 @@ block content
                                 span.title-sub tiện ích
                                 span.title-main Tầng trệt
                               .image-wrapper
-                                img.object-common(src=imgPC+"premises_img_01.jpg" width="2310" height="1440" alt="Nội khu" loading="eager")
+                                picture
+                                  source(media="(max-width: 767.98px)" srcset=imgPC+"premises_img_01_sp.jpg")
+                                  source(media="(min-width: 768px)" srcset=imgPC+"premises_img_01.jpg")
+                                  img.object-common(src=imgPC+"premises_img_01.jpg" width="2310" height="1440" alt="Nội khu" loading="eager")
                                 img.object-common(src=imgPC+"premises_number_01.svg" class="js-inline-svg" width="2310" height="1440" alt="Nội khu Diagram" loading="eager")
                               .list-premises-viewport
-                                .list-premises-track
+                                .list-premises-slide.sm
+                                  .swiper
+                                    .swiper-wrapper
+                                      .swiper-slide
+                                        .list-premises-detail.is-large
+                                          p.list-title the lagoon
+                                          ul.list-wrapper
+                                            li.list-item
+                                              .item-wrapper(data-pair="lifestyle-1")
+                                                span.num 1
+                                                span.text Sảnh đón phong cách resort
+                                            li.list-item
+                                              .item-wrapper(data-pair="lifestyle-2")
+                                                span.num 2
+                                                span.text Cổng chào The Emerald River Park
+                                            li.list-item
+                                              .item-wrapper(data-pair="lifestyle-3")
+                                                span.num 3
+                                                span.text Công trình nghệ thuật sắp đặt
+                                          .list
+                                            ul.list-col
+                                              li.list-item
+                                                .item-wrapper(data-pair="lifestyle-4")
+                                                  span.num 4
+                                                  span.text Phố cà phê
+                                              li.list-item
+                                                .item-wrapper(data-pair="lifestyle-5")
+                                                  span.num 5
+                                                  span.text Phố ẩm thực
+                                            ul.list-col
+                                              li.list-item
+                                                .item-wrapper(data-pair="lifestyle-6")
+                                                  span.num 6
+                                                  span.text Khu đón trả khách
+                                              li.list-item
+                                                .item-wrapper(data-pair="lifestyle-7")
+                                                  span.num 7
+                                                  span.text Trạm sạc xe điện
+                                      .swiper-slide
+                                        .list-premises-detail.is-large
+                                          p.list-title the active zone
+                                          .list
+                                            ul.list-col
+                                              li.list-item
+                                                .item-wrapper(data-pair="zone-8")
+                                                  span.num 8
+                                                  span.text sân pickeball
+                                              li.list-item
+                                                .item-wrapper(data-pair="zone-9")
+                                                  span.num 9
+                                                  span.text trạm nghỉ chân
+                                              li.list-item
+                                                .item-wrapper(data-pair="zone-10")
+                                                  span.num 10
+                                                  span.text khu bóng bàn
+                                              li.list-item
+                                                .item-wrapper(data-pair="zone-11")
+                                                  span.num 11
+                                                  span.text khu tập gym ngoài trời
+                                              li.list-item
+                                                .item-wrapper(data-pair="zone-12")
+                                                  span.num 12
+                                                  span.text sân tennis
+                                            ul.list-col
+                                              li.list-item
+                                                .item-wrapper(data-pair="zone-13")
+                                                  span.num 13
+                                                  span.text đường dạo thư giãn
+                                              li.list-item
+                                                .item-wrapper(data-pair="zone-14")
+                                                  span.num 14
+                                                  span.text sân bóng rỗ
+                                              li.list-item
+                                                .item-wrapper(data-pair="zone-15")
+                                                  span.num 15
+                                                  span.text đường chạy bộ
+                                      .swiper-slide
+                                        .list-premises-detail.is-mobile-full
+                                          p.list-title the forest retreat
+                                          ul.list-wrapper
+                                            li.list-item
+                                              .item-wrapper(data-pair="forest-16")
+                                                span.num 16
+                                                span.text khu vui chơi rừng xanh
+                                            li.list-item
+                                              .item-wrapper(data-pair="forest-17")
+                                                span.num 17
+                                                span.text vườn thư giãn 
+                                .list-premises-track.md
                                   .list-premises-detail.is-large
                                     p.list-title the lagoon
                                     ul.list-wrapper
@@ -163,7 +252,7 @@ block content
                                           .item-wrapper(data-pair="zone-15")
                                             span.num 15
                                             span.text đường chạy bộ
-                                  .list-premises-detail
+                                  .list-premises-detail.is-mobile-full
                                     p.list-title the forest retreat
                                     ul.list-wrapper
                                       li.list-item
@@ -182,11 +271,104 @@ block content
                                 span.title-sub tiện ích
                                 span.title-main Tầng trệt
                               .image-wrapper
-                                img.object-common(src=imgPC+"premises_img_02.jpg" width="2310" height="1440" alt="Ngoại khu" loading="eager")
+                                picture
+                                  source(media="(max-width: 767.98px)" srcset=imgPC+"premises_img_02_sp.jpg")
+                                  source(media="(min-width: 768px)" srcset=imgPC+"premises_img_02.jpg")
+                                  img.object-common(src=imgPC+"premises_img_02.jpg" width="2310" height="1440" alt="Ngoại khu" loading="eager")
                                 img.object-common(src=imgPC+"premises_number_02.svg" class="js-inline-svg" width="2310" height="1440" alt="Ngoại khu Diagram" loading="eager")
                               .list-premises-viewport
+                                .list-premises-slide.sm
+                                  .swiper
+                                    .swiper-wrapper
+                                      .swiper-slide
+                                        .list-premises-detail.is-mobile-full
+                                          p.list-title the emerald marina
+                                          ul.list-wrapper
+                                            li.list-item
+                                              .item-wrapper(data-pair="marina-18")
+                                                span.num 18
+                                                span.text bến du thuyền emerald marina
+                                            li.list-item
+                                              .item-wrapper(data-pair="marina-19")
+                                                span.num 19
+                                                span.text khu vực f&amp;b
+                                            li.list-item
+                                              .item-wrapper(data-pair="marina-20")
+                                                span.num 20
+                                                span.text sảnh đón trả khách
+                                      .swiper-slide
+                                        .list-premises-detail.is-full
+                                          p.list-title the emerald riverside park
+                                          .list
+                                            ul.list-col
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-21")
+                                                  span.num 21
+                                                  span.text lối vào &amp; cổng chào công viên
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-22")
+                                                  span.num 22
+                                                  span.text khu vui chơi trẻ em
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-23")
+                                                  span.num 23
+                                                  span.text công trình nghệ thuật bamboo stream
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-24")
+                                                  span.num 24
+                                                  span.text quảng trường nhạc nước
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-25")
+                                                  span.num 25
+                                                  span.text cầu vòng chân mây
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-26")
+                                                  span.num 26
+                                                  span.text đường dạo ven sông
+                                            ul.list-col
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-27")
+                                                  span.num 27
+                                                  span.text khu dã ngoại thể thao khám phá
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-28")
+                                                  span.num 28
+                                                  span.text khán đài thể thao nước
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-29")
+                                                  span.num 29
+                                                  span.text vườn thiền tắm rừng
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-30")
+                                                  span.num 30
+                                                  span.text nhà tiện ích đa năng
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-31")
+                                                  span.num 31
+                                                  span.text khu vận động năng lượng
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-32")
+                                                  span.num 32
+                                                  span.text đường dạo cảnh quan
+                                            ul.list-col
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-33")
+                                                  span.num 33
+                                                  span.text bãi đậu xe công viên
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-34")
+                                                  span.num 34
+                                                  span.text sân thể thao đa năng
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-35")
+                                                  span.num 35
+                                                  span.text bãi đậu xe bến du thuyền
+                                              li.list-item
+                                                .item-wrapper(data-pair="riverside-36")
+                                                  span.num 36
+                                                  span.text cầu tàu du thuyền
                                 .list-premises-track
-                                  .list-premises-detail
+                                  .list-premises-detail.is-mobile-full
                                     p.list-title the emerald marina
                                     ul.list-wrapper
                                       li.list-item
@@ -284,9 +466,160 @@ block content
                           span.title-sub tiện ích
                           span.title-main Tầng 3-4
                         .image-wrapper
-                          img.object-common(src=imgPC+"premises_img_03.jpg" width="2310" height="1440" alt="Tầng 3-4" loading="eager")
+                          picture
+                            source(media="(max-width: 767.98px)" srcset=imgPC+"premises_img_03_sp.jpg")
+                            source(media="(min-width: 768px)" srcset=imgPC+"premises_img_03.jpg") 
+                            img.object-common(src=imgPC+"premises_img_03.jpg" width="2310" height="1440" alt="Tầng 3-4" loading="eager")
                           img.object-common(src=imgPC+"premises_number_03.svg" class="js-inline-svg" width="2310" height="1440" alt="Tầng 3-4 Diagram" loading="eager")
                         .list-premises-viewport
+                          .list-premises-slide.sm
+                            .swiper
+                              .swiper-wrapper
+                                .swiper-slide
+                                  .list-premises-detail.is-bigger
+                                    p.list-title the lagoon
+                                    ul.list-wrapper
+                                      li.list-item
+                                        .item-wrapper(data-pair="lagoon-1")
+                                          span.num 1
+                                          span.text hồ bơi trẻ em
+                                      li.list-item
+                                        .item-wrapper(data-pair="lagoon-2")
+                                          span.num 2
+                                          span.text cầu trượt nước
+                                      li.list-item
+                                        .item-wrapper(data-pair="lagoon-3")
+                                          span.num 3
+                                          span.text thác nước nghệ thuật
+                                      li.list-item
+                                        .item-wrapper(data-pair="lagoon-4")
+                                          span.num 4
+                                          span.text chòi thư giãn
+                                    .list
+                                      ul.list-col
+                                        li.list-item
+                                          .item-wrapper(data-pair="lagoon-5")
+                                            span.num 5
+                                            span.text hồ bơi người lớn
+                                      ul.list-col
+                                        li.list-item
+                                          .item-wrapper(data-pair="lagoon-6")
+                                            span.num 6
+                                            span.text jacuzzi
+                                .swiper-slide
+                                  .list-premises-detail
+                                    p.list-title happy garden
+                                    ul.list-wrapper
+                                      li.list-item
+                                        .item-wrapper(data-pair="garden-7")
+                                          span.num 7
+                                          span.text sân pickeball
+                                      li.list-item
+                                        .item-wrapper(data-pair="garden-8")
+                                          span.num 8
+                                          span.text trạm nghỉ chân
+                                .swiper-slide
+                                  .list-premises-detail
+                                    p.list-title wellness lounge
+                                    ul.list-wrapper
+                                      li.list-item
+                                        .item-wrapper(data-pair="lounge-9")
+                                          span.num 9
+                                          span.text không gian nghỉ dưỡng
+                                      li.list-item
+                                        .item-wrapper(data-pair="lounge-10")
+                                          span.num 10
+                                          span.text sân tập yoga
+                                      li.list-item
+                                        .item-wrapper(data-pair="lounge-11")
+                                          span.num 11
+                                          span.text phòng sauna
+                                      li.list-item
+                                        .item-wrapper(data-pair="lounge-12")
+                                          span.num 12
+                                          span.text phòng tập thể dục
+                                .swiper-slide
+                                  .list-premises-detail.is-large
+                                    p.list-title the aqua resort
+                                    .list
+                                      ul.list-col
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-13")
+                                            span.num 13
+                                            span.text sân tập yoga
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-14")
+                                            span.num 14
+                                            span.text quầy bar hồ bơi
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-15")
+                                            span.num 15
+                                            span.text hồ bơi người lớn
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-16")
+                                            span.num 16
+                                            span.text khu tắm nắng
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-17")
+                                            span.num 17
+                                            span.text khu thể thao nước
+                                      ul.list-col
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-18")
+                                            span.num 18
+                                            span.text jacuzzi
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-19")
+                                            span.num 19
+                                            span.text vườn bbq
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-20")
+                                            span.num 20
+                                            span.text chòi thư giãn
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-21")
+                                            span.num 21
+                                            span.text hồ bơi trẻ em
+                                        li.list-item
+                                          .item-wrapper(data-pair="aqua-22")
+                                            span.num 22
+                                            span.text sảnh thư giãn
+                                .swiper-slide
+                                  .list-premises-detail
+                                    p.list-title the family zone
+                                    ul.list-wrapper
+                                      li.list-item
+                                        .item-wrapper(data-pair="family-23")
+                                          span.num 23
+                                          span.text khu trò chơi đa năng
+                                      li.list-item
+                                        .item-wrapper(data-pair="family-24")
+                                          span.num 24
+                                          span.text rạp chiếu phim ngoài trời
+                                      li.list-item
+                                        .item-wrapper(data-pair="family-25")
+                                          span.num 25
+                                          span.text thư viện ngoài trời
+                                .swiper-slide
+                                  .list-premises-detail
+                                    p.list-title the social hub
+                                    ul.list-wrapper
+                                      li.list-item
+                                        .item-wrapper(data-pair="social-26")
+                                          span.num 26
+                                          span.text quầy bar hồ bơi
+                                      li.list-item
+                                        .item-wrapper(data-pair="social-27")
+                                          span.num 27
+                                          span.text phòng sauna
+                                      li.list-item
+                                        .item-wrapper(data-pair="social-28")
+                                          span.num 28
+                                          span.text sảnh tổ chức sự kiện
+                                      li.list-item
+                                        .item-wrapper(data-pair="social-29")
+                                          span.num 29
+                                          span.text khu vui chơi trẻ em
                           .list-premises-track
                             .list-premises-detail.is-bigger
                               p.list-title the lagoon
@@ -435,9 +768,93 @@ block content
                           span.title-sub tiện ích
                           span.title-main Tầng 21
                         .image-wrapper
-                          img.object-common(src=imgPC+"premises_img_04.jpg" width="2310" height="1440" alt="Tầng 21" loading="eager")
+                          picture
+                            source(media="(max-width: 767.98px)" srcset=imgPC+"premises_img_04_sp.jpg")
+                            source(media="(min-width: 768px)" srcset=imgPC+"premises_img_04.jpg")
+                            img.object-common(src=imgPC+"premises_img_04.jpg" width="2310" height="1440" alt="Tầng 21" loading="eager")
                           img.object-common(src=imgPC+"premises_number_04.svg" class="js-inline-svg" width="2310" height="1440" alt="Tầng 21 Diagram" loading="eager")
                         .list-premises-viewport
+                          .list-premises-slide.sm
+                            .swiper
+                              .swiper-wrapper
+                                .swiper-slide
+                                  .list-premises-detail
+                                    p.list-title the horizon park
+                                    ul.list-wrapper
+                                      li.list-item
+                                        .item-wrapper(data-pair="horizon-1")
+                                          span.num 1
+                                          span.text không gian làm việc
+                                      li.list-item
+                                        .item-wrapper(data-pair="horizon-2")
+                                          span.num 2
+                                          span.text trạm nghỉ chân
+                                      li.list-item
+                                        .item-wrapper(data-pair="horizon-3")
+                                          span.num 3
+                                          span.text đài quan sát 360 độ
+                                      li.list-item
+                                        .item-wrapper(data-pair="horizon-4")
+                                          span.num 4
+                                          span.text rạp chiếu phim ngoài trời
+                                .swiper-slide
+                                  .list-premises-detail
+                                    p.list-title the wonder park
+                                    ul.list-wrapper
+                                      li.list-item
+                                        .item-wrapper(data-pair="wonder-5")
+                                          span.num 5
+                                          span.text khu hội thảo &amp; thư viện
+                                      li.list-item
+                                        .item-wrapper(data-pair="wonder-6")
+                                          span.num 6
+                                          span.text khu đọc sách thư giãn
+                                      li.list-item
+                                        .item-wrapper(data-pair="wonder-7")
+                                          span.num 7
+                                          span.text góc sáng tạo trẻ em
+                                      li.list-item
+                                        .item-wrapper(data-pair="wonder-8")
+                                          span.num 8
+                                          span.text khu vận động trẻ em
+                                      li.list-item
+                                        .item-wrapper(data-pair="wonder-9")
+                                          span.num 9
+                                          span.text khu trò chơi trẻ em
+                                .swiper-slide
+                                  .list-premises-detail.is-large.is-mobile-full
+                                    p.list-title the harmony club
+                                    .list
+                                      ul.list-col
+                                        li.list-item
+                                          .item-wrapper(data-pair="harmony-10")
+                                            span.num 10
+                                            span.text khu dưỡng sinh
+                                      ul.list-col
+                                        li.list-item
+                                          .item-wrapper(data-pair="harmony-11")
+                                            span.num 11
+                                            span.text sân chơi bóng rỗ
+                                    p.list-title the panorama lounge
+                                    .list
+                                      ul.list-col
+                                        li.list-item
+                                          .item-wrapper(data-pair="panorama-12")
+                                            span.num 12
+                                            span.text phòng giải trí đa năng
+                                        li.list-item
+                                          .item-wrapper(data-pair="panorama-13")
+                                            span.num 13
+                                            span.text khu thư giãn trên cao
+                                      ul.list-col
+                                        li.list-item
+                                          .item-wrapper(data-pair="panorama-14")
+                                            span.num 14
+                                            span.text khu vui chơi trong nhà
+                                        li.list-item
+                                          .item-wrapper(data-pair="panorama-15")
+                                            span.num 15
+                                            span.text vườn thiền
                           .list-premises-track
                             .list-premises-detail
                               p.list-title the horizon park
@@ -481,7 +898,7 @@ block content
                                   .item-wrapper(data-pair="wonder-9")
                                     span.num 9
                                     span.text khu trò chơi trẻ em
-                            .list-premises-detail.is-large
+                            .list-premises-detail.is-large.is-mobile-full
                               p.list-title the harmony club
                               .list
                                 ul.list-col

@@ -21,10 +21,6 @@
     margin-bottom: 0.16rem;
   }
 
-  section .title-sub {
-    font-size: 0.3rem;
-  }
-
   section .sub-small {
     font-size: 0.24rem;
   }
@@ -1445,5 +1441,9 @@ input[type="range"]::-moz-range-thumb:active {
       font-size: 0.16rem;
       line-height: 1.5;
     }
+  }
+
+  @include mobile {
+    display: none;
   }
 }

@@ -894,13 +894,17 @@
         ".inner-tab-panel.active"
       );
 
-      const innerBlockList = tab.closest(
+      const utilities = tab.closest(
         ".list-utilities-premises"
-      )?.querySelector(
+      );
+      const innerBlockList = utilities?.querySelector(
         ".inner-block-list"
       );
+      const rightBlockList = utilities?.querySelector(
+        ".block-right-list"
+      );
 
-      if (!innerBlockList) return;
+      if (!innerBlockList && !rightBlockList) return;
 
       const isExternal = activeInnerPanel?.querySelector(
         ".inner-tab-body"
@@ -908,8 +912,11 @@
         "is-external"
       ) ?? false;
 
-      innerBlockList.classList.toggle("is-external", isExternal);
-      innerBlockList.classList.toggle("is-internal", !isExternal);
+      innerBlockList?.classList.toggle("is-external", isExternal);
+      innerBlockList?.classList.toggle("is-internal", !isExternal);
+
+      rightBlockList?.classList.toggle("is-external", isExternal);
+      rightBlockList?.classList.toggle("is-internal", !isExternal);
     };
 
     document.addEventListener("click", (e) => {
@@ -2623,13 +2630,112 @@ const inlineSvg = () => {
     });
   };
 
+  const initUtilitiesAnchor = () => {
+    const btn = document.querySelector('a.block-top-utilities[href*="utilities"]');
+    if (!btn) return;
+
+    const targetId = "section-premises";
+    const target = document.getElementById(targetId);
+
+    const scrollToTarget = () => {
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({
+        top,
+        behavior: "smooth",
+      });
+    };
+
+    if (window.location.hash === `#${targetId}`) {
+      setTimeout(scrollToTarget, 300);
+    }
+
+    btn.addEventListener("click", (e) => {
+      const href = btn.getAttribute("href");
+      if (!href) return;
+
+      const url = new URL(href, window.location.href);
+
+      if (url.hash === `#${targetId}` && url.pathname === window.location.pathname) {
+        e.preventDefault();
+        scrollToTarget();
+        return;
+      }
+
+      if (url.hash === `#${targetId}`) {
+        e.preventDefault();
+        window.location.assign(`${url.pathname}${url.hash}`);
+      }
+    });
+  };
+
   const initPremisesScroll = () => {
     const viewports = document.querySelectorAll(".list-premises-viewport");
 
     viewports.forEach((viewport) => {
       const track = viewport.querySelector(".list-premises-track");
+      const slide = viewport.querySelector(".list-premises-slide.sm");
+      const mobileSwiperEl = slide?.querySelector(".swiper");
       const btn = viewport.querySelector(".premises-button-next");
-      if (!viewport || !track || !btn) return;
+      if (!viewport || !btn) return;
+
+      const isMobile = window.innerWidth <= 767.98;
+
+      if (isMobile && mobileSwiperEl) {
+        if (mobileSwiperEl.swiper) {
+          mobileSwiperEl.swiper.update();
+          mobileSwiperEl.swiper.slideTo(0, 0);
+        } else {
+          const swiper = new Swiper(mobileSwiperEl, {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            allowTouchMove: true,
+            speed: 500,
+            observer: true,
+            observeParents: true,
+            on: {
+              init() {
+                updateButton(this);
+              },
+              slideChange() {
+                updateButton(this);
+              },
+            },
+          });
+
+          mobileSwiperEl.swiper = swiper;
+        }
+
+        function updateButton(swiper) {
+          const total = swiper.slides.length;
+          const isLast = swiper.activeIndex >= total - 1;
+          btn.style.display = total > 1 ? "" : "none";
+          btn.classList.toggle("is-reverse", isLast);
+        }
+
+        btn.onclick = () => {
+          const swiper = mobileSwiperEl.swiper;
+          if (!swiper) return;
+
+          if (swiper.activeIndex >= swiper.slides.length - 1) {
+            swiper.slideTo(0);
+          } else {
+            swiper.slideNext();
+          }
+        };
+
+        updateButton(mobileSwiperEl.swiper);
+        return;
+      }
+
+      if (mobileSwiperEl?.swiper) {
+        mobileSwiperEl.swiper.destroy(true, true);
+        mobileSwiperEl.swiper = null;
+      }
+
+      if (!track) return;
 
       let currentIndex = 0;
       let maxIndex = 0;
@@ -2643,27 +2749,21 @@ const inlineSvg = () => {
         const viewportW = viewport.offsetWidth;
         const trackW = track.scrollWidth;
         const itemW = getItemWidth();
-        
+
         if (itemW <= 0 || viewportW <= 0) {
-          // Retry after layout is ready
           requestAnimationFrame(update);
           return;
         }
 
         maxIndex = Math.max(0, Math.ceil((trackW - viewportW) / itemW));
 
-        if (maxIndex <= 0) {
-          btn.style.display = "none";
-        } else {
-          btn.style.display = "";
-        }
+        btn.style.display = maxIndex <= 0 ? "none" : "";
       };
 
       const scrollTo = (index) => {
         const itemW = getItemWidth();
         if (itemW <= 0) return;
-        
-        // Clamp index
+
         index = Math.max(0, Math.min(index, maxIndex));
         track.style.transform = `translateX(-${index * itemW}px)`;
         btn.classList.toggle("is-reverse", index >= maxIndex);
@@ -2678,11 +2778,10 @@ const inlineSvg = () => {
         scrollTo(currentIndex);
       });
 
-      // Wait for layout to be ready
       requestAnimationFrame(() => {
         requestAnimationFrame(update);
       });
-      
+
       window.addEventListener("resize", () => {
         requestAnimationFrame(update);
       });
@@ -2744,5 +2843,6 @@ const inlineSvg = () => {
     initUtilitiesPairs();
     initPremisesScroll();
   });
+  initUtilitiesAnchor();
   focusImage();
 })();

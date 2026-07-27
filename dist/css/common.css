@@ -2200,9 +2200,6 @@ html.is-dark-bg-02 .header-logo {
   section .hero-title {
     margin-bottom: 0.16rem;
   }
-  section .title-sub {
-    font-size: 0.3rem;
-  }
   section .sub-small {
     font-size: 0.24rem;
   }
@@ -3501,5 +3498,10 @@ input[type=range]::-moz-range-thumb:active {
   .utilities-map-toggle .toggle-text {
     font-size: 0.16rem;
     line-height: 1.5;
+  }
+}
+@media only screen and (max-width: 767.98px) {
+  .utilities-map-toggle {
+    display: none;
   }
 }

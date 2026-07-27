@@ -934,6 +934,11 @@ body:not(:has(.mask)) .section-top-location.is-active {
     justify-content: space-between;
   }
 
+  .swiper-wrapper {
+    position: relative;
+    z-index: 2;
+  }
+
   .utilities-detail {
     text-transform: uppercase;
     color: #fff;
@@ -1007,6 +1012,10 @@ body:not(:has(.mask)) .section-top-location.is-active {
       pointer-events: none;
       display: none !important;
     }
+
+    .utilities-body {
+      justify-content: center;
+    }
   }
 }
 
@@ -1018,6 +1027,7 @@ body:not(:has(.mask)) .section-top-location.is-active {
   height: 100vh;
   z-index: 10;
 
+
   .swiper-slide {
     display: flex;
     flex-direction: column;
@@ -1025,6 +1035,18 @@ body:not(:has(.mask)) .section-top-location.is-active {
     position: relative;
     overflow: hidden;
     height: 100vh;
+
+    &::after {
+      position: absolute;
+      content: "";
+      width: 100%;
+      bottom: 0;
+      left: 0;
+      height: 30%;
+      background: linear-gradient(to bottom, rgba(0, 68, 49, 0) 40%, #004431 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
   }
 
   .slide-img {
@@ -1037,6 +1059,7 @@ body:not(:has(.mask)) .section-top-location.is-active {
 
   .slide-content {
     position: relative;
+    z-index: 2;
   }
 
   .button-next,
@@ -1208,6 +1231,10 @@ body:not(:has(.mask)) .section-top-location.is-active {
     width: 1.35rem;
     height: 1.35rem;
     padding: .2rem;
+    position: absolute;
+    bottom: 0.7rem;
+    right: 1.2rem;
+    z-index: 10;
 
     &::after {
       width: calc(100% + .15rem);
@@ -1225,7 +1252,12 @@ body:not(:has(.mask)) .section-top-location.is-active {
     }
   }
 
+  @include tablet {
+    right: 0.3rem;
+  }
+
   @include mobile {
+    display: none;
     width: .6rem;
     height: .6rem;
     padding: .05rem;
