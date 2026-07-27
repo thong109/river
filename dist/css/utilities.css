@@ -629,6 +629,7 @@
   position: absolute;
   z-index: 1;
   top: 0;
+  pointer-events: none;
 }
 .block-right-list .list-item {
   position: relative;
@@ -639,6 +640,7 @@
   overflow: hidden;
   text-transform: uppercase;
   cursor: pointer;
+  pointer-events: all;
 }
 .block-right-list .list-item::before {
   position: absolute;
@@ -734,7 +736,6 @@
 @media only screen and (max-width: 767.98px) {
   .list-premises-slide.sm {
     display: block;
-    overflow: hidden;
     position: absolute;
     top: 4.2rem;
     left: 50%;
@@ -748,7 +749,7 @@
   }
   .list-premises-slide.sm .swiper {
     width: 100%;
-    overflow: hidden;
+    overflow: visible;
   }
   .list-premises-slide.sm .swiper-wrapper {
     display: flex;
@@ -758,6 +759,31 @@
     width: 100%;
     flex: 0 0 100%;
   }
+}
+
+.swiper-controller-premises {
+  position: absolute;
+  bottom: calc(100% + 0.16rem);
+  left: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.swiper-controller-premises .button-next,
+.swiper-controller-premises .button-prev {
+  display: block;
+  width: 0.2rem;
+  height: 0.2rem;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  pointer-events: all;
+  background: url(../resources/images/common/arrow_icon_01.svg) no-repeat center/0.06rem 0.06rem;
+  transform: rotate(-90deg);
+}
+.swiper-controller-premises .button-prev {
+  transform: rotate(90deg);
 }
 
 .list-premises-track {

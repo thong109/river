@@ -2631,16 +2631,29 @@ const inlineSvg = () => {
   };
 
   const initUtilitiesAnchor = () => {
-    const btn = document.querySelector('a.block-top-utilities[href*="utilities"]');
-    if (!btn) return;
-
     const targetId = "section-premises";
-    const target = document.getElementById(targetId);
 
-    const scrollToTarget = () => {
+    const scrollToTarget = (tries = 0) => {
       const targetEl = document.getElementById(targetId);
       if (!targetEl) return;
 
+      const sliderState = window.__APP_STATE__?.sliderState;
+      const goto = window.__APP_STATE__?.goto;
+      const targetPanelIndex = Array.from(document.querySelectorAll(".panel")).findIndex(
+        (panel) => panel.id === targetId
+      );
+
+      if (sliderState?.active && goto && targetPanelIndex >= 0 && sliderState.cur >= 0) {
+        goto(targetPanelIndex, targetPanelIndex > sliderState.cur ? 1 : -1);
+        return;
+      }
+
+      if (sliderState?.active && goto && sliderState.cur < 0 && tries < 20) {
+        setTimeout(() => scrollToTarget(tries + 1), 50);
+        return;
+      }
+
+      window.location.hash = targetId;
       const top = targetEl.getBoundingClientRect().top + window.scrollY - 90;
       window.scrollTo({
         top,
@@ -2649,11 +2662,16 @@ const inlineSvg = () => {
     };
 
     if (window.location.hash === `#${targetId}`) {
-      setTimeout(scrollToTarget, 300);
+      setTimeout(() => scrollToTarget(), 300);
     }
 
-    btn.addEventListener("click", (e) => {
-      const href = btn.getAttribute("href");
+    document.addEventListener("click", (e) => {
+      const anchor = e.target.closest(
+        'a.block-top-utilities[href*="#section-premises"], a.block-top-utilities[href*="utilities"]'
+      );
+      if (!anchor) return;
+
+      const href = anchor.getAttribute("href");
       if (!href) return;
 
       const url = new URL(href, window.location.href);
@@ -2678,6 +2696,8 @@ const inlineSvg = () => {
       const track = viewport.querySelector(".list-premises-track");
       const slide = viewport.querySelector(".list-premises-slide.sm");
       const mobileSwiperEl = slide?.querySelector(".swiper");
+      const prevBtn = slide?.querySelector(".swiper-controller-premises .button-prev");
+      const nextBtn = slide?.querySelector(".swiper-controller-premises .button-next");
       const btn = viewport.querySelector(".premises-button-next");
       if (!viewport || !btn) return;
 
@@ -2688,13 +2708,18 @@ const inlineSvg = () => {
           mobileSwiperEl.swiper.update();
           mobileSwiperEl.swiper.slideTo(0, 0);
         } else {
-          const swiper = new Swiper(mobileSwiperEl, {
+          const swiperConfig = {
+            loop: true,
             slidesPerView: 1,
-            spaceBetween: 0,
+            spaceBetween: 40,
             allowTouchMove: true,
             speed: 500,
             observer: true,
             observeParents: true,
+            autoplay: {
+              speed: 4000,
+              disableOnInteraction: false,
+            },
             on: {
               init() {
                 updateButton(this);
@@ -2703,7 +2728,16 @@ const inlineSvg = () => {
                 updateButton(this);
               },
             },
-          });
+          };
+
+          if (prevBtn && nextBtn) {
+            swiperConfig.navigation = {
+              prevEl: prevBtn,
+              nextEl: nextBtn,
+            };
+          }
+
+          const swiper = new Swiper(mobileSwiperEl, swiperConfig);
 
           mobileSwiperEl.swiper = swiper;
         }

@@ -743,6 +743,7 @@
   position: absolute;
   z-index: 1;
   top: 0;
+  pointer-events: none;
 
   .list-item {
     position: relative;
@@ -753,6 +754,7 @@
     overflow: hidden;
     text-transform: uppercase;
     cursor: pointer;
+    pointer-events: all;
 
     &::before {
       position: absolute;
@@ -858,7 +860,6 @@
 
   @include mobile {
     display: block;
-    overflow: hidden;
     position: absolute;
     top: 4.2rem;
     left: 50%;
@@ -873,7 +874,7 @@
 
     .swiper {
       width: 100%;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .swiper-wrapper {
@@ -885,6 +886,33 @@
       width: 100%;
       flex: 0 0 100%;
     }
+  }
+}
+
+.swiper-controller-premises {
+  position: absolute;
+  bottom: calc(100% + .16rem);
+  left: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+
+  .button-next,
+  .button-prev {
+    display: block;
+    width: .2rem;
+    height: .2rem;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    pointer-events: all;
+    background: url(../resources/images/common/arrow_icon_01.svg) no-repeat center / .06rem .06rem;
+    transform: rotate(-90deg);
+  }
+
+  .button-prev {
+    transform: rotate(90deg);
   }
 }
 
