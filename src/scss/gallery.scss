@@ -785,3 +785,370 @@
     }
   }
 }
+
+.section-gallery-projects {
+  .central-bg {
+    background: url(../resources/images/gallery/gallery_bg.jpg) no-repeat center / cover;
+  }
+
+  .title-common-primary {
+    text-align: center;
+  }
+
+  @include desktop {
+    .central-bg {
+      padding: 1.74rem 0 0;
+    }
+  }
+
+  @include mobile {
+    .central-bg {
+      padding: 0.4rem 0.1rem;
+    }
+  }
+}
+
+.list-projects-tabs {
+  height: 100%;
+  position: relative;
+
+  .tabs-content,
+  .tab-panel {
+    height: 100%;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .tab-panel {
+    position: relative;
+    display: none;
+    animation: fade 0.3s ease;
+  }
+
+  .tab-btn {
+    cursor: pointer;
+  }
+
+  .block-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .list-item {
+    position: relative;
+    color: $color-white;
+
+    &::after {
+      position: absolute;
+      content: "";
+      display: block;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: url(../resources/images/common/decor_icon_01.svg) center center / contain no-repeat;
+      filter: brightness(0) invert(1);
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    &.active,
+    &:hover {
+      &::after {
+        opacity: .25;
+      }
+    }
+
+    &+.list-item {
+      &::before {
+        position: absolute;
+        content: "";
+        border-radius: 50%;
+        background-color: rgba($color: #fff, $alpha: .25);
+        display: block;
+        left: 0;
+      }
+    }
+  }
+
+  .item-text {
+    margin: 0;
+  }
+
+  @include desktop {
+
+    .block-list {
+      padding-bottom: 0.64rem;
+    }
+
+    .list-item {
+      padding: 0 0.275rem 0.16rem;
+
+      &::after {
+        width: 0.52rem;
+        height: 0.1rem;
+      }
+
+      &+.list-item {
+        &::before {
+          top: 0.06rem;
+          width: 0.09rem;
+          height: 0.09rem;
+          left: -0.045rem;
+        }
+      }
+    }
+
+    .tab-panel {
+      min-height: 5.64rem;
+    }
+  }
+
+  @include mobile {
+    .block-list {
+      padding-bottom: 0.2rem;
+    }
+
+    .list-item {
+      padding: 0 0.1rem 0.12rem;
+
+      &::after {
+        width: 0.26rem;
+        height: 0.1rem;
+      }
+
+      &+.list-item {
+        &::before {
+          top: 0.03rem;
+          width: 0.04rem;
+          height: 0.04rem;
+          left: -0.02rem;
+        }
+      }
+    }
+
+    .item-text {
+      font-size: 0.08rem;
+    }
+
+    .tab-panel {
+      min-height: 1rem;
+    }
+  }
+}
+
+.list-gallery-projects {
+  .item-image {
+    position: relative;
+    padding-top: calc(500 / 888 * 100%);
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  .item-wrapper {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .item-title {
+    margin: 0;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    color: $color-white;
+    background: linear-gradient(to bottom,
+        rgba($color: #004431, $alpha: 0) 10%,
+        rgba($color: #004431, $alpha: 1) 100%);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+
+    &>span {
+      display: block;
+    }
+  }
+
+  .title-date {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg,
+        #810101 0%,
+        #9f1616 100%);
+    border: 2px solid rgba($color: #fff, $alpha: .25);
+
+    span {
+      &:first-child {
+        font-family: $font-beautique;
+      }
+
+      &:last-child {
+        color: rgba($color: #fff, $alpha: .6);
+      }
+    }
+  }
+
+  .title-main {
+    font-family: $font-beautique;
+    @include text-ellipse(1);
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .swiper-pagination {
+    position: unset;
+  }
+
+  .swiper-pagination-bullet {
+    opacity: 1;
+    position: relative;
+    transition: border .35s ease;
+    background-color: transparent;
+
+    &::before {
+      position: absolute;
+      content: "";
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      transition: opacity .35s ease, background-color .35s ease;
+      background-color: rgba($color: #fff, $alpha: .2);
+    }
+  }
+
+  .swiper-pagination-bullet-active {
+    border: 1px solid #fff;
+
+    &::before {
+      background-color: #fff;
+    }
+  }
+
+  .swiper-slide {
+    opacity: 0.6;
+    transition: opacity .35s ease;
+    cursor: pointer;
+  }
+
+  .swiper-slide-active {
+    opacity: 1;
+  }
+
+  @include desktop {
+    .swiper-slide {
+      width: 8.88rem;
+    }
+
+    .item-wrapper {
+      border-radius: .16rem;
+    }
+
+    .item-title {
+      font-size: .16rem;
+      line-height: calc(19.2 / 16);
+      padding: 0 .4rem .28rem;
+    }
+
+    .title-date {
+      padding: 0.13rem 0.12rem 0.08rem;
+      border-radius: 0.1rem;
+      margin-right: 0.2rem;
+
+      span {
+        &:first-child {
+          font-size: 0.35rem;
+          line-height: calc(42 / 35);
+        }
+      }
+    }
+
+    .title-main {
+      padding-top: 0.04rem;
+      font-size: .26rem;
+      line-height: 1.5;
+    }
+
+    .swiper-pagination {
+      margin-top: .34rem;
+    }
+
+    .swiper-pagination-bullet {
+      padding: .1rem;
+      width: .25rem;
+      height: .25rem;
+
+      &::before {
+        width: .15rem;
+        height: .15rem;
+      }
+    }
+  }
+
+  @include height-zoom {
+    .swiper-slide {
+      width: 7.8rem;
+    }
+  }
+
+  @include mobile {
+    .item-icon {
+      width: .16rem;
+      height: .16rem;
+    }
+
+    .item-wrapper {
+      border-radius: .05rem;
+    }
+
+    .item-title {
+      font-size: .08rem;
+      line-height: calc(18 / 16);
+      padding: 0 0.05rem 0.08rem;
+    }
+
+    .title-date {
+      padding: 0.05rem 0.08rem 0.02rem;
+      border-radius: 0.04rem;
+      margin-right: 0.1rem;
+
+      span {
+        &:first-child {
+          font-size: 0.1rem;
+          line-height: 1.5;
+          margin-right: 0.04rem;
+        }
+      }
+    }
+
+    .title-main {
+      padding-top: 0.04rem;
+      font-size: .1rem;
+      line-height: 1.5;
+    }
+
+    .swiper-pagination {
+      margin-top: .1rem;
+    }
+
+    .swiper-pagination-bullet {
+      padding: .05rem;
+      width: .1rem;
+      height: .1rem;
+
+      &::before {
+        width: .08rem;
+        height: .08rem;
+      }
+    }
+  }
+}
