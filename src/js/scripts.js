@@ -755,6 +755,72 @@
     window.addEventListener("resize", () => updateParallax(sliders));
   };
 
+  const initProductsTopSlider = () => {
+    const sliders = document.querySelectorAll(".js-products-top-slider");
+    if (!sliders.length) return;
+
+    const mainImage = document.querySelector(
+      ".products-wrapper .products-bg img.object-common"
+    );
+
+    const updateMainImage = (element, slide) => {
+      if (!mainImage || !slide) return;
+
+      const imageSrc = slide.dataset.image;
+      if (!imageSrc) return;
+
+      mainImage.src = imageSrc;
+      mainImage.alt = slide.dataset.imageAlt || mainImage.alt;
+    };
+
+    sliders.forEach((element) => {
+      if (element.swiper) return;
+
+      const swiper = new Swiper(element, {
+        loop: true,
+        slidesPerView: 1,
+        spaceBetween: 0,
+        loop: false,
+        grabCursor: true,
+        watchOverflow: true,
+      });
+
+      element.swiper = swiper;
+
+      element.querySelectorAll(".js-products-top-next").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          swiper.slideNext();
+        });
+      });
+
+      swiper.on("slideChange", () => {
+        const activeSlide = element.querySelector(".swiper-slide-active");
+        updateMainImage(element, activeSlide);
+      });
+
+      const firstSlide = element.querySelector(".swiper-slide-active");
+      updateMainImage(element, firstSlide);
+    });
+
+    document.addEventListener("click", (event) => {
+      const tabButton = event.target.closest(".js-tabs .tab-btn");
+      if (!tabButton) return;
+
+      window.setTimeout(() => {
+        document.querySelectorAll(".js-products-top-slider").forEach((element) => {
+          if (element.swiper) {
+            element.swiper.update();
+            element.swiper.slideTo(0, 0);
+
+            const firstSlide = element.querySelector(".swiper-slide-active");
+            updateMainImage(element, firstSlide);
+          }
+        });
+      }, 300);
+    });
+  };
+
   let kvSliders = [];
   const updateParallax = (sliders) => {
     const isPC = window.matchMedia("(min-width: 768px)").matches;
@@ -2846,6 +2912,7 @@ const inlineSvg = () => {
   fadeInAnimation();
   scrollPage();
   slideKeyvisual();
+  initProductsTopSlider();
   sliderGalleryImages();
   sliderGalleryVideo();
   partnersSlider();

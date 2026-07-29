@@ -82,8 +82,8 @@
   }
 }
 @media only screen and (max-width: 767.98px) {
-  .section-top-products {
-    min-height: 4.4rem;
+  .section-top-products .products-bg {
+    position: unset !important;
   }
 }
 
@@ -617,4 +617,56 @@
     max-width: 100%;
     order: 2;
   }
+}
+
+.products-top-slider {
+  width: 100%;
+  position: relative;
+}
+.products-top-slider .products-top-slide__title {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-family: "BeautiqueDisplay", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.products-top-slider .title-small {
+  font-family: "SVN-Aptima", serif;
+  font-weight: 400;
+}
+.products-top-slider .product-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.1rem;
+}
+@media only screen and (max-width: 767.98px) {
+  .products-top-slider .products-top-slide__title {
+    font-size: 0.15rem;
+  }
+  .products-top-slider .title-small {
+    font-size: 0.12rem;
+    margin-right: 0.05rem;
+  }
+}
+
+.products-top-slide__next {
+  position: relative;
+  font-family: "SVN-Aptima", serif;
+  color: #fff;
+  font-size: 0.12rem;
+  text-transform: uppercase;
+}
+.products-top-slide__next::after {
+  position: relative;
+  content: "";
+  width: 0.2rem;
+  height: 0.2rem;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  display: inline-block;
+  background: url(../resources/images/products/plus_ico.png) no-repeat center/contain;
 }
