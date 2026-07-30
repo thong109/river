@@ -16,6 +16,27 @@
     fill: rgb(127, 0, 0);
   }
 
+  .hover-area {
+    cursor: pointer;
+
+    &:hover {
+
+      .area,
+      .bg-hover,
+      .bg-icon {
+        opacity: 1;
+      }
+    }
+  }
+
+  .area {
+    stroke: #fff;
+    fill: rgba($color: #ddd, $alpha: .5);
+    stroke-width: 4;
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+
   .pulse-ring {
     fill-opacity: 0.3;
     transform-box: fill-box;
@@ -55,7 +76,6 @@
 
   .g-hover {
     position: relative;
-    pointer-events: none;
 
     .hit-area {
       pointer-events: all;
@@ -766,6 +786,10 @@
   }
 }
 
+.products-top-slider__viewport {
+  position: relative;
+}
+
 .products-top-slider {
   width: 100%;
   position: relative;
@@ -793,6 +817,87 @@
     gap: .1rem;
   }
 
+  .product-list {
+    position: absolute;
+    z-index: 1;
+    bottom: .3rem;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .1rem;
+  }
+
+  .product-list-item {
+    display: flex;
+    align-items: center;
+    gap: 0.04rem;
+    text-transform: uppercase;
+    color: $color-white;
+
+    span {
+      display: block;
+      position: relative;
+
+      &:first-child {
+        border-radius: 50%;
+        border: 2px solid #021913;
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  .tab-panel {
+    display: none;
+
+    &.active {
+      display: block;
+    }
+  }
+
+  .tabs-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .1rem;
+    width: 100%;
+    overflow: scroll hidden;
+    @include scroll-hidden;
+  }
+
+  .tab-btn {
+    position: relative;
+    color: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: color 0.35s ease;
+
+    &.active {
+      color: #fff;
+    }
+
+    &.active,
+    &:hover {
+      &::after {
+        opacity: .25;
+      }
+    }
+
+    &::after {
+      position: absolute;
+      content: "";
+      display: block;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: url(../resources/images/common/decor_icon_01.svg) center center / contain no-repeat;
+      filter: brightness(0) invert(1);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+  }
+
   @include mobile {
     .products-top-slide__title {
       font-size: .15rem;
@@ -801,6 +906,40 @@
     .title-small {
       font-size: .12rem;
       margin-right: .05rem;
+    }
+
+    .product-list-item {
+      font-size: 0.07rem;
+      line-height: calc(19.2 / 16);
+      margin-bottom: 0.1rem;
+
+      span {
+        &:first-child {
+          width: 0.1rem;
+          height: 0.1rem;
+        }
+
+        &:last-child {
+          top: -.005rem;
+        }
+      }
+    }
+
+    .tabs-head {
+      position: absolute;
+      bottom: 0rem;
+      left: 0;
+      z-index: 1;
+    }
+
+    .tab-btn {
+      padding: 0 0.02rem 0.1rem;
+      font-size: 0.08rem;
+
+      &::after {
+        width: 0.2rem;
+        height: 0.1rem;
+      }
     }
   }
 }
