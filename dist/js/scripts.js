@@ -755,11 +755,11 @@
     window.addEventListener("resize", () => updateParallax(sliders));
   };
 
-  const initProductsTopSlider = () => {
-    const sliders = document.querySelectorAll(".js-products-top-slider");
+  const initProductsTopSlider = (scope = document) => {
+    const sliders = scope.querySelectorAll(".js-products-top-slider");
     if (!sliders.length) return;
 
-    const mainImage = document.querySelector(
+    const mainImage = scope.querySelector(
       ".products-wrapper .products-bg img.object-common"
     );
 
@@ -802,6 +802,8 @@
       const firstSlide = element.querySelector(".swiper-slide-active");
       updateMainImage(element, firstSlide);
     });
+
+    if (scope !== document) return;
 
     document.addEventListener("click", (event) => {
       const tabButton = event.target.closest(".js-tabs .tab-btn");
@@ -1364,6 +1366,7 @@
         try {
           const html = await (await fetch(premisesItem.dataset.url)).text();
           body.innerHTML = html;
+          initProductsTopSlider(body);
         } catch {
           body.innerHTML = "Load failed";
         }

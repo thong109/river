@@ -12,17 +12,24 @@
 .section-top-products .hover-area {
   cursor: pointer;
 }
-.section-top-products .hover-area:hover .area,
+.section-top-products .hover-area:hover .area {
+  stroke-dashoffset: 0;
+  fill: rgba(128, 0, 0, 0.35);
+}
 .section-top-products .hover-area:hover .bg-hover,
 .section-top-products .hover-area:hover .bg-icon {
   opacity: 1;
 }
 .section-top-products .area {
   stroke: #fff;
-  fill: rgba(221, 221, 221, 0.5);
   stroke-width: 4;
-  opacity: 0;
-  transition: opacity 0.35s ease;
+  stroke-miterlimit: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: transparent;
+  stroke-dasharray: 3000;
+  stroke-dashoffset: 3000;
+  transition: stroke-dashoffset 0.8s ease, fill-opacity 0.8s ease, fill 0.8s ease;
 }
 .section-top-products .pulse-ring {
   fill-opacity: 0.3;
@@ -35,6 +42,8 @@
   stroke-width: 1;
   stroke: #fff;
   opacity: 0.5;
+  clip-path: inset(0 0 100% 0);
+  animation: lineReveal 1s ease infinite;
 }
 .section-top-products .products-wrapper {
   height: 100%;
@@ -98,6 +107,41 @@
 @media only screen and (max-width: 767.98px) {
   .section-top-products .products-bg {
     position: unset !important;
+  }
+  .section-top-products .products-wrapper {
+    width: 100%;
+    position: relative;
+  }
+  .section-top-products .products-wrapper svg {
+    pointer-events: none;
+  }
+  .section-top-products .products-wrapper .g-hover {
+    pointer-events: auto;
+  }
+  .section-top-products .products-title {
+    font-size: 0.15rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0 0.05rem;
+    color: #fff;
+    font-family: "BeautiqueDisplay", sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+    margin: 0;
+    padding-top: 0.8rem;
+  }
+  .section-top-products .title-small {
+    font-family: "SVN-Aptima", serif;
+    font-weight: 400;
+    font-size: 0.12rem;
+    margin-right: 0.05rem;
+    padding-bottom: 0.045rem;
   }
 }
 
@@ -337,6 +381,11 @@
   .block-product-detail .product-image {
     height: auto;
     transform: scale(1.4);
+  }
+}
+@media only screen and (max-width: 767.98px) {
+  .block-product-detail {
+    overflow: hidden scroll;
   }
 }
 
@@ -661,7 +710,7 @@
   justify-content: space-between;
   gap: 0.1rem;
 }
-.products-top-slider .product-list {
+.products-top-slider .product-list-slider {
   position: absolute;
   z-index: 1;
   bottom: 0.3rem;

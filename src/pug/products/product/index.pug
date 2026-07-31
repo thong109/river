@@ -9,13 +9,13 @@ block vars
 	- var videoCommon = path + '/resources/video/'
 
 .block-product-detail
-	.list-premises-tabs.js-tabs
+	.list-premises-tabs.js-tabs.md
 		.tabs-content
 			#tab1.tab-panel.active(data-hover-bound='true')
 				.product-title
 					span.title-small M&#x1EB6;T B&#x1EB0;NG
 					span.title-large T&#x1EA6;NG 5
-				.product-map-image
+				.product-map-image.md
 					.product-image
 						img.object-common(src='../resources/images/products/products_img_02.png' wdith='1920' height='980' loading='eager' alt='MẶT BẰNG  TẦNG 22 - 38')
 						svg(preserveaspectratio='xMidYMid slice' viewbox='0 0 1920 980' width='1920' height='980')
@@ -214,4 +214,72 @@ block vars
 				p.item-text T&#x1EA6;NG 39
 			li.list-item.tab-btn(data-tab='tab7' data-tabs-bound='true')
 				p.item-text T&#x1EA6;NG 40
+	.products-top-slider.sm
+		.products-tabs.js-tabs
+			.tabs-content
+				.tab-panel#products-tab-01.active
+					.products-top-slider__viewport
+						.swiper.js-products-top-slider
+							.swiper-wrapper
+								.swiper-slide
+									.products-top-slide
+										p.products-top-slide__title
+											span.title-small MẶT BẰNG
+											span.title-main TẦNG 5
+										.product-wrap
+											button.products-top-slide__next.js-products-top-next(type="button") THÁP VIRA
+											.product-wrap-img
+												img.image-common(src=imgPC+"products_img_03.png" width="" height="" loading="eager" alt="")
+										.slide-image
+											img.object-common(src=imgPC+"products_img_01_sp.jpg" width="720" height="1280" loading="eager" alt="THÁP VIRA")
+								.swiper-slide
+									.products-top-slide
+										p.products-top-slide__title
+											span.title-small MẶT BẰNG
+											span.title-main TẦNG 5
+										.product-wrap
+											button.products-top-slide__next.js-products-top-next(type="button") THÁP VIRA
+											.product-wrap-img
+												img.image-common(src=imgPC+"products_img_03.png" width="" height="" loading="eager" alt="")
+										.slide-image
+											img.object-common(src=imgPC+"products_img_02_sp.jpg" width="720" height="1280" loading="eager" alt="THÁP VIRA")
+								.swiper-slide
+									.products-top-slide
+										p.products-top-slide__title
+											span.title-small MẶT BẰNG
+											span.title-main TẦNG 5
+										.product-wrap
+											button.products-top-slide__next.js-products-top-next(type="button") THÁP VIRA
+											.product-wrap-img
+												img.image-common(src=imgPC+"products_img_03.png" width="" height="" loading="eager" alt="")
+										.slide-image
+											img.object-common(src=imgPC+"products_img_03_sp.jpg" width="720" height="1280" loading="eager" alt="THÁP VIRA")
+						ul.product-list-slider
+							li.product-list-item
+								span(style='background:#F3E1CD')
+								span CH Studio
+							li.product-list-item
+								span(style='background:#CDE9F3')
+								span CH 1 PN +
+							li.product-list-item
+								span(style='background:#E3BF8F')
+								span CH 2 PN
+							li.product-list-item
+								span(style='background:#E3BF8F')
+								span CH 3 PN
+				.tab-panel#products-tab-02
+					.products-top-slider__viewport
+						.swiper.js-products-top-slider
+							.swiper-wrapper
+								.swiper-slide
+									.products-top-slide
+										p.products-top-slide__title Sản phẩm A
+										button.products-top-slide__next.js-products-top-next(type="button") Next
+								.swiper-slide
+									.products-top-slide
+										p.products-top-slide__title Sản phẩm B
+										button.products-top-slide__next.js-products-top-next(type="button") Next
+			.tabs-head
+				button.tab-btn.active(type="button" data-tab="products-tab-01") TẦNG 5
+				button.tab-btn(type="button" data-tab="products-tab-02") TẦNG 6-9
 	a.product-close.js-premises-detail-item(href='#a' data-id='premisesDetailPopup' data-url='../products/product/detail/index.html') mb t&#x1ED5;ng th&#x1EC3; 

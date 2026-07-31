@@ -357,10 +357,11 @@ html.is-dark-bg-02 {
   }
 
   @include mobile {
-    padding: .14rem 0;
+    padding: .1rem 0;
 
     .header-inner {
       flex-direction: row-reverse;
+      align-items: flex-start;
     }
 
     .header-icon {
@@ -387,7 +388,6 @@ html.is-dark-bg-02 {
     .header-left {
       gap: .14rem;
       flex-direction: row-reverse;
-      margin: -0.16rem 0 0 0;
     }
 
     .header-lang {
@@ -404,8 +404,8 @@ html.is-dark-bg-02 {
     .header-logo {
       opacity: 1;
       visibility: visible;
-      width: .77rem;
-      height: .5rem;
+      width: .6rem;
+      height: .4rem;
 
       img {
         width: 100%;

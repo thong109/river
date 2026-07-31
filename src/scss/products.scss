@@ -21,7 +21,11 @@
 
     &:hover {
 
-      .area,
+      .area {
+        stroke-dashoffset: 0;
+        fill: rgba($color: #800000, $alpha: .35);
+      }
+
       .bg-hover,
       .bg-icon {
         opacity: 1;
@@ -31,10 +35,17 @@
 
   .area {
     stroke: #fff;
-    fill: rgba($color: #ddd, $alpha: .5);
     stroke-width: 4;
-    opacity: 0;
-    transition: opacity .35s ease;
+    stroke-miterlimit: 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: transparent;
+    stroke-dasharray: 3000;
+    stroke-dashoffset: 3000;
+    transition:
+      stroke-dashoffset 0.8s ease,
+      fill-opacity 0.8s ease,
+      fill 0.8s ease;
   }
 
   .pulse-ring {
@@ -49,6 +60,8 @@
     stroke-width: 1;
     stroke: #fff;
     opacity: .5;
+    clip-path: inset(0 0 100% 0);
+    animation: lineReveal 1s ease infinite;
   }
 
   .products-wrapper {
@@ -132,6 +145,46 @@
   @include mobile {
     .products-bg {
       position: unset !important;
+    }
+
+    .products-wrapper {
+      width: 100%;
+      position: relative;
+
+      svg {
+        pointer-events: none;
+      }
+
+      .g-hover {
+        pointer-events: auto;
+      }
+    }
+
+    .products-title {
+      font-size: .15rem;
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 0 0.05rem;
+      color: #fff;
+      font-family: $font-beautique;
+      font-weight: 500;
+      text-transform: uppercase;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.05rem;
+      margin: 0;
+      padding-top: .8rem;
+    }
+
+    .title-small {
+      font-family: $font-aptima;
+      font-weight: 400;
+      font-size: .12rem;
+      margin-right: .05rem;
+      padding-bottom: 0.045rem;
     }
   }
 }
@@ -420,6 +473,10 @@
       height: auto;
       transform: scale(1.4);
     }
+  }
+
+  @include mobile {
+    overflow: hidden scroll;
   }
 }
 
@@ -817,7 +874,7 @@
     gap: .1rem;
   }
 
-  .product-list {
+  .product-list-slider {
     position: absolute;
     z-index: 1;
     bottom: .3rem;

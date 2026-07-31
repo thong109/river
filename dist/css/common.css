@@ -683,10 +683,11 @@ html.is-dark-bg-02 .header-logo {
 }
 @media only screen and (max-width: 767.98px) {
   .header-common {
-    padding: 0.14rem 0;
+    padding: 0.1rem 0;
   }
   .header-common .header-inner {
     flex-direction: row-reverse;
+    align-items: flex-start;
   }
   .header-common .header-icon {
     width: 0.56rem;
@@ -708,7 +709,6 @@ html.is-dark-bg-02 .header-logo {
   .header-common .header-left {
     gap: 0.14rem;
     flex-direction: row-reverse;
-    margin: -0.16rem 0 0 0;
   }
   .header-common .header-lang {
     font-size: 0.08rem;
@@ -722,8 +722,8 @@ html.is-dark-bg-02 .header-logo {
   .header-common .header-logo {
     opacity: 1;
     visibility: visible;
-    width: 0.77rem;
-    height: 0.5rem;
+    width: 0.6rem;
+    height: 0.4rem;
   }
   .header-common .header-logo img {
     width: 100%;
@@ -2069,6 +2069,14 @@ html.is-dark-bg-02 .header-logo {
 @keyframes rotate {
   to {
     transform: rotate(180deg);
+  }
+}
+@keyframes RunningStroke {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1000;
   }
 }
 .title-common-primary {
