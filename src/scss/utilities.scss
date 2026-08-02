@@ -857,6 +857,7 @@
 
 .list-premises-slide.sm {
   display: none;
+  overflow: hidden;
 
   @include mobile {
     display: block;

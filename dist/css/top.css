@@ -43,7 +43,7 @@
 }
 @media only screen and (max-width: 767.98px) {
   .section-top-keyvisual {
-    min-height: 100svh;
+    min-height: 100dvh;
   }
   .section-top-keyvisual .keyvisual-title {
     padding-top: 10vh;
@@ -1881,6 +1881,36 @@ body:not(:has(.mask)) .section-top-location.is-active .dot-p {
   animation: lineReveal 1s ease infinite;
   fill: rgba(255, 255, 255, 0.5);
 }
+.section-top-architecture .architecture-wrapper .area {
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-miterlimit: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: transparent;
+  stroke-dasharray: 3000;
+  stroke-dashoffset: 3000;
+  transition: stroke-dashoffset 0.8s ease, fill-opacity 0.8s ease, fill 0.8s ease;
+}
+.section-top-architecture .g-hover {
+  cursor: pointer;
+}
+.section-top-architecture .g-hover:hover .area {
+  fill: rgba(128, 0, 0, 0.35);
+  stroke-dashoffset: 0;
+}
+.section-top-architecture .g-hover:hover .svg-box {
+  fill: #00482f;
+}
+.section-top-architecture .g-hover:hover .bg-icon {
+  opacity: 1;
+  visibility: visible;
+}
+.section-top-architecture .bg-icon {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
 .section-top-architecture .marker-pulse {
   fill: rgba(127, 0, 0, 0.3);
   transform-box: fill-box;
@@ -1892,6 +1922,13 @@ body:not(:has(.mask)) .section-top-location.is-active .dot-p {
 }
 .section-top-architecture .svg-box {
   fill: #800000;
+  transition: fill 0.8s ease;
+}
+.section-top-architecture .pulse-ring {
+  fill-opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringPulse 1.5s ease-out infinite;
 }
 @media print, (min-width: 768px) {
   .section-top-architecture {

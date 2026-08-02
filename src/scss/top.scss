@@ -52,7 +52,7 @@
   }
 
   @include mobile {
-    min-height: 100svh;
+    min-height: 100dvh;
 
     .keyvisual-title {
       padding-top: 10vh;
@@ -2262,6 +2262,47 @@ body:not(:has(.mask)) .section-top-location.is-active {
       animation: lineReveal 1s ease infinite;
       fill: rgba(255, 255, 255, .5);
     }
+
+    .area {
+      stroke: #fff;
+      stroke-width: 4;
+      stroke-miterlimit: 10;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: transparent;
+      stroke-dasharray: 3000;
+      stroke-dashoffset: 3000;
+      transition:
+        stroke-dashoffset 0.8s ease,
+        fill-opacity 0.8s ease,
+        fill 0.8s ease;
+    }
+  }
+
+  .g-hover {
+    cursor: pointer;
+
+    &:hover {
+      .area {
+        fill: rgba($color: #800000, $alpha: .35);
+        stroke-dashoffset: 0;
+      }
+
+      .svg-box {
+        fill: rgba($color: $color-default, $alpha: 1);
+      }
+
+      .bg-icon {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  .bg-icon {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
   }
 
   .marker-pulse {
@@ -2277,6 +2318,14 @@ body:not(:has(.mask)) .section-top-location.is-active {
 
   .svg-box {
     fill: #800000;
+    transition: fill 0.8s ease;
+  }
+
+  .pulse-ring {
+    fill-opacity: 0.3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ringPulse 1.5s ease-out infinite;
   }
 
   @include desktop {

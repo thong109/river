@@ -13,10 +13,6 @@
   history.scrollRestoration = "manual";
   window.scrollTo(0, 0);
 
-  window.addEventListener("beforeunload", () => {
-    window.scrollTo(0, 0);
-  });
-
   const delay = (time, callback) => setTimeout(callback, time);
 
   window.__APP_STATE__ = {
@@ -407,8 +403,8 @@
         if (images[s.cur]) {
           tl.to(
             images[s.cur], {
-              yPercent: -14 * d,
-            },
+            yPercent: -14 * d,
+          },
             0
           );
         }
@@ -418,11 +414,11 @@
       if (curTargets.length) {
         tl.fromTo(
           curTargets, {
-            yPercent: (j) => (j ? -100 * d : 100 * d),
-            immediateRender: false,
-          }, {
-            yPercent: 0,
-          },
+          yPercent: (j) => (j ? -100 * d : 100 * d),
+          immediateRender: false,
+        }, {
+          yPercent: 0,
+        },
           0
         );
       }
@@ -430,10 +426,10 @@
       if (images[i]) {
         tl.fromTo(
           images[i], {
-            yPercent: 14 * d,
-          }, {
-            yPercent: 0,
-          },
+          yPercent: 14 * d,
+        }, {
+          yPercent: 0,
+        },
           0
         );
       }
@@ -442,14 +438,14 @@
         headings[i].forEach((h, j) => {
           tl.fromTo(
             h, {
-              autoAlpha: 0,
-              yPercent: 200 * d,
-            }, {
-              autoAlpha: 1,
-              yPercent: 0,
-              duration: 0.9,
-              ease: "power2.out",
-            },
+            autoAlpha: 0,
+            yPercent: 200 * d,
+          }, {
+            autoAlpha: 1,
+            yPercent: 0,
+            duration: 0.9,
+            ease: "power2.out",
+          },
             0.18
           );
         });
@@ -459,14 +455,14 @@
         subs[i].forEach((sub, j) => {
           tl.fromTo(
             sub, {
-              autoAlpha: 0,
-              yPercent: 200 * d,
-            }, {
-              autoAlpha: 1,
-              yPercent: 0,
-              duration: 0.8,
-              ease: "power2.out",
-            },
+            autoAlpha: 0,
+            yPercent: 200 * d,
+          }, {
+            autoAlpha: 1,
+            yPercent: 0,
+            duration: 0.8,
+            ease: "power2.out",
+          },
             0.28
           );
         });
@@ -727,7 +723,7 @@
     }
   };
 
-  const slideKeyvisual = () => {
+  const sliderKeyvisual = () => {
     const sliders = document.querySelectorAll(".js-slider-keyvisual");
     if (!sliders.length) return;
 
@@ -753,74 +749,6 @@
     });
 
     window.addEventListener("resize", () => updateParallax(sliders));
-  };
-
-  const initProductsTopSlider = (scope = document) => {
-    const sliders = scope.querySelectorAll(".js-products-top-slider");
-    if (!sliders.length) return;
-
-    const mainImage = scope.querySelector(
-      ".products-wrapper .products-bg img.object-common"
-    );
-
-    const updateMainImage = (element, slide) => {
-      if (!mainImage || !slide) return;
-
-      const imageSrc = slide.dataset.image;
-      if (!imageSrc) return;
-
-      mainImage.src = imageSrc;
-      mainImage.alt = slide.dataset.imageAlt || mainImage.alt;
-    };
-
-    sliders.forEach((element) => {
-      if (element.swiper) return;
-
-      const swiper = new Swiper(element, {
-        loop: true,
-        slidesPerView: 1,
-        spaceBetween: 0,
-        loop: false,
-        grabCursor: true,
-        watchOverflow: true,
-      });
-
-      element.swiper = swiper;
-
-      element.querySelectorAll(".js-products-top-next").forEach((button) => {
-        button.addEventListener("click", (event) => {
-          event.preventDefault();
-          swiper.slideNext();
-        });
-      });
-
-      swiper.on("slideChange", () => {
-        const activeSlide = element.querySelector(".swiper-slide-active");
-        updateMainImage(element, activeSlide);
-      });
-
-      const firstSlide = element.querySelector(".swiper-slide-active");
-      updateMainImage(element, firstSlide);
-    });
-
-    if (scope !== document) return;
-
-    document.addEventListener("click", (event) => {
-      const tabButton = event.target.closest(".js-tabs .tab-btn");
-      if (!tabButton) return;
-
-      window.setTimeout(() => {
-        document.querySelectorAll(".js-products-top-slider").forEach((element) => {
-          if (element.swiper) {
-            element.swiper.update();
-            element.swiper.slideTo(0, 0);
-
-            const firstSlide = element.querySelector(".swiper-slide-active");
-            updateMainImage(element, firstSlide);
-          }
-        });
-      }, 300);
-    });
   };
 
   let kvSliders = [];
@@ -945,12 +873,12 @@
 
         gsap.fromTo(
           nextPanel, {
-            autoAlpha: 0,
-          }, {
-            autoAlpha: 1,
-            duration: 0.25,
-            ease: "power1.out",
-          }
+          autoAlpha: 0,
+        }, {
+          autoAlpha: 1,
+          duration: 0.25,
+          ease: "power1.out",
+        }
         );
       }
     });
@@ -1367,6 +1295,7 @@
           const html = await (await fetch(premisesItem.dataset.url)).text();
           body.innerHTML = html;
           initProductsTopSlider(body);
+          hoverApartment(body);
         } catch {
           body.innerHTML = "Load failed";
         }
@@ -1429,19 +1358,19 @@
     targets.forEach((el) => {
       gsap.fromTo(
         el, {
-          autoAlpha: 0,
-          y: 100,
-        }, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            toggleActions: "play none none none",
-          },
-        }
+        autoAlpha: 0,
+        y: 100,
+      }, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      }
       );
     });
   };
@@ -1561,7 +1490,7 @@
       hidePlayerButton();
       const playPromise = video.play();
       if (playPromise) {
-        playPromise.catch(() => {});
+        playPromise.catch(() => { });
       }
     };
 
@@ -1608,8 +1537,8 @@
 
           updateVideoState(entry.isIntersecting);
         }, {
-          threshold: 0.35,
-        }
+        threshold: 0.35,
+      }
       );
 
       observer.observe(section);
@@ -1623,8 +1552,8 @@
             rect.bottom > window.innerHeight * 0.35
           );
         }, {
-          passive: true,
-        }
+        passive: true,
+      }
       );
     }
 
@@ -1724,8 +1653,12 @@
       return;
     }
 
+    window.scrollTo(0, 0);
+
     if (!isTablet()) {
       document.body.style.overflow = "hidden";
+    } else {
+      freezeWindow(true);
     }
 
     delay(1000, () => {
@@ -1744,6 +1677,7 @@
           document.querySelectorAll(".js-title-fade").forEach((el) => {
             el.classList.add("is-show");
           });
+          freezeWindow(false);
         }
       }, 50);
     });
@@ -1912,19 +1846,19 @@
     fadeInElements.forEach((element) => {
       gsap.fromTo(
         element, {
-          opacity: 0,
-          y: 50,
-        }, {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: element,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        }
+        opacity: 0,
+        y: 50,
+      }, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: element,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      }
       );
     });
 
@@ -1933,21 +1867,21 @@
     fadeInRightElements.forEach((element) => {
       gsap.fromTo(
         element, {
-          opacity: 0,
-          x: 80,
-          y: -80,
-        }, {
-          opacity: 1,
-          x: 0,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: element,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        }
+        opacity: 0,
+        x: 80,
+        y: -80,
+      }, {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: element,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      }
       );
     });
   };
@@ -2196,8 +2130,8 @@
         translateY = touch.clientY / currentZoom - startY;
         updateUI();
       }, {
-        passive: false,
-      }
+      passive: false,
+    }
     );
 
     window.addEventListener("touchend", () => {
@@ -2312,8 +2246,8 @@
           window.__APP_STATE__?.goto?.(0, 1);
         } else {
           $("html, body").animate({
-              scrollTop: 0,
-            },
+            scrollTop: 0,
+          },
             500
           );
         }
@@ -2334,8 +2268,8 @@
 
     $btn.on("click", () => {
       $("html, body").animate({
-          scrollTop: 0,
-        },
+        scrollTop: 0,
+      },
         500
       );
     });
@@ -2384,92 +2318,113 @@
     });
   };
 
-const inlineSvg = () => {
-  const svgImages = document.querySelectorAll(".js-inline-svg");
+  const inlineSvg = () => {
+    const svgImages = document.querySelectorAll(".js-inline-svg");
 
-  if (!svgImages.length) return Promise.resolve();
+    if (!svgImages.length) return Promise.resolve();
 
-  const promises = [];
+    const promises = [];
 
-  svgImages.forEach((img) => {
-    const src = img.getAttribute("src");
+    svgImages.forEach((img) => {
+      const src = img.getAttribute("src");
 
-    if (!src) return;
+      if (!src) return;
 
-    promises.push(
-      fetch(src)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(
-              `HTTP ${response.status}: ${src}`
-            );
-          }
-
-          return response.text();
-        })
-        .then((svg) => {
-          const parser = new DOMParser();
-
-          const svgDoc = parser.parseFromString(
-            svg,
-            "image/svg+xml"
-          );
-
-          const svgElement = svgDoc.querySelector("svg");
-
-          if (!svgElement) {
-            throw new Error(
-              `Invalid SVG: ${src}`
-            );
-          }
-
-          // Import SVG vào document hiện tại
-          const importedSvg = document.importNode(
-            svgElement,
-            true
-          );
-
-          // Giữ lại class của img
-          importedSvg.classList.add(
-            ...img.classList
-          );
-
-          // Copy các attribute khác của img
-          [...img.attributes].forEach((attr) => {
-            if (
-              attr.name !== "src" &&
-              attr.name !== "class"
-            ) {
-              importedSvg.setAttribute(
-                attr.name,
-                attr.value
+      promises.push(
+        fetch(src)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(
+                `HTTP ${response.status}: ${src}`
               );
             }
-          });
 
-          // Thay img bằng SVG inline
-          img.replaceWith(importedSvg);
-        })
-        .catch((error) => {
-          console.error(
-            "Cannot load SVG:",
-            error
-          );
-        })
-    );
-  });
+            return response.text();
+          })
+          .then((svg) => {
+            const parser = new DOMParser();
 
-  return Promise.allSettled(promises);
-};
+            const svgDoc = parser.parseFromString(
+              svg,
+              "image/svg+xml"
+            );
+
+            const svgElement = svgDoc.querySelector("svg");
+
+            if (!svgElement) {
+              throw new Error(
+                `Invalid SVG: ${src}`
+              );
+            }
+
+            // Import SVG vào document hiện tại
+            const importedSvg = document.importNode(
+              svgElement,
+              true
+            );
+
+            // Giữ lại class của img
+            importedSvg.classList.add(
+              ...img.classList
+            );
+
+            // Copy các attribute khác của img
+            [...img.attributes].forEach((attr) => {
+              if (
+                attr.name !== "src" &&
+                attr.name !== "class"
+              ) {
+                importedSvg.setAttribute(
+                  attr.name,
+                  attr.value
+                );
+              }
+            });
+
+            // Thay img bằng SVG inline
+            img.replaceWith(importedSvg);
+          })
+          .catch((error) => {
+            console.error(
+              "Cannot load SVG:",
+              error
+            );
+          })
+      );
+    });
+
+    return Promise.allSettled(promises);
+  };
 
   const focusImage = () => {
     const IMAGE_WIDTH = 1920;
     const IMAGE_HEIGHT = 980;
 
+    const resetWrapper = (bg) => {
+      ["position", "top", "left", "width", "height", "transform"].forEach(
+        (property) => bg.style.removeProperty(property),
+      );
+
+      const img = bg.querySelector("img");
+      if (img) {
+        ["width", "height", "object-fit", "object-position"].forEach(
+          (property) => img.style.removeProperty(property),
+        );
+      }
+    };
+
     const updateWrapper = (bg) => {
       if (!bg) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      const isProductMap =
+        bg.closest(".product-map-image") ||
+        bg.classList.contains("premises-background");
+
+      if (isProductMap && vw < 768) {
+        resetWrapper(bg);
+        return;
+      }
 
       const scaleX = vw / IMAGE_WIDTH;
       const scaleY = vh / IMAGE_HEIGHT;
@@ -2487,6 +2442,10 @@ const inlineSvg = () => {
 
       if (vw < 1800 && vh > 1000) {
         leftPos += 150;
+      }
+
+      if (isProductMap && vw < 1800) {
+        leftPos -= 80;
       }
 
       bg.style.position = "fixed";
@@ -2515,9 +2474,34 @@ const inlineSvg = () => {
     // Xử lý .premises-bg bên trong .js-focus-image
     const premisesBgs = document.querySelectorAll(".js-focus-image .premises-bg");
     premisesBgs.forEach(updateWrapper);
+
+    const productImages = document.querySelectorAll(
+      ".product-map-image.js-focus-image .product-image",
+    );
+    productImages.forEach(updateWrapper);
+
+    const productMapBackground = document
+      .querySelector(".product-map-image.js-focus-image")
+      ?.closest(".list-premises-tabs")
+      ?.querySelector(":scope > .premises-background");
+    updateWrapper(productMapBackground);
+
+    if (!window.__focusImageResizeBound) {
+      let resizeFrame;
+      window.__focusImageResizeBound = true;
+
+      window.addEventListener(
+        "resize",
+        () => {
+          cancelAnimationFrame(resizeFrame);
+          resizeFrame = requestAnimationFrame(focusImage);
+        },
+        { passive: true },
+      );
+    }
   };
 
-   const initUtilitiesPairs = () => {
+  const initUtilitiesPairs = () => {
     const popup = document.getElementById("utilitiesDiagram");
     if (!popup) return;
     // data-pair nằm trên .item-wrapper, không phải .list-item
@@ -2606,7 +2590,7 @@ const inlineSvg = () => {
         item.classList.toggle("is-active", item.dataset.pair === pair);
       });
       setSvgPairActive(pair);
-      
+
       if (pair) {
         toggle.classList.add("is-active");
         const content = getPairContent(pair, source);
@@ -2651,7 +2635,6 @@ const inlineSvg = () => {
       item.addEventListener("mouseleave", () => setActivePair(""));
     });
 
-    // Hover trực tiếp trên <g> trong SVG
     const addSvgHoverListeners = () => {
       const activePanel = getActivePanel();
       if (!activePanel) return;
@@ -2669,17 +2652,13 @@ const inlineSvg = () => {
       });
     };
 
-    // Đảm bảo toggle đã được place trong DOM đúng panel
     ensureToggleInActivePanel();
 
-    // Gọi lần đầu khi init
     addSvgHoverListeners();
 
-    // Gọi lại khi chuyển tab (vì SVG thay đổi)
     popup.querySelectorAll(".tab-btn").forEach((button) => {
       button.addEventListener("click", () => {
         setActivePair("");
-        // Đợi tab chuyển xong rồi gắn lại listener cho SVG mới
         setTimeout(() => {
           addSvgHoverListeners();
           ensureToggleInActivePanel();
@@ -2687,7 +2666,6 @@ const inlineSvg = () => {
       });
     });
 
-    // Gọi lại khi chuyển inner tab
     popup.querySelectorAll(".inner-tab-btn").forEach((button) => {
       button.addEventListener("click", () => {
         setActivePair("");
@@ -2891,6 +2869,101 @@ const inlineSvg = () => {
     });
   };
 
+  const hoverApartment = (container) => {
+    const root = container || document;
+    const maps = root.matches?.(".product-map-image")
+      ? [root]
+      : root.querySelectorAll(".product-map-image");
+
+    maps.forEach((map) => {
+      if (map.dataset.hoverBound) return;
+
+      const svg = map.querySelector(".product-image > svg");
+      const noteDetail = svg?.querySelector(".note-detail");
+      const paths = svg?.querySelectorAll("path.area");
+      const apartmentName = noteDetail?.querySelector(".title-num");
+      const detailValues = noteDetail
+        ? Array.from(noteDetail.querySelectorAll(".box-bottom text"))
+            .filter((text) => !text.classList.contains("title"))
+            .slice(-4)
+        : [];
+
+      if (!svg || !noteDetail || !paths?.length || !apartmentName) return;
+      map.dataset.hoverBound = "true";
+
+      const viewBox = svg.viewBox.baseVal;
+      const padding = 16;
+      let activePath = null;
+
+      noteDetail.style.pointerEvents = "none";
+      noteDetail.classList.remove("is-visible");
+
+      paths.forEach((path) => {
+        path.style.cursor = "pointer";
+      });
+
+      const valueOrDash = (value, suffix = "") =>
+        value ? `${value}${suffix}` : "—";
+
+      const hideDetail = () => {
+        activePath = null;
+        noteDetail.classList.remove("is-visible");
+      };
+
+      const positionDetail = (path) => {
+        const pathBox = path.getBBox();
+        const detailBox = noteDetail.getBBox();
+        const pathCenterY = pathBox.y + pathBox.height / 2;
+
+        let x = pathBox.x + pathBox.width + padding;
+        let y = pathCenterY - detailBox.height / 2;
+
+        if (x + detailBox.width > viewBox.x + viewBox.width - padding) {
+          x = pathBox.x - detailBox.width - padding;
+        }
+
+        x = Math.max(viewBox.x + padding, x);
+        y = Math.max(viewBox.y + padding, y);
+        y = Math.min(y, viewBox.y + viewBox.height - detailBox.height - padding);
+
+        noteDetail.setAttribute(
+          "transform",
+          `translate(${x - detailBox.x}, ${y - detailBox.y})`,
+        );
+      };
+
+      const showDetail = (path) => {
+        if (activePath === path) return;
+
+        const { pn, dtw, dttt, pb, pt } = path.dataset;
+        if (!pn) return;
+
+        activePath = path;
+        apartmentName.textContent = pn;
+        if (detailValues[0]) detailValues[0].textContent = valueOrDash(dtw, " m²");
+        if (detailValues[1]) detailValues[1].textContent = valueOrDash(dttt, " m²");
+        if (detailValues[2]) detailValues[2].textContent = valueOrDash(pt);
+        if (detailValues[3]) detailValues[3].textContent = valueOrDash(pb);
+
+        positionDetail(path);
+        noteDetail.classList.add("is-visible");
+      };
+
+      paths.forEach((path) => {
+        path.addEventListener("pointerenter", () => showDetail(path));
+        path.addEventListener("pointerleave", (event) => {
+          if (!event.relatedTarget?.closest?.("path.area")) hideDetail();
+        });
+        path.addEventListener("focus", () => showDetail(path));
+      });
+
+      svg.addEventListener("pointerleave", hideDetail);
+      svg.addEventListener("focusout", (event) => {
+        if (!svg.contains(event.relatedTarget)) hideDetail();
+      });
+    });
+  };
+
   window.WebFontConfig = {
     custom: {
       families: ["Montserrat:n3,n4,n5,n6,n7"],
@@ -2914,8 +2987,7 @@ const inlineSvg = () => {
   triggerClick();
   fadeInAnimation();
   scrollPage();
-  slideKeyvisual();
-  initProductsTopSlider();
+  sliderKeyvisual();
   sliderGalleryImages();
   sliderGalleryVideo();
   partnersSlider();
@@ -2949,4 +3021,5 @@ const inlineSvg = () => {
   });
   initUtilitiesAnchor();
   focusImage();
+  hoverApartment();
 })();

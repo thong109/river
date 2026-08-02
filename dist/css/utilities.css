@@ -732,6 +732,7 @@
 }
 .list-premises-slide.sm {
   display: none;
+  overflow: hidden;
 }
 @media only screen and (max-width: 767.98px) {
   .list-premises-slide.sm {
