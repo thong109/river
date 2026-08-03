@@ -820,22 +820,284 @@
   };
 
   const tabsGallery = () => {
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".js-tabs .tab-btn");
+    const getButtons = (tab, selector = ".tab-btn") =>
+      Array.from(tab.querySelectorAll(selector)).filter(
+        (button) => button.closest(".js-tabs") === tab
+      );
 
+    const getPanels = (tab) =>
+      Array.from(tab.querySelectorAll(".tab-panel, .tabs, .tab-content")).filter(
+        (panel) => panel.closest(".js-tabs") === tab
+      );
+
+    const getSelect = (tab) =>
+      Array.from(tab.querySelectorAll(".js-tab-select")).find(
+        (select) => select.closest(".js-tabs") === tab
+      ) || null;
+
+    const syncRelatedSite = (select, target) => {
+      if (!select || !target) return;
+
+      const title = select.querySelector(".related-site-title");
+      const links = select.querySelectorAll(".related-site a[data-tab]");
+      const match = Array.from(links).find(
+        (link) => link.dataset.tab === target
+      );
+      if (!title || !match) return;
+
+      title.textContent = match.textContent;
+
+      links.forEach((link) => {
+        link.classList.toggle("active", link === match);
+      });
+
+      select.classList.remove("is-open");
+    };
+
+    const getTargetPanel = (tab, target) => {
+      if (!target) return null;
+
+      const safeTarget = String(target).trim();
+      const byId = tab.querySelector(`#${CSS.escape(safeTarget)}`);
+
+      if (byId) return byId;
+
+      return tab.querySelector(
+        `.tab-panel[data-tab="${safeTarget}"], .tabs[data-tab="${safeTarget}"], .tab-content[data-tab="${safeTarget}"]`
+      );
+    };
+
+    const activateTab = (tab, target, options = {}) => {
+      if (!tab) return;
+
+      const buttonSelector = options.buttonSelector || ".tab-btn";
+      const buttons = getButtons(tab, buttonSelector);
+      const panels = getPanels(tab);
+      const targetPanel = getTargetPanel(tab, target);
+      const button = buttons.find(
+        (item) =>
+          item.dataset.tab === target || item.getAttribute("data-tab") === target
+      );
+
+      if (!targetPanel) return;
+
+      if (buttonSelector === ".inner-tab-btn") {
+        const innerContainer = button?.closest(".tab-panel") || tab;
+        const innerButtons = Array.from(innerContainer.querySelectorAll(".inner-tab-btn"));
+        const innerPanels = Array.from(innerContainer.querySelectorAll(".inner-tab-panel"));
+
+        innerButtons.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        innerPanels.forEach((panel) => {
+          panel.classList.remove("active");
+        });
+
+        if (button) {
+          button.classList.add("active");
+        }
+
+        const matchingPanel = innerContainer.querySelector(
+          `.inner-tab-panel#${target}`
+        );
+        if (matchingPanel) {
+          matchingPanel.classList.add("active");
+        }
+      } else {
+        buttons.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        panels.forEach((panel) => {
+          panel.classList.remove("active");
+        });
+
+        if (button) {
+          button.classList.add("active");
+        }
+
+        targetPanel.classList.add("active");
+      }
+
+      const select = getSelect(tab);
+      if (select && buttonSelector === ".tab-btn") {
+        syncRelatedSite(select, target);
+      }
+
+      if (typeof gsap !== "undefined") {
+        gsap.fromTo(
+          targetPanel,
+          {
+            autoAlpha: 0,
+          },
+          {
+            autoAlpha: 1,
+            duration: 0.25,
+            ease: "power1.out",
+          }
+        );
+      }
+    };
+
+    document.addEventListener("click", (e) => {
+      const innerBtn = e.target.closest(".js-tabs .inner-tab-btn");
+      if (innerBtn) {
+        const tab = innerBtn.closest(".js-tabs");
+        if (!tab) return;
+        activateTab(tab, innerBtn.dataset.tab, {
+          buttonSelector: ".inner-tab-btn",
+        });
+        return;
+      }
+
+      const btn = e.target.closest(".js-tabs .tab-btn");
       if (!btn) return;
 
       const tab = btn.closest(".js-tabs");
       if (!tab) return;
 
+      activateTab(tab, btn.dataset.tab);
+    });
+
+    document.addEventListener("click", (e) => {
+      const title = e.target.closest(".js-tabs .related-site-title");
+      if (title) {
+        const select = title.closest(".related-site-wrap");
+        if (select) {
+          select.classList.toggle("is-open");
+        }
+        return;
+      }
+
+      const item = e.target.closest(".js-tabs .related-site a[data-tab]");
+      if (item) {
+        const select = item.closest(".related-site-wrap");
+        if (select) select.classList.remove("is-open");
+
+        const tab = item.closest(".js-tabs");
+        if (!tab) return;
+
+        activateTab(tab, item.dataset.tab);
+        return;
+      }
+
+      // Close any open related-site dropdown when clicking outside it
+      document
+        .querySelectorAll(".js-tabs .related-site-wrap.is-open")
+        .forEach((openSelect) => openSelect.classList.remove("is-open"));
+    });
+
+    document.querySelectorAll(".js-tabs").forEach((tab) => {
+      const buttons = getButtons(tab, ".tab-btn");
+      const panels = getPanels(tab);
+      const select = getSelect(tab);
+
+      if (!buttons.length || !panels.length) return;
+
+      buttons.forEach((button) => {
+        button.classList.remove("active");
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.remove("active");
+      });
+
+      const activeButton =
+        buttons.find((button) => button.classList.contains("active")) || buttons[0];
+      const activeTarget =
+        activeButton?.dataset.tab ||
+        select?.querySelector(".related-site a.active")?.dataset.tab ||
+        select?.querySelector(".related-site-title")?.dataset.tab ||
+        panels[0]?.dataset.tab;
+      const initialPanel = getTargetPanel(tab, activeTarget) || panels[0];
+
+      if (activeButton) {
+        activeButton.classList.add("active");
+      }
+
+      if (initialPanel) {
+        initialPanel.classList.add("active");
+      }
+
+      if (select && activeTarget) {
+        syncRelatedSite(select, activeTarget);
+      }
+    });
+
+    // Activate tower tab from URL query param (?tower=arco|soro|creta|vira|glory)
+    // Chỉ chạy trên mobile (< 768px) vì select/related-site chỉ hiển thị dưới 768
+    const mobileBreak = 767.98;
+    const tower = new URLSearchParams(window.location.search).get("tower");
+    if (tower && window.innerWidth < mobileBreak) {
+      const towerMap = {
+        arco: "tab1",
+        soro: "tab2",
+        creta: "tab3",
+        vira: "tab4",
+        glory: "tab5",
+      };
+      const target = towerMap[tower.toLowerCase()];
+      if (target) {
+        document.querySelectorAll(".js-tabs").forEach((tab) => {
+          // Chỉ ảnh hưởng tới tabs có related-site dropdown (mobile)
+          if (tab.querySelector(".related-site-wrap.js-tab-select") && getTargetPanel(tab, target)) {
+            activateTab(tab, target);
+          }
+        });
+      }
+    }
+  };
+
+  const innerTabs = () => {
+    const updateExternalClass = (buttonOrTab) => {
+      const button = buttonOrTab?.closest?.(".inner-tab-btn") || buttonOrTab;
+      const utilities = button?.closest(".list-utilities-premises") || buttonOrTab?.closest?.(".list-utilities-premises");
+      const scopePanel = button?.closest(".tab-panel") || buttonOrTab?.closest?.(".tab-panel") || utilities?.querySelector(".tab-panel.active");
+      const currentRightList = scopePanel?.querySelector(".block-right-list");
+      const currentInnerList = scopePanel?.querySelector(".inner-block-list") || utilities?.querySelector(".inner-block-list");
+      const clickedRightList = button?.closest(".block-right-list");
+      const clickedInnerList = button?.closest(".inner-block-list");
+      const innerBody = scopePanel?.querySelector(".inner-tab-body.active") || utilities?.querySelector(".inner-tab-body.active");
+      const activeButton = scopePanel?.querySelector(".inner-tab-btn.active") || button;
+      const isExternal = String(activeButton?.dataset.tab || "").endsWith("-2");
+
+      const applyState = (element) => {
+        if (!element) return;
+
+        element.classList.toggle("is-external", isExternal);
+        element.classList.toggle("is-internal", !isExternal);
+      };
+
+      utilities?.querySelectorAll(".inner-block-list, .block-right-list").forEach((element) => {
+        element.classList.remove("is-external", "is-internal");
+      });
+
+      [currentInnerList, clickedInnerList, currentRightList, clickedRightList, innerBody].forEach(applyState);
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".list-utilities-premises .inner-tab-btn");
+      if (!btn) return;
+
+      const tab =
+        btn.closest(".tab-panel")?.querySelector(".js-inner-tabs") ||
+        btn.closest(".js-inner-tabs");
+      if (!tab) return;
+
       const target = btn.dataset.tab;
-      const nextPanel = tab.querySelector(`#${CSS.escape(target)}`);
+      const nextPanel = tab.querySelector(`.inner-tab-panel#${CSS.escape(target)}`);
+      if (!nextPanel) return;
 
-      if (!nextPanel || btn.classList.contains("active")) return;
+      // Always update the is-external class based on the clicked button,
+      // even if tabsGallery already marked it as active.
+      updateExternalClass(btn);
 
-      const buttons = tab.querySelectorAll(".tab-btn");
-      const panels = tab.querySelectorAll(".tab-panel");
-      const currentPanel = tab.querySelector(".tab-panel.active");
+      if (btn.classList.contains("active")) return;
+
+      const buttons = tab.querySelectorAll(".inner-tab-btn");
+      const panels = tab.querySelectorAll(".inner-tab-panel");
+      const currentPanel = tab.querySelector(".inner-tab-panel.active");
 
       buttons.forEach((button) => {
         button.classList.remove("active");
@@ -850,17 +1112,15 @@
           ease: "power1.inOut",
           onComplete: () => {
             currentPanel.classList.remove("active");
-
-            gsap.set(nextPanel, {
-              autoAlpha: 0,
-            });
-
+            gsap.set(nextPanel, { autoAlpha: 0 });
             nextPanel.classList.add("active");
-
             gsap.to(nextPanel, {
               autoAlpha: 1,
               duration: 0.25,
               ease: "power1.out",
+              onComplete: () => {
+                updateExternalClass(tab);
+              },
             });
           },
         });
@@ -870,139 +1130,6 @@
         });
 
         nextPanel.classList.add("active");
-
-        gsap.fromTo(
-          nextPanel, {
-          autoAlpha: 0,
-        }, {
-          autoAlpha: 1,
-          duration: 0.25,
-          ease: "power1.out",
-        }
-        );
-      }
-    });
-  };
-
-  const innerTabs = () => {
-    const updateExternalClass = (tab) => {
-      const activeInnerPanel = tab.querySelector(
-        ".inner-tab-panel.active"
-      );
-
-      const utilities = tab.closest(
-        ".list-utilities-premises"
-      );
-      const innerBlockList = utilities?.querySelector(
-        ".inner-block-list"
-      );
-      const rightBlockList = utilities?.querySelector(
-        ".block-right-list"
-      );
-
-      if (!innerBlockList && !rightBlockList) return;
-
-      const isExternal = activeInnerPanel?.querySelector(
-        ".inner-tab-body"
-      )?.classList.contains(
-        "is-external"
-      ) ?? false;
-
-      innerBlockList?.classList.toggle("is-external", isExternal);
-      innerBlockList?.classList.toggle("is-internal", !isExternal);
-
-      rightBlockList?.classList.toggle("is-external", isExternal);
-      rightBlockList?.classList.toggle("is-internal", !isExternal);
-    };
-
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest(
-        ".js-inner-tabs .inner-tab-btn"
-      );
-
-      if (!btn) return;
-
-      const tab = btn.closest(
-        ".js-inner-tabs"
-      );
-
-      if (!tab) return;
-
-      const target = btn.dataset.tab;
-
-      const nextPanel = tab.querySelector(
-        `#${CSS.escape(target)}`
-      );
-
-      if (
-        !nextPanel ||
-        btn.classList.contains("active")
-      ) {
-        return;
-      }
-
-      const buttons = tab.querySelectorAll(
-        ".inner-tab-btn"
-      );
-
-      const panels = tab.querySelectorAll(
-        ".inner-tab-panel"
-      );
-
-      const currentPanel = tab.querySelector(
-        ".inner-tab-panel.active"
-      );
-
-      buttons.forEach((button) => {
-        button.classList.remove("active");
-      });
-
-      btn.classList.add("active");
-
-      if (
-        currentPanel &&
-        currentPanel !== nextPanel
-      ) {
-        gsap.to(currentPanel, {
-          autoAlpha: 0,
-          duration: 0.2,
-          ease: "power1.inOut",
-
-          onComplete: () => {
-            currentPanel.classList.remove(
-              "active"
-            );
-
-            gsap.set(nextPanel, {
-              autoAlpha: 0,
-            });
-
-            nextPanel.classList.add(
-              "active"
-            );
-
-            gsap.to(nextPanel, {
-              autoAlpha: 1,
-              duration: 0.25,
-              ease: "power1.out",
-
-              onComplete: () => {
-                updateExternalClass(tab);
-              },
-            });
-          },
-        });
-      } else {
-        panels.forEach((panel) => {
-          panel.classList.remove(
-            "active"
-          );
-        });
-
-        nextPanel.classList.add(
-          "active"
-        );
-
         gsap.fromTo(
           nextPanel,
           {
@@ -1012,7 +1139,6 @@
             autoAlpha: 1,
             duration: 0.25,
             ease: "power1.out",
-
             onComplete: () => {
               updateExternalClass(tab);
             },
@@ -1023,32 +1149,26 @@
 
     document.addEventListener("click", (e) => {
       const btn = e.target.closest(".js-tabs .tab-btn");
-
       if (!btn) return;
 
       const utilities = btn.closest(".list-utilities-premises");
-      const innerBlockList = utilities?.querySelector(
-        ".inner-block-list"
-      );
+      // The .tab-btn lives in ul.inner-block-list, which is a sibling of
+      // .tabs-content, so it is not inside a .tab-panel. Fall back to the
+      // currently active panel to restore is-external on inner-block-list.
+      const scopePanel =
+        btn.closest(".tab-panel") || utilities?.querySelector(".tab-panel.active");
+      const activeInnerTabs = scopePanel?.querySelector(".js-inner-tabs");
 
-      // A floor-tab change resets the inner-tab layout.
-      innerBlockList?.classList.remove("is-external", "is-internal");
+      utilities?.querySelectorAll(".inner-block-list, .block-right-list").forEach((element) => {
+        element.classList.remove("is-external", "is-internal");
+      });
 
-      window.setTimeout(() => {
-        const activeInnerTabs = utilities?.querySelector(
-          ".tab-panel.active .js-inner-tabs"
-        );
-
-        if (activeInnerTabs) {
-          updateExternalClass(activeInnerTabs);
-        }
-      }, 500);
+      if (activeInnerTabs) {
+        updateExternalClass(activeInnerTabs);
+      }
     });
 
-    // Initial check
-    document.querySelectorAll(".js-inner-tabs").forEach(
-      updateExternalClass
-    );
+    document.querySelectorAll(".js-inner-tabs").forEach(updateExternalClass);
   };
 
   const createPopup = ({

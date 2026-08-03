@@ -144,7 +144,7 @@
 
   @include mobile {
     .group-bg {
-      height: 100svh;
+      height: 4.4rem;
     }
 
     .products-bg {
@@ -496,6 +496,10 @@
     height: 5rem !important;
     overflow: visible;
 
+    .group-bg {
+      position: relative;
+    }
+
     .product-image {
       position: relative;
       width: 100%;
@@ -688,6 +692,12 @@
     img {
       pointer-events: none;
     }
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
   }
 
   .tabs-content,
@@ -790,7 +800,7 @@
     }
 
     .block-list {
-      padding-bottom: 0.87rem;
+      padding-bottom: 0.5rem;
     }
 
     .list-item {
@@ -822,29 +832,111 @@
 
   @include mobile {
     height: 5rem;
+    position: relative;
 
     .premises-background {
       display: none;
     }
 
-    .tab-panel {
-      min-width: 100%;
-      scroll-snap-align: start;
-      height: auto;
-      min-height: 100dvh;
+    .inner-tab-panel {
+      display: none;
+
+      &.active {
+        display: block;
+      }
     }
 
-    .tabs-content {
+    .list-heading {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      gap: 0.1rem;
+      padding: .94rem 0.1rem 0.2rem;
+      max-width: 1.2rem;
+    }
+
+    .related-site-wrap {
+      position: relative;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .related-site-title {
+      display: flex;
+      align-items: center;
+      gap: 0.05rem;
+      border: none;
+      background: none;
+      color: $color-white;
+      font-size: 0.12rem;
+      font-family: $font-aptima;
+      cursor: pointer;
+      text-decoration: none;
+      text-transform: uppercase;
+
       &::after {
-        position: absolute;
+        position: relative;
         content: "";
         display: block;
-        width: 0.4rem;
-        height: 0.3rem;
-        right: 0.2rem;
-        top: 3.6rem;
-        background: url(../resources/images/products/icon_hand.png) no-repeat center / contain;
-        pointer-events: none;
+        width: 0.14rem;
+        height: 0.14rem;
+        background: url(../resources/images/products/plus_icon.svg) no-repeat center / 10px 10px;
+        border: 1px solid rgba($color: #fff, $alpha: .2);
+        padding: 0.01rem;
+        border-radius: 50%;
+        transition: transform .3s ease;
+      }
+    }
+
+    .related-site-wrap.is-open {
+      .related-site-title::after {
+        transform: rotate(45deg);
+      }
+
+      .related-site-box {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+    .related-site-box {
+      position: absolute;
+      top: calc(100% + 0.05rem);
+      left: 0;
+      min-width: 1.5rem;
+      padding: 0.08rem 0;
+      background: rgba($color: #001a12, $alpha: .95);
+      border: 1px solid rgba($color: #fff, $alpha: .2);
+      border-radius: 0.04rem;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 2;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .related-site {
+      @include reset-list;
+      margin: 0;
+      padding: 0;
+
+      li {
+        a {
+          display: block;
+          padding: 0.06rem 0.12rem;
+          color: rgba($color: $color-white, $alpha: .7);
+          font-size: 0.11rem;
+          font-family: $font-aptima;
+          text-decoration: none;
+          text-transform: uppercase;
+          white-space: nowrap;
+
+          &:hover,
+          &.active {
+            color: $color-white;
+            background: rgba($color: #fff, $alpha: .08);
+          }
+        }
       }
     }
 
@@ -866,6 +958,54 @@
         width: 0.2rem;
         height: 0.1rem;
       }
+    }
+
+    .list-area {
+      color: $color-white;
+      font-size: 0.09rem;
+      max-width: 1.4rem;
+      flex: 1;
+      text-align: center;
+      text-transform: uppercase;
+      position: absolute;
+      top: 0;
+      right: 0;
+      padding: 1rem .1rem 0;
+
+      &>p {
+        margin-bottom: 0.05rem;
+      }
+    }
+
+    .body-title {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      color: #fff;
+      text-transform: uppercase;
+      margin: 0 auto;
+      pointer-events: none;
+      padding-top: .6rem;
+    }
+
+    .title-small {
+      font-size: 0.1rem;
+      line-height: 1.2;
+      font-family: $font-aptima;
+    }
+
+    .title-large {
+      font-size: 0.13rem;
+      line-height: 1.2;
+      margin-left: 0.05rem;
+      font-family: $font-beautique;
+      font-weight: 500;
+    }
+
+    .body-image {
+      height: 5rem;
     }
   }
 }

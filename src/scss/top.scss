@@ -726,7 +726,8 @@
   }
 
   @include mobile {
-    min-height: 1.4rem;
+    height: 1.4rem !important;
+    min-height: auto !important;
 
     video {
       min-height: 1.4rem;

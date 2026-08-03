@@ -507,7 +507,6 @@ html.wf-active .fade-in-up {
     visibility: visible !important;
     opacity: 1 !important;
     height: auto;
-    min-height: 100dvh;
   }
 }
 
@@ -523,7 +522,7 @@ html.wf-active .fade-in-up {
   .panel .group-central,
   .panel .inner {
     height: auto;
-    min-height: 100dvh;
+    min-height: 100%;
     overflow: visible;
   }
 }

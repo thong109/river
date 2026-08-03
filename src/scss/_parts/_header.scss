@@ -386,6 +386,7 @@ html.is-dark-bg-02 {
     }
 
     .header-left {
+      margin-top: 0.03rem;
       gap: .14rem;
       flex-direction: row-reverse;
     }
@@ -404,7 +405,7 @@ html.is-dark-bg-02 {
     .header-logo {
       opacity: 1;
       visibility: visible;
-      width: .6rem;
+      width: .5rem;
       height: .4rem;
 
       img {
@@ -533,9 +534,9 @@ html.is-dark-bg-02 {
   @include mobile {
     font-size: 0.14rem;
     line-height: 1.2;
-    padding: 0.05rem;
+    padding: 0.02rem;
     width: .4rem;
-    min-height: 0.28rem;
+    min-height: 0.23rem;
     gap: 0.1rem;
 
     .menu-icon {

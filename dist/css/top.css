@@ -612,7 +612,8 @@
 }
 @media only screen and (max-width: 767.98px) {
   .section-top-video {
-    min-height: 1.4rem;
+    height: 1.4rem !important;
+    min-height: auto !important;
   }
   .section-top-video video {
     min-height: 1.4rem;

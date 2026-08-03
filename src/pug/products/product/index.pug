@@ -16,9 +16,10 @@ block content
 				.group-central
 					.inner
 						.group-bg
-							.list-premises-tabs.js-tabs
+							.list-premises-tabs.js-tabs.md
 								.premises-background
 									img.object-common(src=imgPC+"premises_bg_01.jpg" alt="The Emerald River Park" width="1920" height="980" loading="eager")
+									img(src=imgPC+"premises_name_01.svg" class="premises-name object-common js-inline-svg" width="1920" height="980" loading="eager" alt="Premises Name")
 								.tabs-content
 									#tab1.tab-panel.active(data-hover-bound="true")
 										.product-title
@@ -699,6 +700,131 @@ block content
 										p.item-text TẦNG 39
 									li.list-item.tab-btn(data-tab="tab7" data-tabs-bound="true")
 										p.item-text TẦNG 40
+							.list-premises-tabs.sm.js-tabs
+								.list-heading
+									.related-site-wrap.js-tab-select
+										span.related-site-title.active(href="#" data-tab="tab1")
+											span THÁP ARCO
+										.related-site-box
+											ul.related-site
+												li
+													a(href="#" data-tab="tab1") THÁP ARCO
+												li
+													a(href="#" data-tab="tab2") THÁP SORO
+												li
+													a(href="#" data-tab="tab3") THÁP CRETA
+												li
+													a(href="#" data-tab="tab4") THÁP VIRA
+												li
+													a(href="#" data-tab="tab5") THÁP GLORY
+								.tabs-content
+									.tab-panel.active(data-tab="tab1")
+										.inner-tabs.js-inner-tabs
+											ul.product-list
+												li.product-list-item
+													span(style="background:#F3E1CD")
+													span CH Studio
+												li.product-list-item
+													span(style="background:#CDE9F3")
+													span CH 1 PN +
+												li.product-list-item
+													span(style="background:#E3BF8F")
+													span CH 2 PN
+												li.product-list-item
+													span(style="background:#E3BF8F")
+													span CH 3 PN
+											ul.block-list
+												li.list-item.inner-tab-btn.active(data-tab="tab1-1")
+													p.item-text TẦNG 5
+												li.list-item.inner-tab-btn(data-tab="tab1-2")
+													p.item-text TẦNG 6-9
+												li.list-item.inner-tab-btn(data-tab="tab1-3")
+													p.item-text TẦNG 10-17
+												li.list-item.inner-tab-btn(data-tab="tab1-4")
+													p.item-text TẦNG 18-20
+												li.list-item.inner-tab-btn(data-tab="tab1-5")
+													p.item-text TẦNG 22-38
+												li.list-item.inner-tab-btn(data-tab="tab1-6")
+													p.item-text TẦNG 39
+												li.list-item.inner-tab-btn(data-tab="tab1-7")
+													p.item-text TẦNG 40
+											.inner-tabs-content
+												.inner-tab-panel#tab1-1.active
+													.inner-tab-body
+														p.body-title
+															span.title-small MẶT BẰNG
+															span.title-large TẦNG 5
+														.list-area
+															p Hướng &amp; vị trí tháp
+															img.image-common(src=imgPC+"products_img_07.png" width="" height="" loading="lazy" alt="Diagram")
+														.body-image
+															img.object-common(src=imgPC+"tower_img_01_sp.jpg" width="720" height="1280" loading="eager" alt="MẶT BẰNG TẦNG 5")
+												.inner-tab-panel#tab1-2
+													.inner-tab-body
+														p.body-title
+															span.title-small MẶT BẰNG
+															span.title-large TẦNG 5
+														.list-area
+															p Hướng &amp; vị trí tháp
+															img.image-common(src=imgPC+"products_img_07.png" width="" height="" loading="lazy" alt="Diagram")
+														.body-image
+															img.object-common(src=imgPC+"tower_img_02_sp.jpg" width="720" height="1280" loading="eager" alt="MẶT BẰNG TẦNG 5")
+									.tab-panel(data-tab="tab2")
+										.inner-tabs.js-inner-tabs
+											ul.block-list
+												li.list-item.inner-tab-btn.active(data-tab="tab2-1")
+													p.item-text TẦNG 6-9
+												li.list-item.inner-tab-btn(data-tab="tab2-2")
+													p.item-text TẦNG 10-17
+											.inner-tabs-content
+												.inner-tab-panel#tab2-1.active
+													.inner-tab-body
+														p.item-text Mặt bằng tầng 6-9
+												.inner-tab-panel#tab2-2
+													.inner-tab-body
+														p.item-text Mặt bằng tầng 10-17
+									.tab-panel(data-tab="tab3")
+										.inner-tabs.js-inner-tabs
+											ul.block-list
+												li.list-item.inner-tab-btn.active(data-tab="tab3-1")
+													p.item-text TẦNG 10-17
+												li.list-item.inner-tab-btn(data-tab="tab3-2")
+													p.item-text TẦNG 18-20
+											.inner-tabs-content
+												.inner-tab-panel#tab3-1.active
+													.inner-tab-body
+														p.item-text Mặt bằng tầng 10-17
+												.inner-tab-panel#tab3-2
+													.inner-tab-body
+														p.item-text Mặt bằng tầng 18-20
+									.tab-panel(data-tab="tab4")
+										.inner-tabs.js-inner-tabs
+											ul.block-list
+												li.list-item.inner-tab-btn.active(data-tab="tab4-1")
+													p.item-text TẦNG 18-20
+												li.list-item.inner-tab-btn(data-tab="tab4-2")
+													p.item-text TẦNG 22-38
+											.inner-tabs-content
+												.inner-tab-panel#tab4-1.active
+													.inner-tab-body
+														p.item-text Mặt bằng tầng 18-20
+												.inner-tab-panel#tab4-2
+													.inner-tab-body
+														p.item-text Mặt bằng tầng 22-38
+									.tab-panel(data-tab="tab5")
+										.inner-tabs.js-inner-tabs
+											ul.block-list
+												li.list-item.inner-tab-btn.active(data-tab="tab5-1")
+													p.item-text TẦNG 22-38
+												li.list-item.inner-tab-btn(data-tab="tab5-2")
+													p.item-text TẦNG 39
+											.inner-tabs-content
+												.inner-tab-panel#tab5-1.active
+													.inner-tab-body
+														p.item-text Mặt bằng tầng 22-38
+												.inner-tab-panel#tab5-2
+													.inner-tab-body
+														p.item-text Mặt bằng tầng 39
 			section.panel.footer-common
 				.group-central
 					.inner

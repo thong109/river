@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 25.4.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	preserveAspectRatio="xMidYMid slice" viewBox="0 0 1920 980" style="enable-background:new 0 0 1920 980;" xml:space="preserve">
+<style type="text/css">
+	.line-dash{opacity:0.5;}
+	.dot{fill:none;stroke:#FFFFFF;stroke-miterlimit:10;}
+	.line-1{fill:none;stroke:#FFFFFF;stroke-miterlimit:10;stroke-dasharray:3.0019,3.0019;}
+	.abc{fill:#FFFFFF;}
+	.bcd{fill:none;stroke:#FFFFFF;stroke-miterlimit:10;stroke-dasharray:2.9625,2.9625;}
+	.dfg{fill:none;stroke:#FFFFFF;stroke-miterlimit:10;stroke-dasharray:3.0468,3.0468;}
+	.ghj{fill:none;stroke:#FFFFFF;stroke-miterlimit:10;stroke-dasharray:3.0287,3.0287;}
+	.jkl{font-family:'SVN-GothamBook';}
+	.klp{font-size:22px;text-transform:uppercase;}
+	.poi{font-family:'SVN-Gotham';}
+</style>
+<g class="line-dash">
+	<g>
+		<g>
+			<line class="dot" x1="957.6" y1="684.2" x2="957.6" y2="682.7"/>
+			<line class="line-1" x1="957.6" y1="679.7" x2="957.6" y2="561.1"/>
+			<line class="dot" x1="957.6" y1="559.6" x2="957.6" y2="558.1"/>
+		</g>
+	</g>
+	<circle class="abc" cx="957.6" cy="688.4" r="2.5"/>
+</g>
+<g class="line-dash">
+	<g>
+		<g>
+			<line class="dot" x1="1725.7" y1="684.2" x2="1725.7" y2="682.7"/>
+			<line class="bcd" x1="1725.7" y1="679.7" x2="1725.7" y2="598.2"/>
+			<line class="dot" x1="1725.7" y1="596.7" x2="1725.7" y2="595.2"/>
+		</g>
+	</g>
+	<circle class="abc" cx="1725.7" cy="688.4" r="2.5"/>
+</g>
+<g class="line-dash">
+	<g>
+		<g>
+			<line class="dot" x1="718.9" y1="385.1" x2="718.9" y2="386.6"/>
+			<line class="dfg" x1="718.9" y1="389.7" x2="718.9" y2="534.4"/>
+			<line class="dot" x1="718.9" y1="535.9" x2="718.9" y2="537.4"/>
+		</g>
+	</g>
+	<circle class="abc" cx="718.9" cy="381" r="2.5"/>
+</g>
+<g class="line-dash">
+	<g>
+		<g>
+			<line class="dot" x1="1333.6" y1="448.2" x2="1333.6" y2="449.7"/>
+			<path class="ghj" d="M1333.6,452.8v223.5c0,6.6-5.4,12-12,12h-53"/>
+			<line class="dot" x1="1267.1" y1="688.2" x2="1265.6" y2="688.2"/>
+		</g>
+	</g>
+	<g>
+		<g>
+			<line class="dot" x1="1333.6" y1="448.2" x2="1333.6" y2="449.7"/>
+			<path class="ghj" d="M1333.6,452.8v223.5c0,6.6,5.4,12,12,12h53"/>
+			<line class="dot" x1="1400.1" y1="688.2" x2="1401.6" y2="688.2"/>
+		</g>
+	</g>
+	<circle class="abc" cx="1263" cy="688.4" r="2.5"/>
+	<circle class="abc" cx="1403.9" cy="688.4" r="2.5"/>
+	<line class="dot" x1="1338.1" y1="447.7" x2="1329.1" y2="447.7"/>
+</g>
+<text transform="matrix(1 0 0 1 644.3688 368.9204)"><tspan x="0" y="0" class="abc jkl klp">THÁP </tspan><tspan x="69.7" y="0" class="abc poi klp">glory</tspan></text>
+<text transform="matrix(1 0 0 1 894.2369 727.6274)"><tspan x="0" y="0" class="abc jkl klp">THÁP </tspan><tspan x="69.7" y="0" class="abc poi klp">VIRA</tspan></text>
+<text transform="matrix(1 0 0 1 1152.5291 727.6274)"><tspan x="0" y="0" class="abc jkl klp">THÁP </tspan><tspan x="69.7" y="0" class="abc poi klp">creta</tspan></text>
+<text transform="matrix(1 0 0 1 1367.5753 727.6274)"><tspan x="0" y="0" class="abc jkl klp">THÁP </tspan><tspan x="69.7" y="0" class="abc poi klp">soro</tspan></text>
+<text transform="matrix(1 0 0 1 1656.6007 727.6274)"><tspan x="0" y="0" class="abc jkl klp">THÁP </tspan><tspan x="69.7" y="0" class="abc poi klp">arco</tspan></text>
+</svg>

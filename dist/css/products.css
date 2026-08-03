@@ -106,7 +106,7 @@
 }
 @media only screen and (max-width: 767.98px) {
   .section-top-products .group-bg {
-    height: 100svh;
+    height: 4.4rem;
   }
   .section-top-products .products-bg {
     position: unset !important;
@@ -402,6 +402,9 @@
     height: 5rem !important;
     overflow: visible;
   }
+  .block-product-detail .group-bg {
+    position: relative;
+  }
   .block-product-detail .product-image {
     position: relative;
     width: 100%;
@@ -570,6 +573,11 @@
 .list-premises-tabs .premises-background img {
   pointer-events: none;
 }
+.list-premises-tabs .premises-background svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
 .list-premises-tabs .tabs-content,
 .list-premises-tabs .tab-panel {
   height: 100%;
@@ -644,7 +652,7 @@
     line-height: 1.2;
   }
   .list-premises-tabs .block-list {
-    padding-bottom: 0.87rem;
+    padding-bottom: 0.5rem;
   }
   .list-premises-tabs .list-item {
     padding: 0 0.275rem 0.16rem;
@@ -670,26 +678,97 @@
 @media only screen and (max-width: 767.98px) {
   .list-premises-tabs {
     height: 5rem;
+    position: relative;
   }
   .list-premises-tabs .premises-background {
     display: none;
   }
-  .list-premises-tabs .tab-panel {
-    min-width: 100%;
-    scroll-snap-align: start;
-    height: auto;
-    min-height: 100dvh;
+  .list-premises-tabs .inner-tab-panel {
+    display: none;
   }
-  .list-premises-tabs .tabs-content::after {
+  .list-premises-tabs .inner-tab-panel.active {
+    display: block;
+  }
+  .list-premises-tabs .list-heading {
     position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    gap: 0.1rem;
+    padding: 0.94rem 0.1rem 0.2rem;
+    max-width: 1.2rem;
+  }
+  .list-premises-tabs .related-site-wrap {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .list-premises-tabs .related-site-title {
+    display: flex;
+    align-items: center;
+    gap: 0.05rem;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 0.12rem;
+    font-family: "SVN-Aptima", serif;
+    cursor: pointer;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .list-premises-tabs .related-site-title::after {
+    position: relative;
     content: "";
     display: block;
-    width: 0.4rem;
-    height: 0.3rem;
-    right: 0.2rem;
-    top: 3.6rem;
-    background: url(../resources/images/products/icon_hand.png) no-repeat center/contain;
-    pointer-events: none;
+    width: 0.14rem;
+    height: 0.14rem;
+    background: url(../resources/images/products/plus_icon.svg) no-repeat center/10px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.01rem;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+  }
+  .list-premises-tabs .related-site-wrap.is-open .related-site-title::after {
+    transform: rotate(45deg);
+  }
+  .list-premises-tabs .related-site-wrap.is-open .related-site-box {
+    opacity: 1;
+    visibility: visible;
+  }
+  .list-premises-tabs .related-site-box {
+    position: absolute;
+    top: calc(100% + 0.05rem);
+    left: 0;
+    min-width: 1.5rem;
+    padding: 0.08rem 0;
+    background: rgba(0, 26, 18, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.04rem;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 2;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .list-premises-tabs .related-site {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .list-premises-tabs .related-site li a {
+    display: block;
+    padding: 0.06rem 0.12rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.11rem;
+    font-family: "SVN-Aptima", serif;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .list-premises-tabs .related-site li a:hover, .list-premises-tabs .related-site li a.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
   }
   .list-premises-tabs .block-list {
     padding: 0 0.1rem 0.1rem;
@@ -710,6 +789,48 @@
   .list-premises-tabs .list-item::after {
     width: 0.2rem;
     height: 0.1rem;
+  }
+  .list-premises-tabs .list-area {
+    color: #fff;
+    font-size: 0.09rem;
+    max-width: 1.4rem;
+    flex: 1;
+    text-align: center;
+    text-transform: uppercase;
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 1rem 0.1rem 0;
+  }
+  .list-premises-tabs .list-area > p {
+    margin-bottom: 0.05rem;
+  }
+  .list-premises-tabs .body-title {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    color: #fff;
+    text-transform: uppercase;
+    margin: 0 auto;
+    pointer-events: none;
+    padding-top: 0.6rem;
+  }
+  .list-premises-tabs .title-small {
+    font-size: 0.1rem;
+    line-height: 1.2;
+    font-family: "SVN-Aptima", serif;
+  }
+  .list-premises-tabs .title-large {
+    font-size: 0.13rem;
+    line-height: 1.2;
+    margin-left: 0.05rem;
+    font-family: "BeautiqueDisplay", sans-serif;
+    font-weight: 500;
+  }
+  .list-premises-tabs .body-image {
+    height: 5rem;
   }
 }
 
